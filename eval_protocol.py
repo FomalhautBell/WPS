@@ -29,7 +29,13 @@ import pandas as pd
 from sklearn.metrics import average_precision_score
 from sklearn.model_selection import GroupKFold
 
-LABELS = "cosineSimilarity_inputMat_stationery_metabolic.csv"
+# Label sources.  dualfdr = the published DE calls (EmpirDE two-pronged FDR,
+# conservative = max of the horizontal and vertical passes).  cos = the enriched,
+# analysis-friendly matrix (significant calls carried as their raw log2FC).
+LABEL_SOURCES = {
+    "dualfdr": "z_post_publication_dualFDR_mat_full_matrix.WBID.csv",
+    "cos": "cosineSimilarity_inputMat_stationery_metabolic.csv",
+}
 GAF = "worm_go/CAEEL-mod.gaf.gz"
 OBO = "worm_go/go-basic.obo"
 MIN_POS = 10           # eligibility threshold (primary); 5 and 20 reported as sensitivity
@@ -43,9 +49,21 @@ MODELS = BASE_MODELS + RESP_MODELS
 GATE_THRESHOLDS = (1, 10)
 
 
-def load_labels(path):
+def load_labels(path, kind="dualfdr", fdr_threshold=0.05):
+    """Return (conditions, readouts, Y) with Y[c, g] = 1 for a DE call.
+
+    dualfdr: significant when the published FDR is below the threshold; NaN counts
+             as not significant.  cos: significant when the entry is non-zero.
+    """
     df = pd.read_csv(path, index_col=0)
-    return list(df.columns), list(df.index), (df.values.T != 0).astype(np.uint8)
+    values = df.values.T
+    if kind == "cos":
+        Y = (values != 0)
+    elif kind == "dualfdr":
+        Y = np.nan_to_num(values, nan=1.0) < fdr_threshold
+    else:
+        raise ValueError(kind)
+    return list(df.columns), list(df.index), Y.astype(np.uint8)
 
 
 def go_features(conds):
@@ -200,8 +218,13 @@ def main():
     p.add_argument("--seed", type=int, default=20261129)
     p.add_argument("--out", type=Path, default=Path("results/eval_protocol_v1"))
     p.add_argument("--shuffle-control", action="store_true", help="permute annotations across conditions")
+    p.add_argument("--labels", choices=sorted(LABEL_SOURCES), default="dualfdr",
+                   help="dualfdr = published DE calls (default); cos = enriched analysis matrix")
+    p.add_argument("--fdr-threshold", type=float, default=0.05,
+                   help="FDR cut used when --labels dualfdr")
     a = p.parse_args()
-    conds, readouts, Y = load_labels(LABELS)
+    label_path = LABEL_SOURCES[a.labels]
+    conds, readouts, Y = load_labels(label_path, a.labels, a.fdr_threshold)
     X = go_features(conds)
     if a.shuffle_control:
         X = X[np.random.default_rng(a.seed).permutation(len(conds))]
@@ -216,7 +239,8 @@ def main():
     summ = pd.concat([summarise(df, t) for t in (MIN_POS, 5, 20)])
     summ.to_csv(a.out / f"summary_{tag}.csv", index=False)
     (a.out / f"config_{tag}.json").write_text(json.dumps({
-        "labels": LABELS, "min_pos_primary": MIN_POS, "k": K_NEIGHBORS, "ridge_alpha": RIDGE_ALPHA,
+        "labels": label_path, "label_kind": a.labels, "fdr_threshold": a.fdr_threshold,
+        "min_pos_primary": MIN_POS, "k": K_NEIGHBORS, "ridge_alpha": RIDGE_ALPHA,
         "term_size": [TERM_MIN, TERM_MAX], "repeats": a.repeats, "folds": a.folds, "seed": a.seed,
         "n_conditions": len(conds), "n_readouts": len(readouts), "n_go_terms": int(X.shape[1]),
         "shuffle_control": a.shuffle_control}, indent=2))
