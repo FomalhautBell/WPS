@@ -46,10 +46,21 @@ THETAS = (0.25, 0.5, 1.0)
 GAMMAS = (1.0, 3.0, 6.0)
 
 CONFIGS = []
-for b in BASES:
-    CONFIGS += [("base", b, None, None, g) for g in GAMMAS]
-    CONFIGS += [("A", b, h, be, g) for h in HN for be in BETAS for g in GAMMAS]
-    CONFIGS += [("B", b, th, be, g) for th in THETAS for be in BETAS for g in GAMMAS]
+
+
+def set_grid(betas):
+    """(Re)build the config list for a heat-kernel beta grid. Default grid = (2, 5, 10); the wider grid
+    (2, 5, 10, 20, 50) adds the coarse scales and is reported next to, never instead of, the default."""
+    global BETAS
+    BETAS = tuple(betas)
+    CONFIGS[:] = []
+    for b in BASES:
+        CONFIGS.extend([("base", b, None, None, g) for g in GAMMAS])
+        CONFIGS.extend([("A", b, h, be, g) for h in HN for be in BETAS for g in GAMMAS])
+        CONFIGS.extend([("B", b, th, be, g) for th in THETAS for be in BETAS for g in GAMMAS])
+
+
+set_grid(BETAS)
 SUBSETS = {}
 for b in BASES:
     SUBSETS[f"{b}_base"] = (lambda c, b=b: c[0] == "base" and c[1] == b)
@@ -177,8 +188,12 @@ def main():
     p.add_argument("--shuffle-control", action="store_true")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--overwrite", action="store_true")
+    p.add_argument("--betas", default="2,5,10", help="comma-separated heat-kernel scales; 2,5,10,20,50 = coarse extension")
     a = p.parse_args()
-    out = Path("results/eval_icel_dualfdr" + ("_shuffle" if a.shuffle_control else ""))
+    betas = tuple(float(x) for x in a.betas.split(","))
+    set_grid(betas)
+    out = Path("results/eval_icel_dualfdr" + ("" if betas == (2.0, 5.0, 10.0) else "_beta2")
+               + ("_shuffle" if a.shuffle_control else ""))
     if (out / "summary.csv").exists() and not a.overwrite:
         raise SystemExit(f"{out}/summary.csv exists; pass --overwrite")
 
