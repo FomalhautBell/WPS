@@ -1,0 +1,22 @@
+{
+  "label_kind": "dualfdr",
+  "label_file": "data/z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz",
+  "fdr_threshold": 0.05,
+  "tested_only": true,
+  "exclude_flagged": false,
+  "min_pos_primary": 10,
+  "k": 31,
+  "ridge_alpha": 10.0,
+  "term_size": [
+    2,
+    150
+  ],
+  "repeats": 3,
+  "folds": 10,
+  "seed": 20261129,
+  "n_constructs": 1013,
+  "n_wbids": 970,
+  "n_readouts": 9491,
+  "n_go_terms": 2227,
+  "shuffle_control": false
+}

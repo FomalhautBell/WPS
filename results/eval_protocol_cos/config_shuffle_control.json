@@ -1,5 +1,9 @@
 {
-  "labels": "cosineSimilarity_inputMat_stationery_metabolic.csv",
+  "label_kind": "cos",
+  "label_file": "data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz",
+  "fdr_threshold": 0.05,
+  "tested_only": false,
+  "exclude_flagged": false,
   "min_pos_primary": 10,
   "k": 31,
   "ridge_alpha": 10.0,
@@ -10,7 +14,8 @@
   "repeats": 3,
   "folds": 10,
   "seed": 20261129,
-  "n_conditions": 1011,
+  "n_constructs": 1011,
+  "n_wbids": 968,
   "n_readouts": 9491,
   "n_go_terms": 2221,
   "shuffle_control": true
