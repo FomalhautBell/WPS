@@ -35,7 +35,13 @@
 `compute_lfdr_soft_labels_from_binary.R`：Wald z 取双侧 p，沿行与沿列分别用 `qvalue::lfdr`
 估局部 FDR，取 `Y = 1 - max(row_lfdr, col_lfdr)`。训练/测试分区分别估计，不跨区共享。
 
-## 主结论（`results/stack_progressive_v1/go_nogo_log.md`）
+## 评估口径
+
+**新结果统一用 [`EVAL_PROTOCOL.md`](EVAL_PROTOCOL.md) / `eval_protocol.py`（相对 marginal 的 ΔAP，含打乱对照）。** 下文及 `results/` 中的旧数字口径各异，互不可比。
+
+## 主结论（旧口径，`results/stack_progressive_v1/go_nogo_log.md`）
+
+> ⚠️ 其中 stack 的 +0.0026 小于嵌套审计的偏差 0.0053，且是从多个候选里挑出的最优者，不应视为已确立的结论。
 
 - Stage 1 **GO**：`geo3_knn_mlp_svd_ridge` 配对 ΔAP **+0.0026**（95% CI 0.00086–0.00431）
 - Stage 2 **NO-GO**：特征集 F1 ΔAP **-0.0049**，跳过 GBM
