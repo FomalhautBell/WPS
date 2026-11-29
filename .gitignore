@@ -16,3 +16,7 @@ results/**/*.npy
 results/**/*.bin
 # 未压缩的矩阵副本不要进库（data/ 里放 .gz）
 data/*.csv
+
+# ESMC-6B SAE 产物（体积大，见 MANIFEST.md）
+esm/*.npy
+esm/*.npz
