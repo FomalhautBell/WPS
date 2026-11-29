@@ -267,6 +267,8 @@ def run(Y, X, groups, repeats, folds, seed, tested=None, Xr=None):
                        "n_scored": int(len(y)), "ap_marginal": average_precision_score(y, marg[sel]),
                        "rp_marginal": r_precision(y, marg[sel])}
                 for m in MODELS:
+                    if m not in scores:   # e.g. bilinear when no readout features were passed
+                        continue
                     row[f"ap_{m}"] = average_precision_score(y, scores[m][a][sel])
                     row[f"rp_{m}"] = r_precision(y, scores[m][a][sel])
                 rows.append(row)
@@ -308,7 +310,8 @@ def summarise(df, min_pos, seed=0):
     d = d.groupby("wbid").mean(numeric_only=True)                                               # constructs -> WBID
     clusters = d.index.values
     out = []
-    for m in ("marginal",) + MODELS:
+    present = [m for m in MODELS if f"ap_{m}" in d.columns]
+    for m in ("marginal",) + tuple(present):
         row = {"model": m, "min_pos": min_pos, "n_wbids": len(d)}
         for k in ("ap", "rp"):
             row[k] = d[f"{k}_{m}"].mean()
