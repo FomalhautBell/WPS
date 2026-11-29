@@ -6,7 +6,7 @@ Labels   : hard DE calls from cosineSimilarity_inputMat_stationery_metabolic.csv
 Splits   : repeated K-fold grouped by perturbed-gene WBID (no WBID is ever in
            both train and test).
 Baseline : marginal = per-readout positive rate in the training conditions.
-Metric   : for every held-out condition with >= MIN_POS positives, AP of the
+Metric   : (AP primary; R-precision secondary, see r_precision) for every held-out condition with >= MIN_POS positives, AP of the
            model ranking minus AP of the marginal ranking. Averaged over
            repeats per condition, then over conditions. 95% CI is a bootstrap
            over conditions (the unit; WBIDs are unique in this matrix).
@@ -106,6 +106,13 @@ def predict(model, Xtr, Ytr, Xte, marg):
     return out + 1e-6 * marg  # deterministic tie-break by marginal
 
 
+def r_precision(y, score):
+    """Precision among the top-n scored readouts, n = number of true positives.
+    Unlike AP it needs the model to commit to the right *number* of calls."""
+    n = int(y.sum())
+    return float(y[np.argsort(-score, kind="stable")[:n]].sum() / n)
+
+
 def run(Y, X, groups, repeats, folds, seed):
     rows = []
     for r in range(repeats):
@@ -120,9 +127,11 @@ def run(Y, X, groups, repeats, folds, seed):
                 if Y[i].sum() < 5:
                     continue
                 ap_m = average_precision_score(Y[i], marg)
-                row = {"repeat": r, "cond": i, "npos": int(Y[i].sum()), "ap_marginal": ap_m}
+                row = {"repeat": r, "cond": i, "npos": int(Y[i].sum()), "ap_marginal": ap_m,
+                       "rp_marginal": r_precision(Y[i], marg)}
                 for m in MODELS:
                     row[f"ap_{m}"] = average_precision_score(Y[i], scores[m][a])
+                    row[f"rp_{m}"] = r_precision(Y[i], scores[m][a])
                 rows.append(row)
     return pd.DataFrame(rows)
 
@@ -132,12 +141,16 @@ def summarise(df, min_pos, seed=0):
     rng = np.random.default_rng(seed)
     out = []
     for m in ("marginal",) + MODELS:
-        row = {"model": m, "min_pos": min_pos, "n_conditions": len(d), "ap": d[f"ap_{m}"].mean()}
+        row = {"model": m, "min_pos": min_pos, "n_conditions": len(d)}
+        for k in ("ap", "rp"):
+            row[k] = d[f"{k}_{m}"].mean()
+            if m != "marginal":
+                diff = (d[f"{k}_{m}"] - d[f"{k}_marginal"]).values
+                bs = np.array([rng.choice(diff, len(diff)).mean() for _ in range(2000)])
+                row.update({f"delta_{k}": diff.mean(), f"{k}_ci95_low": np.percentile(bs, 2.5),
+                            f"{k}_ci95_high": np.percentile(bs, 97.5)})
         if m != "marginal":
-            diff = (d[f"ap_{m}"] - d["ap_marginal"]).values
-            bs = np.array([rng.choice(diff, len(diff)).mean() for _ in range(2000)])
-            row.update(delta_ap=diff.mean(), ci95_low=np.percentile(bs, 2.5),
-                       ci95_high=np.percentile(bs, 97.5), frac_conditions_improved=(diff > 0).mean())
+            row["frac_conditions_improved_ap"] = ((d[f"ap_{m}"] - d["ap_marginal"]) > 0).mean()
         out.append(row)
     return pd.DataFrame(out)
 
