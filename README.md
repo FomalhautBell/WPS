@@ -47,11 +47,18 @@
 见 `MANIFEST.md`。原始矩阵（约 1 GB）、read counts Rdata（889 MB）、ESM 嵌入 sqlite（154 MB），
 以及 results 下的 `.pt/.npz/.npy/.bin`（2578 个，8.4 GB）均未入库，可从 Zenodo + 仓库脚本重建。
 
-## 已知问题
+## 已修复的问题（2026-11-29）
 
-1. `train_go_mlp_wald.py` 的 `summary_metrics.csv` 把 200 次 fold 评估当独立样本算 SEM/CI，
-   存在伪重复，CI 偏窄约 √20 倍；点估计不受影响。
-2. `--trend-every` 会把测试集指标写进 `mlp_epoch_trends.csv`（仅报告用途，请勿用于选 epoch）。
+1. **伪重复导致 CI 偏窄**：旧 `summary_metrics.csv` 把 20 次 repeat × 10 fold = 200 次评估
+   当独立样本算 SEM，实际 CI 宽度只有真实值的 **~0.2 倍**（偏窄约 5 倍）。
+   现已改为：每个 RNAi 基因先在其所有 repeat 上取均值（n≈1013），再对基因做 cluster bootstrap。
+   - 代码：`train_go_mlp_wald.py::summarise_results`
+   - 已有结果重算：`recompute_ci.py` → `summary_metrics_corrected.csv`（含旧/新 CI 对照列）
+2. **报告快照会泄露测试集**：`--trend-every` 原先默认把 test 指标写盘。
+   现改为默认只记 `training_huber` / `validation_huber`；要恢复旧行为必须显式加
+   `--unsafe-test-trends`，该开关的 help 与函数注释都标注了泄露风险。
+
+> 历史目录里已生成的 `mlp_epoch_trends.csv` 仍含 test 指标，**不要**用它挑 epoch。
 
 ## 引用
 

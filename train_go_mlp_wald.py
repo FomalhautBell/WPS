@@ -113,6 +113,15 @@ def parse_args() -> argparse.Namespace:
         help="Always complete --max-epochs; validation is still recorded internally.",
     )
     parser.add_argument(
+        "--unsafe-test-trends",
+        action="store_true",
+        help=(
+            "Also record held-out test metrics at every --trend-every snapshot. "
+            "Off by default: those numbers must never drive model or epoch selection. "
+            "When enabled the file is written to disk and is a documented leakage risk."
+        ),
+    )
+    parser.add_argument(
         "--checkpoint-every",
         type=int,
         default=0,
@@ -794,11 +803,19 @@ def prepare_output(args: argparse.Namespace) -> set[tuple[int, int]]:
 
 
 def summarise_results(output_dir: Path) -> None:
+    """Summarise metrics with intervals that respect the repeated-fold design.
+
+    Each RNAi gene is evaluated once per repeat (20 repeats x 10 folds). Treating the
+    200 fold evaluations as independent samples understates the standard error by
+    roughly sqrt(repeats).  We therefore collapse to one value per gene first and
+    report a cluster bootstrap over genes; the repeat-level SEM is reported too.
+    """
     per_rnai_path = output_dir / "per_rnai_metrics.csv"
     fold_path = output_dir / "fold_metrics.csv"
     if not fold_path.exists() or not per_rnai_path.exists():
         return
     fold = pd.read_csv(fold_path)
+    per_rnai = pd.read_csv(per_rnai_path)
     metric_columns = [
         "ntp_standardized_rmse",
         "skill_vs_ntp_null",
@@ -807,54 +824,88 @@ def summarise_results(output_dir: Path) -> None:
         "directional_agreement",
         "effect_norm_ratio",
     ]
+    rng = np.random.default_rng(20261129)
+    n_boot = 2000
     rows: list[dict[str, Any]] = []
-    for model, subset in fold.groupby("model", sort=False):
+    for model, subset in per_rnai.groupby("model", sort=False):
+        fold_subset = fold[fold["model"] == model]
         for metric in metric_columns:
-            values = subset[metric].dropna().to_numpy(dtype=float)
-            n = len(values)
-            mean = float(np.mean(values)) if n else np.nan
-            sd = float(np.std(values, ddof=1)) if n > 1 else np.nan
-            sem = sd / math.sqrt(n) if n > 1 else np.nan
+            gene_values = (
+                subset.groupby("rna_gene")[metric].mean().dropna().to_numpy(dtype=float)
+            )
+            n_gene = int(len(gene_values))
+            if n_gene == 0:
+                continue
+            mean = float(gene_values.mean())
+            draws = gene_values[rng.integers(0, n_gene, size=(n_boot, n_gene))].mean(axis=1)
+            ci_low = float(np.quantile(draws, 0.025))
+            ci_high = float(np.quantile(draws, 0.975))
+            repeat_values = (
+                subset.groupby("repeat")[metric].mean().dropna().to_numpy(dtype=float)
+            )
+            n_repeat = int(len(repeat_values))
+            repeat_sem = (
+                float(repeat_values.std(ddof=1) / math.sqrt(n_repeat))
+                if n_repeat > 1 else np.nan
+            )
+            fold_values = fold_subset[metric].dropna().to_numpy(dtype=float)
+            n_fold = int(len(fold_values))
+            fold_sem = (
+                float(fold_values.std(ddof=1) / math.sqrt(n_fold))
+                if n_fold > 1 else np.nan
+            )
             rows.append(
                 {
                     "model": model,
                     "metric": metric,
-                    "n_fold_evaluations": n,
+                    "n_genes": n_gene,
+                    "n_repeats": n_repeat,
+                    "n_fold_evaluations": n_fold,
                     "mean": mean,
-                    "sd": sd,
-                    "sem": sem,
-                    "ci95_low": mean - 1.96 * sem if n > 1 else np.nan,
-                    "ci95_high": mean + 1.96 * sem if n > 1 else np.nan,
-                    "median": float(np.median(values)) if n else np.nan,
+                    "ci95_low": ci_low,
+                    "ci95_high": ci_high,
+                    "ci95_width": ci_high - ci_low,
+                    "median_gene": float(np.median(gene_values)),
+                    "sem_repeat": repeat_sem,
+                    "sem_fold_pseudo": fold_sem,
+                    "note": "CI = cluster bootstrap over genes; sem_fold_pseudo is NOT valid",
                 }
             )
     pd.DataFrame(rows).to_csv(output_dir / "summary_metrics.csv", index=False)
-    per_rnai = pd.read_csv(per_rnai_path)
     per_rnai.groupby("model", sort=False)[metric_columns].mean().reset_index().to_csv(
         output_dir / "summary_metrics_micro.csv", index=False
     )
     trend_path = output_dir / "mlp_epoch_trends.csv"
     if trend_path.exists():
         trend = pd.read_csv(trend_path)
-        trend_metrics = ["training_huber", "validation_huber", *metric_columns]
+        trend_metrics = [
+            name for name in ["training_huber", "validation_huber", *metric_columns]
+            if name in trend.columns
+        ]
         trend_rows: list[dict[str, Any]] = []
         for epoch, subset in trend.groupby("epoch", sort=True):
             for metric in trend_metrics:
-                values = subset[metric].dropna().to_numpy(dtype=float)
-                n = len(values)
-                mean = float(np.mean(values)) if n else np.nan
-                sd = float(np.std(values, ddof=1)) if n > 1 else np.nan
-                sem = sd / math.sqrt(n) if n > 1 else np.nan
+                # Collapse to one value per repeat before any interval is computed.
+                per_repeat = (
+                    subset.groupby("repeat")[metric].mean().dropna().to_numpy(dtype=float)
+                )
+                n_repeat = int(len(per_repeat))
+                if n_repeat == 0:
+                    continue
+                mean = float(per_repeat.mean())
+                sem = (
+                    float(per_repeat.std(ddof=1) / math.sqrt(n_repeat))
+                    if n_repeat > 1 else np.nan
+                )
                 trend_rows.append(
                     {
                         "epoch": int(epoch),
                         "metric": metric,
-                        "n_fold_evaluations": n,
+                        "n_repeats": n_repeat,
                         "mean": mean,
-                        "sd": sd,
-                        "sem": sem,
-                        "ci95_low": mean - 1.96 * sem if n > 1 else np.nan,
-                        "ci95_high": mean + 1.96 * sem if n > 1 else np.nan,
+                        "sem_repeat": sem,
+                        "ci95_low": mean - 1.96 * sem if n_repeat > 1 else np.nan,
+                        "ci95_high": mean + 1.96 * sem if n_repeat > 1 else np.nan,
                     }
                 )
         pd.DataFrame(trend_rows).to_csv(output_dir / "summary_mlp_epoch_trends.csv", index=False)
@@ -942,7 +993,9 @@ def main() -> None:
         ridge.fit(embedding[train_rows], z_train.detach().cpu().numpy())
         train_similarity = x_all_norm[test_index] @ x_all_norm[train_index].T
         nearest_train_position = train_similarity.argmax(dim=1)
-        truth = wps[test_rows] if args.trend_every else None
+        # Test labels are only attached to the reporting snapshot when the caller
+        # explicitly opts in with --unsafe-test-trends.  Default: losses only.
+        truth = wps[test_rows] if (args.trend_every and args.unsafe_test_trends) else None
         truth_ranks = rankdata(truth, axis=1) if truth is not None else None
         trend_rows: list[dict[str, Any]] = []
         checkpoint_dir = (
@@ -968,14 +1021,7 @@ def main() -> None:
             training_huber: float,
             validation_huber: float,
         ) -> None:
-            if truth is None or truth_ranks is None:
-                return
-            with torch.no_grad():
-                prediction = (
-                    mu_t[None, :] + checkpoint_model(x_all[test_index]) @ vt
-                ).detach().cpu().numpy()
-            values = metric_arrays(prediction, truth, mu, tau, truth_ranks)
-            trend_row = {
+            trend_row: dict[str, Any] = {
                 "repeat": repeat,
                 "fold": fold,
                 "epoch": epoch,
@@ -983,15 +1029,29 @@ def main() -> None:
                 "svd_rank": int(vt.shape[0]),
                 "training_huber": training_huber,
                 "validation_huber": validation_huber,
-                **{name: float(array.mean()) for name, array in values.items()},
             }
+            if truth is not None and truth_ranks is not None:
+                # Explicitly opt-in diagnostic; never used for model selection.
+                with torch.no_grad():
+                    prediction = (
+                        mu_t[None, :] + checkpoint_model(x_all[test_index]) @ vt
+                    ).detach().cpu().numpy()
+                values = metric_arrays(prediction, truth, mu, tau, truth_ranks)
+                trend_row.update(
+                    {name: float(array.mean()) for name, array in values.items()}
+                )
             trend_rows.append(trend_row)
             if args.live_trend_output:
                 append_frame(pd.DataFrame([trend_row]), args.output_dir / "mlp_epoch_trends.csv")
+                detail = ""
+                if "ntp_standardized_rmse" in trend_row:
+                    detail = (
+                        f", RMSE={trend_row['ntp_standardized_rmse']:.4f}"
+                        f", skill={trend_row['skill_vs_ntp_null']:.4f}"
+                    )
                 print(
                     f"Trend repeat={repeat}/{args.repeats}, fold={fold}/{args.folds}, "
-                    f"epoch={epoch}; RMSE={trend_row['ntp_standardized_rmse']:.4f}, "
-                    f"skill={trend_row['skill_vs_ntp_null']:.4f}",
+                    f"epoch={epoch}; val_huber={validation_huber:.4f}{detail}",
                     flush=True,
                 )
 
