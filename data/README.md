@@ -20,6 +20,7 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `z_post_publication_log2FoldChange_raw_mat_NTP67.csv.gz` | 9491 × 67 | 对照 | 同上，log2FC 版 |
 | `cosineSimilarity_inputMat_stationery_metabolic.csv.gz` | 9491 × 1011 | WBGene | **稀疏掩码矩阵**：非零处 = 显著的 DE 调用，值为 raw log2FC；其余为 0 |
 | `iCEL1314.json` | 2230 反应 / 1533 代谢物 / 1314 基因 | WBGene | 线虫代谢网络模型 iCEL1314（COBRA JSON）。来源：<https://wormflux.umassmed.edu/Downloads/iCEL1314.json>，2026-11-29 取得；`wormpath/` 的通路层级与 `iCELgenes.csv` 来自同一站点 |
+| `string_6239_v12_wbgene_min400.tsv.gz` | 619,067 基因对 / 15,133 基因 | WBGene | STRING v12.0 线虫（taxon 6239）互作，`combined_score ≥ 400`，同工型按基因合并取最大分数（`build_string_genes.py` 生成）。来源：`stringdb-downloads.org/download/protein.links.v12.0/6239.protein.links.v12.0.txt.gz`，2026-11-29 取得；原始 60 MB 文件未入库。STRING 蛋白与 WBGene 一一对应（0 个歧义），覆盖 99.9% 的扰动基因、98.3% 的读出基因 |
 | `rdata_metaDataTable_RNAiID_WBID.csv` | 3708 行 | — | RNAi 元数据（RNAiID ↔ WBID、QC 标记、空载对照） |
 | `41467_2025_60154_MOESM5_ESM.xlsx` | — | — | 论文补充表 |
 
