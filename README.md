@@ -74,6 +74,7 @@ python eval_laplacian.py                                # 正则化拉普拉斯�
 ├── eval_kernels.py  eval_tree.py  eval_icel.py  eval_string.py
 ├── eval_magnitude.py  eval_pert_modules.py  eval_laplacian.py     # 各"一个一个加"的单因素实验
 ├── icel_graph.py  string_graph.py  laplacian_kernel.py  readout_modules.py   # 共享模块
+├── noise_floor.py  NOISE_FLOOR.md   # 构建体层噪声底：调用数 ≥21 的推导与脚本
 ├── explore_*.py                  # 探索性分析
 ├── build_string_genes.py  build_text_emb.py  qwen_embed.py  pool_local.py  esm_features.py   # 特征构建
 ├── compare_*.py  paired_*.py     # 扰动侧特征对比（ESM、SAE、文本）
