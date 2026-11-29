@@ -68,9 +68,9 @@ LEGACY_EXPECTED = {
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sparse-matrix", type=Path, default=Path("cosineSimilarity_inputMat_stationery_metabolic.csv"))
-    parser.add_argument("--dualfdr", type=Path, default=Path("z_post_publication_dualFDR_mat_full_matrix.WBID.csv"))
-    parser.add_argument("--wald", type=Path, default=Path("z_post_publication_normalized_wald_mat_full_matrix.WBID.csv"))
+    parser.add_argument("--sparse-matrix", type=Path, default=Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz"))
+    parser.add_argument("--dualfdr", type=Path, default=Path("data/z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz"))
+    parser.add_argument("--wald", type=Path, default=Path("data/z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz"))
     parser.add_argument("--gaf", type=Path, default=Path("worm_go/CAEEL-mod.gaf.gz"))
     parser.add_argument("--go-obo", type=Path, default=Path("worm_go/go-basic.obo"))
     parser.add_argument("--wormpath-xls", type=Path, default=Path("wormpath/GeneSetsAtFourLevels_WBID.xls"))

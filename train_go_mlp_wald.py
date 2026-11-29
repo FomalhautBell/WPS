@@ -9,7 +9,7 @@ fit within a training fold.
 Run with the user-selected ESMENV environment, for example:
   /root/miniconda3/envs/ESMENV/bin/python train_go_mlp_wald.py --repeats 20
 
-The script intentionally never reads cosineSimilarity_inputMat_stationery_metabolic.csv.
+The script intentionally never reads data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz.
 """
 
 from __future__ import annotations
@@ -58,13 +58,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--wps",
         type=Path,
-        default=Path("z_post_publication_normalized_wald_mat_full_matrix.WBID.csv"),
+        default=Path("data/z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz"),
         help="Dense WPS Wald-score matrix (readout genes x RNAi genes).",
     )
     parser.add_argument(
         "--ntp",
         type=Path,
-        default=Path("z_post_publication_normalized_wald_mat_full_matrix.NTP67.csv"),
+        default=Path("data/z_post_publication_normalized_wald_mat_full_matrix.NTP67.csv.gz"),
         help="NTP control matrix (readout genes x controls).",
     )
     parser.add_argument("--wormcat-dir", type=Path, default=Path("wormcat"))

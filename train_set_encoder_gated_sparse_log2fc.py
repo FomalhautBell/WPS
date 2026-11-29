@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gated × magnitude Set Encoder for sparse Log2FC prediction.
 
-The sole numerical matrix is ``cosineSimilarity_inputMat_stationery_metabolic.csv``
+The sole numerical matrix is ``data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz``
 (RNAi experiments × readout genes after transposition).  Its exact zeros are
 valid supervised targets; its nonzero pattern supplies the binary gate label.
 No NTP controls, NTP centre, or NTP noise scale are loaded or used.
@@ -53,7 +53,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--sparse-log2fc",
         type=Path,
-        default=Path("cosineSimilarity_inputMat_stationery_metabolic.csv"),
+        default=Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz"),
         help="Sparse Log2FC matrix; this is the only numerical target/context input.",
     )
     parser.add_argument("--wormcat-dir", type=Path, default=Path("wormcat"))

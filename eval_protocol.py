@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Single evaluation protocol for WPS: delta-AP versus the marginal baseline.
 
-Labels   : hard DE calls from cosineSimilarity_inputMat_stationery_metabolic.csv
+Labels   : hard DE calls from data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz
            (nonzero -> 1). Fixed, external, never re-estimated per fold.
 Splits   : repeated K-fold grouped by perturbed-gene WBID (no WBID is ever in
            both train and test).
@@ -33,8 +33,8 @@ from sklearn.model_selection import GroupKFold
 # conservative = max of the horizontal and vertical passes).  cos = the enriched,
 # analysis-friendly matrix (significant calls carried as their raw log2FC).
 LABEL_SOURCES = {
-    "dualfdr": "z_post_publication_dualFDR_mat_full_matrix.WBID.csv",
-    "cos": "cosineSimilarity_inputMat_stationery_metabolic.csv",
+    "dualfdr": "data/z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz",
+    "cos": "data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz",
 }
 GAF = "worm_go/CAEEL-mod.gaf.gz"
 OBO = "worm_go/go-basic.obo"

@@ -43,12 +43,12 @@ METHODS = ("ntp_null", "go_knn", "go_ridge", "go_wps_set_encoder", "wps_low_rank
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train GO + WPS set encoder with grouped RNAi CV.")
-    parser.add_argument("--wps", type=Path, default=Path("z_post_publication_normalized_wald_mat_full_matrix.WBID.csv"))
-    parser.add_argument("--ntp", type=Path, default=Path("z_post_publication_normalized_wald_mat_full_matrix.NTP67.csv"))
+    parser.add_argument("--wps", type=Path, default=Path("data/z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz"))
+    parser.add_argument("--ntp", type=Path, default=Path("data/z_post_publication_normalized_wald_mat_full_matrix.NTP67.csv.gz"))
     parser.add_argument(
         "--sparse-significance",
         type=Path,
-        default=Path("cosineSimilarity_inputMat_stationery_metabolic.csv"),
+        default=Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz"),
         help="Sparse matrix whose nonzero positions define the significant WPS evaluation mask.",
     )
     parser.add_argument("--wormcat-dir", type=Path, default=Path("wormcat"))

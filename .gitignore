@@ -14,3 +14,5 @@ results/**/*.pt
 results/**/*.npz
 results/**/*.npy
 results/**/*.bin
+# 未压缩的矩阵副本不要进库（data/ 里放 .gz）
+data/*.csv

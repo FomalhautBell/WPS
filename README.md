@@ -48,10 +48,10 @@
 - 严格嵌套审计：嵌套 0.424251 vs 非嵌套 0.429590，差 -0.0053（< 0.01 阈值，保留非嵌套）
 - oracle 天花板 0.382977（高可靠复发目标）：Ridge 94.0%，最终 Geo3 93.5%
 
-## 未入库的大文件
+## 数据
 
-见 `MANIFEST.md`。原始矩阵（约 1 GB）、read counts Rdata（889 MB）、ESM 嵌入 sqlite（154 MB），
-以及 results 下的 `.pt/.npz/.npy/.bin`（2578 个，8.4 GB）均未入库，可从 Zenodo + 仓库脚本重建。
+矩阵都在 `data/`（gzip 压缩，`pandas.read_csv` 可直接读），清单与口径见 `data/README.md`。
+仅 read counts 的 `.Rdata`（889 MB）与 ESM 嵌入 sqlite（154 MB）未入库，见 `MANIFEST.md`。
 
 ## 已修复的问题（2026-11-29）
 

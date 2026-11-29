@@ -12,7 +12,7 @@ import pandas as pd
 
 ROOT = Path("results/modular_lowrank_soft_lfdr_v1")
 LEGACY = Path("results/recall_priority_lfdr_soft_3x10")
-MATRIX = Path("cosineSimilarity_inputMat_stationery_metabolic.csv")
+MATRIX = Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz")
 
 
 def main() -> None:

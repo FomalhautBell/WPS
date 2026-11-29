@@ -42,7 +42,7 @@ def parse_args() -> argparse.Namespace:
         "--stage", choices=("prepare", "embed", "kernel-pca", "all"), default="all"
     )
     parser.add_argument(
-        "--wps", type=Path, default=Path("z_post_publication_normalized_wald_mat_full_matrix.WBID.csv")
+        "--wps", type=Path, default=Path("data/z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz")
     )
     parser.add_argument(
         "--cds-fasta",

@@ -34,7 +34,7 @@ GO_MODEL = "go_knn_matched_profile_subset"
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sparse-log2fc", type=Path, default=Path("cosineSimilarity_inputMat_stationery_metabolic.csv"))
+    parser.add_argument("--sparse-log2fc", type=Path, default=Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz"))
     parser.add_argument("--wormcat-dir", type=Path, default=Path("wormcat"))
     parser.add_argument("--gaf", type=Path, default=Path("worm_go/CAEEL-mod.gaf.gz"))
     parser.add_argument("--wormpath-level4", type=Path, default=Path("wormpath/GeneSetsAtFourLevels_WBID.xls"))

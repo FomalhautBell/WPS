@@ -3,7 +3,7 @@
 
 This isolated implementation leaves ``train_set_encoder_wps.py`` unchanged.
 The numerical WPS matrix is the aligned sparse table
-``cosineSimilarity_inputMat_stationery_metabolic.csv`` after ``asinh``
+``data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz`` after ``asinh``
 transformation. Every entry of every available sparse-Wald perturbation column,
 including numerical zeros, is supervised and evaluated.
 The dense WPS file is used solely for its canonical raw perturbation-column and
@@ -36,9 +36,9 @@ METHODS = ("ntp_null", "go_knn", "go_ridge", "go_wps_set_encoder", "wps_low_rank
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--wps", type=Path, default=Path("z_post_publication_normalized_wald_mat_full_matrix.WBID.csv"))
-    parser.add_argument("--ntp", type=Path, default=Path("z_post_publication_normalized_wald_mat_full_matrix.NTP67.csv"))
-    parser.add_argument("--sparse-significance", type=Path, default=Path("cosineSimilarity_inputMat_stationery_metabolic.csv"))
+    parser.add_argument("--wps", type=Path, default=Path("data/z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz"))
+    parser.add_argument("--ntp", type=Path, default=Path("data/z_post_publication_normalized_wald_mat_full_matrix.NTP67.csv.gz"))
+    parser.add_argument("--sparse-significance", type=Path, default=Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz"))
     parser.add_argument("--wormcat-dir", type=Path, default=Path("wormcat"))
     parser.add_argument("--gaf", type=Path, default=Path("worm_go/CAEEL-mod.gaf.gz"))
     parser.add_argument("--wormpath-level4", type=Path, default=Path("wormpath/GeneSetsAtFourLevels_WBID.xls"))

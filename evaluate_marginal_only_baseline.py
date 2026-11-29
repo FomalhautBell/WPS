@@ -26,7 +26,7 @@ MODEL_NAME = "marginal_readout_prevalence"
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sparse-log2fc", type=Path, default=Path("cosineSimilarity_inputMat_stationery_metabolic.csv"))
+    parser.add_argument("--sparse-log2fc", type=Path, default=Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz"))
     parser.add_argument("--splits-dir", type=Path, required=True, help="Saved `splits/` directory from the KNN run.")
     parser.add_argument("--knn-summary", type=Path, required=True, help="summary_metrics.csv from the completed KNN run.")
     parser.add_argument("--output-dir", type=Path, required=True, help="New directory; it must not already exist.")

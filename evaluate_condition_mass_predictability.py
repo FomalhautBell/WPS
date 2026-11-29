@@ -22,7 +22,7 @@ import train_soft_lfdr_dag_deepsets as core
 RESULT = Path("results/modular_lowrank_soft_lfdr_v1")
 LEGACY = Path("results/recall_priority_lfdr_soft_3x10")
 BASE = Path("results/soft_lfdr_four_models_fixed_v1")
-MATRIX = Path("cosineSimilarity_inputMat_stationery_metabolic.csv")
+MATRIX = Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz")
 K_VALUES = (8, 16, 32, 64, 128)
 ALPHAS = (0.1, 1.0, 10.0, 100.0, 1000.0)
 

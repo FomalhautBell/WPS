@@ -50,7 +50,7 @@ class FusionConfig:
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--sparse-matrix", type=Path, default=Path("cosineSimilarity_inputMat_stationery_metabolic.csv"))
+    p.add_argument("--sparse-matrix", type=Path, default=Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz"))
     p.add_argument("--esm-db", type=Path, default=Path("esm/worm_esmc600_gene_embeddings.sqlite"))
     p.add_argument("--gaf", type=Path, default=Path("worm_go/CAEEL-mod.gaf.gz"))
     p.add_argument("--go-obo", type=Path, default=Path("worm_go/go-basic.obo"))

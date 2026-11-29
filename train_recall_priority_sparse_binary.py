@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recall-priority modelling with fold-local lfdr soft targets.
 
-Hard evaluation labels come from ``cosineSimilarity_inputMat_stationery_metabolic.csv``
+Hard evaluation labels come from ``data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz``
 (zero/nonzero). Training targets are fold-local continuous lfdr soft labels
 computed from normalized Wald statistics with R ``qvalue::lfdr``. Source CSVs
 are never altered.
@@ -92,11 +92,11 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--sparse-log2fc", type=Path,
-        default=Path("cosineSimilarity_inputMat_stationery_metabolic.csv"),
+        default=Path("data/cosineSimilarity_inputMat_stationery_metabolic.csv.gz"),
     )
     parser.add_argument(
         "--normalized-wald", type=Path,
-        default=Path("z_post_publication_normalized_wald_mat_full_matrix.WBID.csv"),
+        default=Path("data/z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz"),
         help="Wald matrix used only to derive fold-local lfdr soft targets.",
     )
     parser.add_argument("--lfdr-r-script", type=Path, default=Path("compute_lfdr_soft_labels_from_binary.R"))
