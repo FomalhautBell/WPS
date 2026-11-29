@@ -51,11 +51,12 @@ OBO = "worm_go/go-basic.obo"
 MIN_POS = 10           # eligibility threshold (primary); 5 and 20 reported as sensitivity
 K_NEIGHBORS = 31       # fixed
 RIDGE_ALPHA = 10.0     # fixed
+BILINEAR_ALPHA = 10.0  # fixed; readout-side ridge shares the same lambda
 TERM_MIN, TERM_MAX = 2, 150
 RESP_MIN = 5           # hurdle: a training construct is "responsive" if it has >= RESP_MIN positives
 BASE_MODELS = ("knn", "ridge")
 RESP_MODELS = ("marginal_resp", "knn_resp", "ridge_resp")   # trained on responsive constructs only
-MODELS = BASE_MODELS + RESP_MODELS
+MODELS = BASE_MODELS + RESP_MODELS + ("bilinear",)
 GATE_THRESHOLDS = (1, 10)
 LOG2_1P5 = float(np.log2(1.5))
 
@@ -113,7 +114,11 @@ def flagged_wbids():
     return set(m.loc[bad, "RNAi_WBID"])
 
 
-def go_features(conds):
+def _go_ann():
+    """Gene -> GO term set (with ancestors), parsed once per process."""
+    cache = getattr(_go_ann, "_cache", None)
+    if cache is not None:
+        return cache
     parents, cur = collections.defaultdict(set), None
     for line in open(OBO):
         line = line.strip()
@@ -140,15 +145,42 @@ def go_features(conds):
         f = line.split("\t")
         if "NOT" not in f[3]:
             ann[f[1]] |= anc(f[4])
-    counts = collections.Counter(t for c in set(conds) for t in ann.get(c, ()))   # per distinct WBID
-    keep = {t: i for i, t in enumerate(t for t, n in counts.items() if TERM_MIN <= n <= TERM_MAX)}
-    X = np.zeros((len(conds), len(keep)), np.float32)
-    for i, c in enumerate(conds):
-        for t in ann.get(c, ()):
-            if t in keep:
-                X[i, keep[t]] = 1
+    _go_ann._cache = ann
+    return ann
+
+
+def _term_space(ann, genes):
+    """Sorted GO terms whose occurrence count over `genes` is in [TERM_MIN, TERM_MAX]."""
+    counts = collections.Counter(t for g in set(genes) for t in ann.get(g, ()))
+    return sorted(t for t, n in counts.items() if TERM_MIN <= n <= TERM_MAX)
+
+
+def _build(ann, genes, terms):
+    pos = {t: i for i, t in enumerate(terms)}
+    X = np.zeros((len(genes), len(terms)), np.float32)
+    for i, g in enumerate(genes):
+        for t in ann.get(g, ()):
+            j = pos.get(t)
+            if j is not None:
+                X[i, j] = 1.0
     return X
 
+
+def go_features(genes):
+    """Perturbation-side GO matrix; terms are defined on the perturbed genes."""
+    ann = _go_ann()
+    return _build(ann, genes, _term_space(ann, genes))
+
+
+def go_shared_features(pert_genes, readout_genes):
+    """Both sides in one GO space (terms defined on the perturbed genes).
+
+    The bilinear model needs a shared feature space, so the readout matrix reuses
+    exactly the perturbation-side term set rather than deriving its own.
+    """
+    ann = _go_ann()
+    terms = _term_space(ann, pert_genes)
+    return _build(ann, pert_genes, terms), _build(ann, readout_genes, terms)
 
 def predict(model, Xtr, Ytr, Xte, marg):
     """Scores (n_test x n_readouts). Rows without annotation fall back to marginal."""
@@ -190,8 +222,14 @@ def gate_scores(Xtr, ytr, Xte):
     return mu + (B @ A.T) @ coef
 
 
-def run(Y, X, groups, repeats, folds, seed, tested=None):
+def run(Y, X, groups, repeats, folds, seed, tested=None, Xr=None):
+    """X = perturbation-side features; Xr (optional) = readout-side features for bilinear."""
     rows, gate = [], []
+    norm = lambda M: M / np.maximum(np.linalg.norm(M, axis=1, keepdims=True), 1e-9)
+    if Xr is not None:
+        from scipy.linalg import cho_factor
+        Br = norm(Xr)
+        Gr_c = cho_factor(Br.T @ Br + BILINEAR_ALPHA * np.eye(Br.shape[1]))
     for r in range(repeats):
         rng = np.random.default_rng(seed + r)
         perm = rng.permutation(len(groups))  # GroupKFold is deterministic; shuffle order per repeat
@@ -200,6 +238,15 @@ def run(Y, X, groups, repeats, folds, seed, tested=None):
             assert not set(groups[tr]) & set(groups[te]), "group leak between train and test"
             marg = Y[tr].mean(0)
             scores = {m: predict(m, X[tr], Y[tr], X[te], marg) for m in BASE_MODELS}
+            if Xr is not None:
+                from scipy.linalg import cho_factor, cho_solve
+                A = norm(X[tr])
+                Gp_c = cho_factor(A.T @ A + BILINEAR_ALPHA * np.eye(A.shape[1]))
+                M = A.T @ (Y[tr] - marg) @ Br
+                W = cho_solve(Gp_c, cho_solve(Gr_c, M.T).T)
+                S_bil = norm(X[te]) @ W @ Br.T + marg
+                S_bil[X[te].sum(1) == 0] = marg
+                scores["bilinear"] = S_bil
             resp = Y[tr].sum(1) >= RESP_MIN          # training-side hurdle; test labels never used
             marg_r = Y[tr][resp].mean(0)
             scores["marginal_resp"] = np.tile(marg_r, (len(te), 1))
@@ -304,10 +351,11 @@ def main():
         keep = ~np.isin(groups, list(flagged_wbids()))
     Y, groups = Y[keep], groups[keep]
     tested = tested[keep] if tested is not None else None
-    X = go_features(list(groups))
+    X, Xr = go_shared_features(list(groups), readouts)
     if a.shuffle_control:
         X = X[np.random.default_rng(a.seed).permutation(len(groups))]
-    df, gate = run(Y, X, groups, a.repeats, a.folds, a.seed, tested if a.tested_only else None)
+    df, gate = run(Y, X, groups, a.repeats, a.folds, a.seed,
+                   tested if a.tested_only else None, Xr=Xr)
 
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / f"per_condition_{tag}.csv", index=False)
