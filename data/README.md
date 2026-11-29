@@ -12,7 +12,7 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | 文件 | 形状 | 键 | 内容 |
 |---|---|---|---|
 | `z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz` | 9491 × 1013 | WBGene | EmpirDE 校正后的 Wald 检验统计量，有正负（约 −34 … +114） |
-| `z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz` | 9491 × 1013 | WBGene | EmpirDE 的 dualFDR（0–1，含约 29% 的 NaN，即未检验的配对）。用于调用 DE 的阈值见下，**不要默认是 0.05** |
+| `z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz` | 9491 × 1013 | WBGene | EmpirDE 的 dualFDR（0–1，含约 29% 的 NaN，即未检验的配对）。DE 调用阈值为 **FDR < 0.05**（作者口头确认，非书面出处）；门户导出另用 FDR < 0.1 & FC > 1.5，见下 |
 | `z_post_publication_log2FoldChange_raw_mat_full_matrix.WBID.csv.gz` | 9491 × 1013 | WBGene | DESeq2 原始 log2FC（未剪裁/未收缩） |
 | `z_post_publication_log2FoldChange_raw_mat_full_matrix.csv.gz` | 9491 × 1109 | RNAi 构建体 | 同上，但按构建体键控（每个基因可能有多个构建体） |
 | `z_post_publication_normalized_wald_mat_full_matrix.pre_RNAi_WBID.csv.gz` | 9491 × 1109 | RNAi 构建体 | RNAi 归一化前的 Wald 统计量 |
