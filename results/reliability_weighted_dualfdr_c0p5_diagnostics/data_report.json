@@ -1,0 +1,9 @@
+{
+  "label_source": "dualFDR",
+  "label_locality": "global (EmpirDE estimated over full library)",
+  "na_policy": "FDR=1, hence Y=0",
+  "mapping": "clip((1 - FDR - c) / (1 - c), 0, 1)",
+  "dualfdr_c": 0.5,
+  "conditions": 1011,
+  "readouts": 9491
+}

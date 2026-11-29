@@ -1,0 +1,126 @@
+[setup] device=cuda; response source only=cosineSimilarity_inputMat_stationery_metabolic.csv
+[setup] isolated worker selection: [(2, 10)]
+[setup] building annotation feature matrices (not labels)...
+[setup] building Jaccard annotation kNN graph and random-edge control...
+
+[repeat=2 fold=10] train=733 val=179 test=99
+[repeat=2 fold=10] Ridge trial 1
+[repeat=2 fold=10] Ridge trial 2
+[repeat=2 fold=10] Ridge trial 3
+[repeat=2 fold=10] Ridge trial 4
+[repeat=2 fold=10] Ridge trial 5
+[repeat=2 fold=10] Ridge trial 6
+[repeat=2 fold=10] Ridge trial 7
+[repeat=2 fold=10] Ridge trial 8
+/root/miniconda3/envs/ESMENV/lib/python3.11/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+[repeat=2 fold=10] KNN trial 1
+[repeat=2 fold=10] KNN trial 2
+[repeat=2 fold=10] KNN trial 3
+[repeat=2 fold=10] KNN trial 4
+[repeat=2 fold=10] KNN trial 5
+[repeat=2 fold=10] KNN trial 6
+[repeat=2 fold=10] MLP Focal-Tversky trial 1/15 α=0.6 γ=1.0
+[repeat=2 fold=10] MLP Focal-Tversky trial 2/15 α=0.6 γ=1.5
+[repeat=2 fold=10] MLP Focal-Tversky trial 3/15 α=0.6 γ=2.0
+[repeat=2 fold=10] MLP Focal-Tversky trial 4/15 α=0.7 γ=1.0
+[repeat=2 fold=10] MLP Focal-Tversky trial 5/15 α=0.7 γ=1.5
+[repeat=2 fold=10] MLP Focal-Tversky trial 6/15 α=0.7 γ=2.0
+[repeat=2 fold=10] MLP Focal-Tversky trial 7/15 α=0.75 γ=1.0
+[repeat=2 fold=10] MLP Focal-Tversky trial 8/15 α=0.75 γ=1.5
+[repeat=2 fold=10] MLP Focal-Tversky trial 9/15 α=0.75 γ=2.0
+[repeat=2 fold=10] MLP Focal-Tversky trial 10/15 α=0.8 γ=1.0
+[repeat=2 fold=10] MLP Focal-Tversky trial 11/15 α=0.8 γ=1.5
+[repeat=2 fold=10] MLP Focal-Tversky trial 12/15 α=0.8 γ=2.0
+[repeat=2 fold=10] MLP Focal-Tversky trial 13/15 α=0.85 γ=1.0
+[repeat=2 fold=10] MLP Focal-Tversky trial 14/15 α=0.85 γ=1.5
+[repeat=2 fold=10] MLP Focal-Tversky trial 15/15 α=0.85 γ=2.0
+[repeat=2 fold=10] MLP outer refit: epoch=5, NeuralConfig(alpha=0.6, gamma=2.0, learning_rate=0.001, weight_decay=0.0001, lambda_rank=0.0)
+[repeat=2 fold=10] gnn_annotation_knn trial 1/45 gcn α=0.6 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 2/45 gcn α=0.6 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 3/45 gcn α=0.6 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 4/45 gcn α=0.7 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 5/45 gcn α=0.7 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 6/45 gcn α=0.7 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 7/45 gcn α=0.75 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 8/45 gcn α=0.75 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 9/45 gcn α=0.75 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 10/45 gcn α=0.8 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 11/45 gcn α=0.8 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 12/45 gcn α=0.8 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 13/45 gcn α=0.85 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 14/45 gcn α=0.85 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 15/45 gcn α=0.85 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 16/45 gat α=0.6 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 17/45 gat α=0.6 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 18/45 gat α=0.6 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 19/45 gat α=0.7 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 20/45 gat α=0.7 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 21/45 gat α=0.7 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 22/45 gat α=0.75 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 23/45 gat α=0.75 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 24/45 gat α=0.75 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 25/45 gat α=0.8 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 26/45 gat α=0.8 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 27/45 gat α=0.8 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 28/45 gat α=0.85 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 29/45 gat α=0.85 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 30/45 gat α=0.85 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 31/45 sgc α=0.6 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 32/45 sgc α=0.6 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 33/45 sgc α=0.6 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 34/45 sgc α=0.7 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 35/45 sgc α=0.7 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 36/45 sgc α=0.7 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 37/45 sgc α=0.75 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 38/45 sgc α=0.75 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 39/45 sgc α=0.75 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 40/45 sgc α=0.8 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 41/45 sgc α=0.8 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 42/45 sgc α=0.8 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn trial 43/45 sgc α=0.85 γ=1.0
+[repeat=2 fold=10] gnn_annotation_knn trial 44/45 sgc α=0.85 γ=1.5
+[repeat=2 fold=10] gnn_annotation_knn trial 45/45 sgc α=0.85 γ=2.0
+[repeat=2 fold=10] gnn_annotation_knn outer refit: gcn, epoch=12
+[repeat=2 fold=10] gnn_random_edge_control trial 1/1 gcn α=0.7 γ=1.0
+[repeat=2 fold=10] gnn_random_edge_control outer refit: gcn, epoch=10
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 20132 (\N{CJK UNIFIED IDEOGRAPH-4EA4}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 21449 (\N{CJK UNIFIED IDEOGRAPH-53C9}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 39564 (\N{CJK UNIFIED IDEOGRAPH-9A8C}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 35777 (\N{CJK UNIFIED IDEOGRAPH-8BC1}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 26354 (\N{CJK UNIFIED IDEOGRAPH-66F2}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 32447 (\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 20132 (\N{CJK UNIFIED IDEOGRAPH-4EA4}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 21449 (\N{CJK UNIFIED IDEOGRAPH-53C9}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 39564 (\N{CJK UNIFIED IDEOGRAPH-9A8C}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 35777 (\N{CJK UNIFIED IDEOGRAPH-8BC1}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 26354 (\N{CJK UNIFIED IDEOGRAPH-66F2}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 32447 (\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 39640 (\N{CJK UNIFIED IDEOGRAPH-9AD8}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 21484 (\N{CJK UNIFIED IDEOGRAPH-53EC}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 22238 (\N{CJK UNIFIED IDEOGRAPH-56DE}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 25918 (\N{CJK UNIFIED IDEOGRAPH-653E}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 22823 (\N{CJK UNIFIED IDEOGRAPH-5927}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+
+[complete] outputs written to results/recall_priority_parallel_shards/r2_f10

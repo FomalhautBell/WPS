@@ -1,0 +1,205 @@
+{
+  "best_epoch": 16,
+  "best_validation_recall_c5": 0.24724510503291935,
+  "selection_starts_after_focal_epoch": 12,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2126249626278878
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.1819222927093507,
+      "macro_recall_c1": 0.07985968632441402,
+      "macro_precision_c1": 0.03379468686845736,
+      "macro_recall_c2": 0.13137456906428122,
+      "macro_precision_c2": 0.028912171349536022,
+      "macro_recall_c5": 0.2476069963720763,
+      "macro_precision_c5": 0.023084732705095087,
+      "macro_precision_at_recall_0.80": 0.0399853865804606,
+      "macro_precision_at_recall_0.90": 0.03754079199247031,
+      "macro_precision_at_recall_0.95": 0.036188313170446504,
+      "macro_precision_at_recall_0.99": 0.03457120813301284,
+      "selection_recall_c5": 0.2476069963720763,
+      "selection_precision_c5": 0.05280632606290501,
+      "validation_threshold_recall_0.90": 0.16763249039649963,
+      "selection_eligible": false
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.1713573440909386
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.16752048432827,
+      "macro_recall_c1": 0.08890743257806863,
+      "macro_precision_c1": 0.03701161754440443,
+      "macro_recall_c2": 0.13923312651583925,
+      "macro_precision_c2": 0.03040194302180074,
+      "macro_recall_c5": 0.2541246631614861,
+      "macro_precision_c5": 0.024125073782644967,
+      "macro_precision_at_recall_0.80": 0.04012471323307663,
+      "macro_precision_at_recall_0.90": 0.03779577480974345,
+      "macro_precision_at_recall_0.95": 0.036448557248997926,
+      "macro_precision_at_recall_0.99": 0.03454929326969512,
+      "selection_recall_c5": 0.2541246631614861,
+      "selection_precision_c5": 0.055186106277800365,
+      "validation_threshold_recall_0.90": 0.17058265209197998,
+      "selection_eligible": false
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6771770998835563
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.6484397687017918,
+      "macro_recall_c1": 0.07520155109350879,
+      "macro_precision_c1": 0.032164273352797944,
+      "macro_recall_c2": 0.12138927135727413,
+      "macro_precision_c2": 0.027671244729704364,
+      "macro_recall_c5": 0.23726145176447258,
+      "macro_precision_c5": 0.02274870627437495,
+      "macro_precision_at_recall_0.80": 0.04027621406084329,
+      "macro_precision_at_recall_0.90": 0.03755145959580712,
+      "macro_precision_at_recall_0.95": 0.03608415247884928,
+      "macro_precision_at_recall_0.99": 0.03462062873405364,
+      "selection_recall_c5": 0.23726145176447258,
+      "selection_precision_c5": 0.05203766560263271,
+      "validation_threshold_recall_0.90": 0.1643662452697754,
+      "selection_eligible": false
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6473023630678654
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.6442530058324337,
+      "macro_recall_c1": 0.08105259907262014,
+      "macro_precision_c1": 0.03395211100129133,
+      "macro_recall_c2": 0.12667717750488683,
+      "macro_precision_c2": 0.028226774205741108,
+      "macro_recall_c5": 0.24590846529735363,
+      "macro_precision_c5": 0.023319622238409984,
+      "macro_precision_at_recall_0.80": 0.039792713252156754,
+      "macro_precision_at_recall_0.90": 0.03701679075399675,
+      "macro_precision_at_recall_0.95": 0.03557522252788055,
+      "macro_precision_at_recall_0.99": 0.03445742434376647,
+      "selection_recall_c5": 0.24590846529735363,
+      "selection_precision_c5": 0.05334363587036284,
+      "validation_threshold_recall_0.90": 0.14961542189121246,
+      "selection_eligible": false
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.6369969621300697
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.6352729111909866,
+      "macro_recall_c1": 0.07930083828023261,
+      "macro_precision_c1": 0.034553737217671646,
+      "macro_recall_c2": 0.1314118354115587,
+      "macro_precision_c2": 0.02933255771177206,
+      "macro_recall_c5": 0.24247866843418117,
+      "macro_precision_c5": 0.02306099856790107,
+      "macro_precision_at_recall_0.80": 0.03968162474035787,
+      "macro_precision_at_recall_0.90": 0.03713200363846153,
+      "macro_precision_at_recall_0.95": 0.03561358530977703,
+      "macro_precision_at_recall_0.99": 0.0344357060434141,
+      "selection_recall_c5": 0.24247866843418117,
+      "selection_precision_c5": 0.05275203422407369,
+      "validation_threshold_recall_0.90": 0.15130123496055603,
+      "selection_eligible": false
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.6323295705020427
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.627657126635313,
+      "macro_recall_c1": 0.0795149132367247,
+      "macro_precision_c1": 0.03402862193845801,
+      "macro_recall_c2": 0.13513945672282218,
+      "macro_precision_c2": 0.030138956677775112,
+      "macro_recall_c5": 0.24779476186137286,
+      "macro_precision_c5": 0.023562818488400885,
+      "macro_precision_at_recall_0.80": 0.03972771993240862,
+      "macro_precision_at_recall_0.90": 0.03713675075616733,
+      "macro_precision_at_recall_0.95": 0.035774478972650306,
+      "macro_precision_at_recall_0.99": 0.03448671384453559,
+      "selection_recall_c5": 0.24779476186137286,
+      "selection_precision_c5": 0.05389994729221703,
+      "validation_threshold_recall_0.90": 0.1528816819190979,
+      "selection_eligible": false
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.6233536846935749
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.6281923227012157,
+      "macro_recall_c1": 0.08188007797993799,
+      "macro_precision_c1": 0.03393114110327225,
+      "macro_recall_c2": 0.13445547132398142,
+      "macro_precision_c2": 0.02964072473815746,
+      "macro_recall_c5": 0.24646027296580972,
+      "macro_precision_c5": 0.023419422365173012,
+      "macro_precision_at_recall_0.80": 0.04034729371186731,
+      "macro_precision_at_recall_0.90": 0.037393707012055286,
+      "macro_precision_at_recall_0.95": 0.0358450380022847,
+      "macro_precision_at_recall_0.99": 0.03455063235213938,
+      "selection_recall_c5": 0.24646027296580972,
+      "selection_precision_c5": 0.053571928660333265,
+      "validation_threshold_recall_0.90": 0.1578337401151657,
+      "selection_eligible": false
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.6312062479555607
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.6196990743279457,
+      "macro_recall_c1": 0.07952612029134269,
+      "macro_precision_c1": 0.032582109221453485,
+      "macro_recall_c2": 0.12991061669632992,
+      "macro_precision_c2": 0.02915563377982184,
+      "macro_recall_c5": 0.24724510503291935,
+      "macro_precision_c5": 0.023309786737310458,
+      "macro_precision_at_recall_0.80": 0.039753349055626094,
+      "macro_precision_at_recall_0.90": 0.03715249215887438,
+      "macro_precision_at_recall_0.95": 0.035786934749985164,
+      "macro_precision_at_recall_0.99": 0.03448092761819564,
+      "selection_recall_c5": 0.24724510503291935,
+      "selection_precision_c5": 0.0533211371615977,
+      "validation_threshold_recall_0.90": 0.15625329315662384,
+      "selection_eligible": true
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.6157641462981701
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.611801466345787,
+      "macro_recall_c1": 0.0761263605989626,
+      "macro_precision_c1": 0.03221370803338016,
+      "macro_recall_c2": 0.12811681399666533,
+      "macro_precision_c2": 0.028470141368378298,
+      "macro_recall_c5": 0.24072260608127122,
+      "macro_precision_c5": 0.022666864834142663,
+      "macro_precision_at_recall_0.80": 0.03972663030596139,
+      "macro_precision_at_recall_0.90": 0.03698315741388718,
+      "macro_precision_at_recall_0.95": 0.03573218223075529,
+      "macro_precision_at_recall_0.99": 0.03446752632075302,
+      "selection_recall_c5": 0.24072260608127127,
+      "selection_precision_c5": 0.05185045330810133,
+      "validation_threshold_recall_0.90": 0.15404066443443298,
+      "selection_eligible": true
+    }
+  ]
+}

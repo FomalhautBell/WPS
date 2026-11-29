@@ -1,0 +1,403 @@
+Building external IC-weighted annotation embeddings...
+Sparse Log2FC: 1011 experiments / 968 RNAi genes / 9491 readouts; Set Encoder targets=798; nonzero labels=110,643; dW=256.
+repeat=1 fold=1 initial batch: L_main=0.0224223; L_gate=0.692765; L_main/L_gate=0.0323664; lambda=0.5
+Completed repeat=1/20, fold=1/10; lambda=0.5; significant-skill=0.0928; gate-AUROC=0.4118; gate-AUPRC=0.0105; AUPRC/prevalence=1.10x; elapsed=1.6 min
+repeat=1 fold=2 initial batch: L_main=0.0159074; L_gate=0.692422; L_main/L_gate=0.0229736; lambda=0.5
+Completed repeat=1/20, fold=2/10; lambda=0.5; significant-skill=0.0712; gate-AUROC=0.4139; gate-AUPRC=0.0295; AUPRC/prevalence=1.35x; elapsed=3.0 min
+repeat=1 fold=3 initial batch: L_main=0.0187999; L_gate=0.694034; L_main/L_gate=0.0270879; lambda=0.5
+Completed repeat=1/20, fold=3/10; lambda=0.5; significant-skill=0.2436; gate-AUROC=0.5469; gate-AUPRC=0.0252; AUPRC/prevalence=2.09x; elapsed=4.6 min
+repeat=1 fold=4 initial batch: L_main=0.0203371; L_gate=0.69225; L_main/L_gate=0.0293782; lambda=0.5
+Completed repeat=1/20, fold=4/10; lambda=0.5; significant-skill=0.3915; gate-AUROC=0.7394; gate-AUPRC=0.1118; AUPRC/prevalence=11.28x; elapsed=6.1 min
+repeat=1 fold=5 initial batch: L_main=0.0118753; L_gate=0.694625; L_main/L_gate=0.0170959; lambda=0.5
+Completed repeat=1/20, fold=5/10; lambda=0.5; significant-skill=0.2672; gate-AUROC=0.7473; gate-AUPRC=0.0785; AUPRC/prevalence=7.25x; elapsed=8.5 min
+repeat=1 fold=6 initial batch: L_main=0.0193033; L_gate=0.693559; L_main/L_gate=0.0278323; lambda=0.5
+Completed repeat=1/20, fold=6/10; lambda=0.5; significant-skill=0.1860; gate-AUROC=0.5076; gate-AUPRC=0.0356; AUPRC/prevalence=2.95x; elapsed=10.2 min
+repeat=1 fold=7 initial batch: L_main=0.0109326; L_gate=0.691645; L_main/L_gate=0.0158067; lambda=0.5
+Completed repeat=1/20, fold=7/10; lambda=0.5; significant-skill=0.0929; gate-AUROC=0.4163; gate-AUPRC=0.0277; AUPRC/prevalence=1.24x; elapsed=12.2 min
+repeat=1 fold=8 initial batch: L_main=0.0183745; L_gate=0.693458; L_main/L_gate=0.026497; lambda=0.5
+Completed repeat=1/20, fold=8/10; lambda=0.5; significant-skill=0.1478; gate-AUROC=0.4915; gate-AUPRC=0.0633; AUPRC/prevalence=4.53x; elapsed=14.5 min
+repeat=1 fold=9 initial batch: L_main=0.0187566; L_gate=0.693595; L_main/L_gate=0.0270426; lambda=0.5
+Completed repeat=1/20, fold=9/10; lambda=0.5; significant-skill=0.1588; gate-AUROC=0.5085; gate-AUPRC=0.0324; AUPRC/prevalence=3.10x; elapsed=16.1 min
+repeat=1 fold=10 initial batch: L_main=0.0194352; L_gate=0.693982; L_main/L_gate=0.0280053; lambda=0.5
+Completed repeat=1/20, fold=10/10; lambda=0.5; significant-skill=0.1833; gate-AUROC=0.4680; gate-AUPRC=0.0182; AUPRC/prevalence=1.71x; elapsed=17.5 min
+repeat=2 fold=1 initial batch: L_main=0.0189275; L_gate=0.692583; L_main/L_gate=0.0273289; lambda=0.5
+Completed repeat=2/20, fold=1/10; lambda=0.5; significant-skill=0.1676; gate-AUROC=0.5402; gate-AUPRC=0.0409; AUPRC/prevalence=2.53x; elapsed=19.1 min
+repeat=2 fold=2 initial batch: L_main=0.0191728; L_gate=0.693703; L_main/L_gate=0.0276383; lambda=0.5
+Completed repeat=2/20, fold=2/10; lambda=0.5; significant-skill=0.1943; gate-AUROC=0.5064; gate-AUPRC=0.0351; AUPRC/prevalence=2.30x; elapsed=20.6 min
+repeat=2 fold=3 initial batch: L_main=0.0189099; L_gate=0.692682; L_main/L_gate=0.0272995; lambda=0.5
+Completed repeat=2/20, fold=3/10; lambda=0.5; significant-skill=0.1320; gate-AUROC=0.4542; gate-AUPRC=0.0296; AUPRC/prevalence=1.80x; elapsed=22.6 min
+repeat=2 fold=4 initial batch: L_main=0.0154804; L_gate=0.6933; L_main/L_gate=0.0223286; lambda=0.5
+Completed repeat=2/20, fold=4/10; lambda=0.5; significant-skill=0.2934; gate-AUROC=0.5857; gate-AUPRC=0.0542; AUPRC/prevalence=3.85x; elapsed=24.1 min
+repeat=2 fold=5 initial batch: L_main=0.0179461; L_gate=0.693601; L_main/L_gate=0.0258738; lambda=0.5
+Completed repeat=2/20, fold=5/10; lambda=0.5; significant-skill=0.1051; gate-AUROC=0.4260; gate-AUPRC=0.0212; AUPRC/prevalence=1.46x; elapsed=25.5 min
+repeat=2 fold=6 initial batch: L_main=0.0108002; L_gate=0.693107; L_main/L_gate=0.0155823; lambda=0.5
+Completed repeat=2/20, fold=6/10; lambda=0.5; significant-skill=0.1431; gate-AUROC=0.4767; gate-AUPRC=0.0418; AUPRC/prevalence=4.51x; elapsed=26.9 min
+repeat=2 fold=7 initial batch: L_main=0.025068; L_gate=0.693309; L_main/L_gate=0.0361571; lambda=0.5
+Completed repeat=2/20, fold=7/10; lambda=0.5; significant-skill=0.1583; gate-AUROC=0.4660; gate-AUPRC=0.0264; AUPRC/prevalence=2.74x; elapsed=28.4 min
+repeat=2 fold=8 initial batch: L_main=0.012103; L_gate=0.693536; L_main/L_gate=0.0174511; lambda=0.5
+Completed repeat=2/20, fold=8/10; lambda=0.5; significant-skill=0.0772; gate-AUROC=0.4860; gate-AUPRC=0.0197; AUPRC/prevalence=1.03x; elapsed=29.9 min
+repeat=2 fold=9 initial batch: L_main=0.0209474; L_gate=0.69391; L_main/L_gate=0.0301874; lambda=0.5
+Completed repeat=2/20, fold=9/10; lambda=0.5; significant-skill=0.2254; gate-AUROC=0.5788; gate-AUPRC=0.0388; AUPRC/prevalence=5.15x; elapsed=31.6 min
+repeat=2 fold=10 initial batch: L_main=0.0192693; L_gate=0.693793; L_main/L_gate=0.0277738; lambda=0.5
+Completed repeat=2/20, fold=10/10; lambda=0.5; significant-skill=0.1069; gate-AUROC=0.4777; gate-AUPRC=0.0256; AUPRC/prevalence=2.35x; elapsed=33.1 min
+repeat=3 fold=1 initial batch: L_main=0.020157; L_gate=0.691509; L_main/L_gate=0.0291493; lambda=0.5
+Completed repeat=3/20, fold=1/10; lambda=0.5; significant-skill=0.0552; gate-AUROC=0.3884; gate-AUPRC=0.0120; AUPRC/prevalence=1.00x; elapsed=34.5 min
+repeat=3 fold=2 initial batch: L_main=0.0221803; L_gate=0.693703; L_main/L_gate=0.0319737; lambda=0.5
+Completed repeat=3/20, fold=2/10; lambda=0.5; significant-skill=0.1092; gate-AUROC=0.4598; gate-AUPRC=0.0309; AUPRC/prevalence=2.78x; elapsed=36.0 min
+repeat=3 fold=3 initial batch: L_main=0.0148836; L_gate=0.69491; L_main/L_gate=0.021418; lambda=0.5
+Completed repeat=3/20, fold=3/10; lambda=0.5; significant-skill=0.2532; gate-AUROC=0.6433; gate-AUPRC=0.0538; AUPRC/prevalence=4.20x; elapsed=37.4 min
+repeat=3 fold=4 initial batch: L_main=0.0239648; L_gate=0.692852; L_main/L_gate=0.0345886; lambda=0.5
+Completed repeat=3/20, fold=4/10; lambda=0.5; significant-skill=0.1280; gate-AUROC=0.4490; gate-AUPRC=0.0195; AUPRC/prevalence=1.31x; elapsed=38.8 min
+repeat=3 fold=5 initial batch: L_main=0.0189574; L_gate=0.693153; L_main/L_gate=0.0273495; lambda=0.5
+Completed repeat=3/20, fold=5/10; lambda=0.5; significant-skill=0.1366; gate-AUROC=0.5173; gate-AUPRC=0.0367; AUPRC/prevalence=4.22x; elapsed=40.3 min
+repeat=3 fold=6 initial batch: L_main=0.0136211; L_gate=0.693323; L_main/L_gate=0.0196461; lambda=0.5
+Completed repeat=3/20, fold=6/10; lambda=0.5; significant-skill=0.2338; gate-AUROC=0.5624; gate-AUPRC=0.0592; AUPRC/prevalence=3.56x; elapsed=41.8 min
+repeat=3 fold=7 initial batch: L_main=0.0151477; L_gate=0.694198; L_main/L_gate=0.0218204; lambda=0.5
+Completed repeat=3/20, fold=7/10; lambda=0.5; significant-skill=0.1500; gate-AUROC=0.4865; gate-AUPRC=0.0283; AUPRC/prevalence=2.95x; elapsed=43.3 min
+repeat=3 fold=8 initial batch: L_main=0.0181587; L_gate=0.69392; L_main/L_gate=0.0261683; lambda=0.5
+Completed repeat=3/20, fold=8/10; lambda=0.5; significant-skill=0.1497; gate-AUROC=0.4765; gate-AUPRC=0.0223; AUPRC/prevalence=2.27x; elapsed=44.7 min
+repeat=3 fold=9 initial batch: L_main=0.0194307; L_gate=0.693958; L_main/L_gate=0.0279998; lambda=0.5
+Completed repeat=3/20, fold=9/10; lambda=0.5; significant-skill=0.1806; gate-AUROC=0.4795; gate-AUPRC=0.0323; AUPRC/prevalence=1.60x; elapsed=46.2 min
+repeat=3 fold=10 initial batch: L_main=0.0202007; L_gate=0.692795; L_main/L_gate=0.0291583; lambda=0.5
+Completed repeat=3/20, fold=10/10; lambda=0.5; significant-skill=0.2146; gate-AUROC=0.5256; gate-AUPRC=0.0603; AUPRC/prevalence=3.26x; elapsed=47.6 min
+repeat=4 fold=1 initial batch: L_main=0.0190437; L_gate=0.692517; L_main/L_gate=0.0274993; lambda=0.5
+Completed repeat=4/20, fold=1/10; lambda=0.5; significant-skill=0.1676; gate-AUROC=0.5069; gate-AUPRC=0.0460; AUPRC/prevalence=3.27x; elapsed=49.0 min
+repeat=4 fold=2 initial batch: L_main=0.0100068; L_gate=0.694702; L_main/L_gate=0.0144045; lambda=0.5
+Completed repeat=4/20, fold=2/10; lambda=0.5; significant-skill=0.0574; gate-AUROC=0.3795; gate-AUPRC=0.0097; AUPRC/prevalence=1.00x; elapsed=50.5 min
+repeat=4 fold=3 initial batch: L_main=0.019839; L_gate=0.692777; L_main/L_gate=0.0286369; lambda=0.5
+Completed repeat=4/20, fold=3/10; lambda=0.5; significant-skill=0.1270; gate-AUROC=0.5401; gate-AUPRC=0.0253; AUPRC/prevalence=2.02x; elapsed=51.9 min
+repeat=4 fold=4 initial batch: L_main=0.0117148; L_gate=0.692001; L_main/L_gate=0.0169289; lambda=0.5
+Completed repeat=4/20, fold=4/10; lambda=0.5; significant-skill=0.2683; gate-AUROC=0.5659; gate-AUPRC=0.0478; AUPRC/prevalence=3.11x; elapsed=53.3 min
+repeat=4 fold=5 initial batch: L_main=0.0197429; L_gate=0.694249; L_main/L_gate=0.0284378; lambda=0.5
+Completed repeat=4/20, fold=5/10; lambda=0.5; significant-skill=0.2432; gate-AUROC=0.5554; gate-AUPRC=0.0363; AUPRC/prevalence=2.57x; elapsed=54.7 min
+repeat=4 fold=6 initial batch: L_main=0.0198652; L_gate=0.693987; L_main/L_gate=0.0286248; lambda=0.5
+Completed repeat=4/20, fold=6/10; lambda=0.5; significant-skill=0.1721; gate-AUROC=0.5155; gate-AUPRC=0.0519; AUPRC/prevalence=4.21x; elapsed=56.2 min
+repeat=4 fold=7 initial batch: L_main=0.0197441; L_gate=0.693731; L_main/L_gate=0.0284608; lambda=0.5
+Completed repeat=4/20, fold=7/10; lambda=0.5; significant-skill=0.0674; gate-AUROC=0.3910; gate-AUPRC=0.0162; AUPRC/prevalence=1.14x; elapsed=57.7 min
+repeat=4 fold=8 initial batch: L_main=0.0190765; L_gate=0.694808; L_main/L_gate=0.0274558; lambda=0.5
+Completed repeat=4/20, fold=8/10; lambda=0.5; significant-skill=0.1346; gate-AUROC=0.5044; gate-AUPRC=0.0306; AUPRC/prevalence=2.95x; elapsed=59.1 min
+repeat=4 fold=9 initial batch: L_main=0.0244888; L_gate=0.693505; L_main/L_gate=0.0353117; lambda=0.5
+Completed repeat=4/20, fold=9/10; lambda=0.5; significant-skill=0.1847; gate-AUROC=0.4824; gate-AUPRC=0.0589; AUPRC/prevalence=4.02x; elapsed=60.6 min
+repeat=4 fold=10 initial batch: L_main=0.0214217; L_gate=0.693626; L_main/L_gate=0.0308837; lambda=0.5
+Completed repeat=4/20, fold=10/10; lambda=0.5; significant-skill=0.0297; gate-AUROC=0.3705; gate-AUPRC=0.0150; AUPRC/prevalence=0.93x; elapsed=62.1 min
+repeat=5 fold=1 initial batch: L_main=0.0149354; L_gate=0.693591; L_main/L_gate=0.0215335; lambda=0.5
+Completed repeat=5/20, fold=1/10; lambda=0.5; significant-skill=0.2057; gate-AUROC=0.6702; gate-AUPRC=0.0680; AUPRC/prevalence=4.51x; elapsed=63.6 min
+repeat=5 fold=2 initial batch: L_main=0.0191171; L_gate=0.693734; L_main/L_gate=0.0275568; lambda=0.5
+Completed repeat=5/20, fold=2/10; lambda=0.5; significant-skill=0.3453; gate-AUROC=0.6250; gate-AUPRC=0.1231; AUPRC/prevalence=9.71x; elapsed=65.2 min
+repeat=5 fold=3 initial batch: L_main=0.024056; L_gate=0.694361; L_main/L_gate=0.0346448; lambda=0.5
+Completed repeat=5/20, fold=3/10; lambda=0.5; significant-skill=0.2518; gate-AUROC=0.5744; gate-AUPRC=0.0462; AUPRC/prevalence=5.05x; elapsed=66.9 min
+repeat=5 fold=4 initial batch: L_main=0.0202266; L_gate=0.69307; L_main/L_gate=0.029184; lambda=0.5
+Completed repeat=5/20, fold=4/10; lambda=0.5; significant-skill=0.0984; gate-AUROC=0.4417; gate-AUPRC=0.0242; AUPRC/prevalence=1.26x; elapsed=69.1 min
+repeat=5 fold=5 initial batch: L_main=0.0158654; L_gate=0.693341; L_main/L_gate=0.0228825; lambda=0.5
+Completed repeat=5/20, fold=5/10; lambda=0.5; significant-skill=0.2477; gate-AUROC=0.5643; gate-AUPRC=0.0200; AUPRC/prevalence=2.99x; elapsed=71.3 min
+repeat=5 fold=6 initial batch: L_main=0.0138352; L_gate=0.693339; L_main/L_gate=0.0199544; lambda=0.5
+Completed repeat=5/20, fold=6/10; lambda=0.5; significant-skill=0.1345; gate-AUROC=0.4251; gate-AUPRC=0.0230; AUPRC/prevalence=2.76x; elapsed=73.0 min
+repeat=5 fold=7 initial batch: L_main=0.0189264; L_gate=0.694118; L_main/L_gate=0.0272668; lambda=0.5
+Completed repeat=5/20, fold=7/10; lambda=0.5; significant-skill=0.2186; gate-AUROC=0.5573; gate-AUPRC=0.0552; AUPRC/prevalence=3.81x; elapsed=75.8 min
+repeat=5 fold=8 initial batch: L_main=0.0201415; L_gate=0.694474; L_main/L_gate=0.0290026; lambda=0.5
+Completed repeat=5/20, fold=8/10; lambda=0.5; significant-skill=0.1487; gate-AUROC=0.4533; gate-AUPRC=0.0367; AUPRC/prevalence=1.47x; elapsed=78.2 min
+repeat=5 fold=9 initial batch: L_main=0.0182522; L_gate=0.694657; L_main/L_gate=0.0262751; lambda=0.5
+Completed repeat=5/20, fold=9/10; lambda=0.5; significant-skill=0.0847; gate-AUROC=0.4410; gate-AUPRC=0.0273; AUPRC/prevalence=2.12x; elapsed=80.9 min
+repeat=5 fold=10 initial batch: L_main=0.0116651; L_gate=0.693384; L_main/L_gate=0.0168235; lambda=0.5
+Completed repeat=5/20, fold=10/10; lambda=0.5; significant-skill=0.2405; gate-AUROC=0.5819; gate-AUPRC=0.0329; AUPRC/prevalence=3.52x; elapsed=84.4 min
+repeat=6 fold=1 initial batch: L_main=0.0194635; L_gate=0.694592; L_main/L_gate=0.0280215; lambda=0.5
+Completed repeat=6/20, fold=1/10; lambda=0.5; significant-skill=0.2094; gate-AUROC=0.5282; gate-AUPRC=0.0574; AUPRC/prevalence=3.33x; elapsed=87.9 min
+repeat=6 fold=2 initial batch: L_main=0.0191756; L_gate=0.694863; L_main/L_gate=0.0275962; lambda=0.5
+Completed repeat=6/20, fold=2/10; lambda=0.5; significant-skill=0.1839; gate-AUROC=0.5069; gate-AUPRC=0.0182; AUPRC/prevalence=1.82x; elapsed=91.4 min
+repeat=6 fold=3 initial batch: L_main=0.015822; L_gate=0.692939; L_main/L_gate=0.0228331; lambda=0.5
+Completed repeat=6/20, fold=3/10; lambda=0.5; significant-skill=0.1330; gate-AUROC=0.6862; gate-AUPRC=0.0616; AUPRC/prevalence=5.29x; elapsed=94.8 min
+repeat=6 fold=4 initial batch: L_main=0.0189679; L_gate=0.693802; L_main/L_gate=0.027339; lambda=0.5
+Completed repeat=6/20, fold=4/10; lambda=0.5; significant-skill=0.1452; gate-AUROC=0.4756; gate-AUPRC=0.0341; AUPRC/prevalence=2.47x; elapsed=97.7 min
+repeat=6 fold=5 initial batch: L_main=0.0187994; L_gate=0.693688; L_main/L_gate=0.0271006; lambda=0.5
+Completed repeat=6/20, fold=5/10; lambda=0.5; significant-skill=0.0715; gate-AUROC=0.4328; gate-AUPRC=0.0178; AUPRC/prevalence=1.30x; elapsed=101.1 min
+repeat=6 fold=6 initial batch: L_main=0.0249718; L_gate=0.692687; L_main/L_gate=0.0360506; lambda=0.5
+Completed repeat=6/20, fold=6/10; lambda=0.5; significant-skill=0.1283; gate-AUROC=0.4691; gate-AUPRC=0.0193; AUPRC/prevalence=2.50x; elapsed=104.7 min
+repeat=6 fold=7 initial batch: L_main=0.0235724; L_gate=0.693725; L_main/L_gate=0.0339794; lambda=0.5
+Completed repeat=6/20, fold=7/10; lambda=0.5; significant-skill=0.1602; gate-AUROC=0.4263; gate-AUPRC=0.0234; AUPRC/prevalence=2.10x; elapsed=106.6 min
+repeat=6 fold=8 initial batch: L_main=0.01295; L_gate=0.69367; L_main/L_gate=0.0186689; lambda=0.5
+Completed repeat=6/20, fold=8/10; lambda=0.5; significant-skill=0.1438; gate-AUROC=0.4881; gate-AUPRC=0.0270; AUPRC/prevalence=1.79x; elapsed=108.1 min
+repeat=6 fold=9 initial batch: L_main=0.0202468; L_gate=0.691407; L_main/L_gate=0.0292835; lambda=0.5
+Completed repeat=6/20, fold=9/10; lambda=0.5; significant-skill=0.1337; gate-AUROC=0.4431; gate-AUPRC=0.0427; AUPRC/prevalence=2.34x; elapsed=109.5 min
+repeat=6 fold=10 initial batch: L_main=0.016516; L_gate=0.692711; L_main/L_gate=0.0238425; lambda=0.5
+Completed repeat=6/20, fold=10/10; lambda=0.5; significant-skill=0.1654; gate-AUROC=0.5890; gate-AUPRC=0.0518; AUPRC/prevalence=3.42x; elapsed=111.0 min
+repeat=7 fold=1 initial batch: L_main=0.0183955; L_gate=0.69241; L_main/L_gate=0.0265674; lambda=0.5
+Completed repeat=7/20, fold=1/10; lambda=0.5; significant-skill=0.1129; gate-AUROC=0.4655; gate-AUPRC=0.0240; AUPRC/prevalence=1.55x; elapsed=112.4 min
+repeat=7 fold=2 initial batch: L_main=0.0185448; L_gate=0.692145; L_main/L_gate=0.0267932; lambda=0.5
+Completed repeat=7/20, fold=2/10; lambda=0.5; significant-skill=0.1654; gate-AUROC=0.5368; gate-AUPRC=0.0308; AUPRC/prevalence=4.71x; elapsed=113.8 min
+repeat=7 fold=3 initial batch: L_main=0.0180757; L_gate=0.693027; L_main/L_gate=0.0260823; lambda=0.5
+Completed repeat=7/20, fold=3/10; lambda=0.5; significant-skill=0.1788; gate-AUROC=0.4896; gate-AUPRC=0.0609; AUPRC/prevalence=4.06x; elapsed=115.3 min
+repeat=7 fold=4 initial batch: L_main=0.0175164; L_gate=0.693087; L_main/L_gate=0.025273; lambda=0.5
+Completed repeat=7/20, fold=4/10; lambda=0.5; significant-skill=0.2046; gate-AUROC=0.5465; gate-AUPRC=0.0267; AUPRC/prevalence=1.83x; elapsed=116.7 min
+repeat=7 fold=5 initial batch: L_main=0.0121707; L_gate=0.694539; L_main/L_gate=0.0175234; lambda=0.5
+Completed repeat=7/20, fold=5/10; lambda=0.5; significant-skill=0.1296; gate-AUROC=0.4947; gate-AUPRC=0.0295; AUPRC/prevalence=1.61x; elapsed=118.1 min
+repeat=7 fold=6 initial batch: L_main=0.020349; L_gate=0.692761; L_main/L_gate=0.0293738; lambda=0.5
+Completed repeat=7/20, fold=6/10; lambda=0.5; significant-skill=0.1719; gate-AUROC=0.5394; gate-AUPRC=0.0315; AUPRC/prevalence=4.21x; elapsed=119.6 min
+repeat=7 fold=7 initial batch: L_main=0.0230893; L_gate=0.694412; L_main/L_gate=0.0332501; lambda=0.5
+Completed repeat=7/20, fold=7/10; lambda=0.5; significant-skill=0.2113; gate-AUROC=0.5626; gate-AUPRC=0.0642; AUPRC/prevalence=3.37x; elapsed=121.1 min
+repeat=7 fold=8 initial batch: L_main=0.0186041; L_gate=0.693629; L_main/L_gate=0.0268214; lambda=0.5
+Completed repeat=7/20, fold=8/10; lambda=0.5; significant-skill=0.1283; gate-AUROC=0.4502; gate-AUPRC=0.0277; AUPRC/prevalence=1.67x; elapsed=122.5 min
+repeat=7 fold=9 initial batch: L_main=0.00634531; L_gate=0.693487; L_main/L_gate=0.00914986; lambda=0.5
+Completed repeat=7/20, fold=9/10; lambda=0.5; significant-skill=0.1310; gate-AUROC=0.5063; gate-AUPRC=0.0231; AUPRC/prevalence=2.26x; elapsed=124.0 min
+repeat=7 fold=10 initial batch: L_main=0.0225813; L_gate=0.69478; L_main/L_gate=0.0325013; lambda=0.5
+Completed repeat=7/20, fold=10/10; lambda=0.5; significant-skill=0.0983; gate-AUROC=0.4353; gate-AUPRC=0.0133; AUPRC/prevalence=1.35x; elapsed=125.4 min
+repeat=8 fold=1 initial batch: L_main=0.01852; L_gate=0.69275; L_main/L_gate=0.026734; lambda=0.5
+Completed repeat=8/20, fold=1/10; lambda=0.5; significant-skill=0.0794; gate-AUROC=0.4450; gate-AUPRC=0.0282; AUPRC/prevalence=1.78x; elapsed=126.8 min
+repeat=8 fold=2 initial batch: L_main=0.018698; L_gate=0.694296; L_main/L_gate=0.0269309; lambda=0.5
+Completed repeat=8/20, fold=2/10; lambda=0.5; significant-skill=0.1248; gate-AUROC=0.5793; gate-AUPRC=0.0444; AUPRC/prevalence=1.78x; elapsed=128.3 min
+repeat=8 fold=3 initial batch: L_main=0.0183379; L_gate=0.694717; L_main/L_gate=0.0263962; lambda=0.5
+Completed repeat=8/20, fold=3/10; lambda=0.5; significant-skill=0.3541; gate-AUROC=0.6347; gate-AUPRC=0.0741; AUPRC/prevalence=8.69x; elapsed=129.7 min
+repeat=8 fold=4 initial batch: L_main=0.0203535; L_gate=0.692792; L_main/L_gate=0.029379; lambda=0.5
+Completed repeat=8/20, fold=4/10; lambda=0.5; significant-skill=0.2040; gate-AUROC=0.5495; gate-AUPRC=0.0861; AUPRC/prevalence=5.77x; elapsed=131.2 min
+repeat=8 fold=5 initial batch: L_main=0.0192721; L_gate=0.694665; L_main/L_gate=0.027743; lambda=0.5
+Completed repeat=8/20, fold=5/10; lambda=0.5; significant-skill=0.1900; gate-AUROC=0.5615; gate-AUPRC=0.0535; AUPRC/prevalence=4.94x; elapsed=132.6 min
+repeat=8 fold=6 initial batch: L_main=0.019958; L_gate=0.695031; L_main/L_gate=0.0287152; lambda=0.5
+Completed repeat=8/20, fold=6/10; lambda=0.5; significant-skill=0.1541; gate-AUROC=0.4863; gate-AUPRC=0.0190; AUPRC/prevalence=2.75x; elapsed=134.1 min
+repeat=8 fold=7 initial batch: L_main=0.0118093; L_gate=0.694068; L_main/L_gate=0.0170147; lambda=0.5
+Completed repeat=8/20, fold=7/10; lambda=0.5; significant-skill=0.0659; gate-AUROC=0.3924; gate-AUPRC=0.0145; AUPRC/prevalence=1.00x; elapsed=135.5 min
+repeat=8 fold=8 initial batch: L_main=0.0118017; L_gate=0.691976; L_main/L_gate=0.0170551; lambda=0.5
+Completed repeat=8/20, fold=8/10; lambda=0.5; significant-skill=0.0826; gate-AUROC=0.4512; gate-AUPRC=0.0245; AUPRC/prevalence=1.22x; elapsed=137.0 min
+repeat=8 fold=9 initial batch: L_main=0.0200168; L_gate=0.692038; L_main/L_gate=0.0289244; lambda=0.5
+Completed repeat=8/20, fold=9/10; lambda=0.5; significant-skill=0.0675; gate-AUROC=0.4181; gate-AUPRC=0.0045; AUPRC/prevalence=1.57x; elapsed=138.5 min
+repeat=8 fold=10 initial batch: L_main=0.0131903; L_gate=0.69374; L_main/L_gate=0.0190133; lambda=0.5
+Completed repeat=8/20, fold=10/10; lambda=0.5; significant-skill=0.1479; gate-AUROC=0.4686; gate-AUPRC=0.0215; AUPRC/prevalence=1.53x; elapsed=139.9 min
+repeat=9 fold=1 initial batch: L_main=0.0201108; L_gate=0.69163; L_main/L_gate=0.0290773; lambda=0.5
+Completed repeat=9/20, fold=1/10; lambda=0.5; significant-skill=0.1191; gate-AUROC=0.4575; gate-AUPRC=0.0275; AUPRC/prevalence=2.71x; elapsed=141.4 min
+repeat=9 fold=2 initial batch: L_main=0.0191192; L_gate=0.694378; L_main/L_gate=0.0275344; lambda=0.5
+Completed repeat=9/20, fold=2/10; lambda=0.5; significant-skill=0.1215; gate-AUROC=0.5396; gate-AUPRC=0.0233; AUPRC/prevalence=1.69x; elapsed=142.8 min
+repeat=9 fold=3 initial batch: L_main=0.0181939; L_gate=0.693854; L_main/L_gate=0.0262215; lambda=0.5
+Completed repeat=9/20, fold=3/10; lambda=0.5; significant-skill=0.2400; gate-AUROC=0.5459; gate-AUPRC=0.0194; AUPRC/prevalence=1.69x; elapsed=144.3 min
+repeat=9 fold=4 initial batch: L_main=0.0183511; L_gate=0.693768; L_main/L_gate=0.0264513; lambda=0.5
+Completed repeat=9/20, fold=4/10; lambda=0.5; significant-skill=0.1372; gate-AUROC=0.5877; gate-AUPRC=0.0300; AUPRC/prevalence=3.18x; elapsed=145.8 min
+repeat=9 fold=5 initial batch: L_main=0.0108801; L_gate=0.692759; L_main/L_gate=0.0157054; lambda=0.5
+Completed repeat=9/20, fold=5/10; lambda=0.5; significant-skill=0.3204; gate-AUROC=0.6717; gate-AUPRC=0.1071; AUPRC/prevalence=8.88x; elapsed=147.2 min
+repeat=9 fold=6 initial batch: L_main=0.0191416; L_gate=0.692641; L_main/L_gate=0.0276357; lambda=0.5
+Completed repeat=9/20, fold=6/10; lambda=0.5; significant-skill=0.1080; gate-AUROC=0.4217; gate-AUPRC=0.0151; AUPRC/prevalence=1.40x; elapsed=148.6 min
+repeat=9 fold=7 initial batch: L_main=0.0225877; L_gate=0.693271; L_main/L_gate=0.0325813; lambda=0.5
+Completed repeat=9/20, fold=7/10; lambda=0.5; significant-skill=0.2022; gate-AUROC=0.5632; gate-AUPRC=0.0797; AUPRC/prevalence=5.84x; elapsed=150.1 min
+repeat=9 fold=8 initial batch: L_main=0.0188823; L_gate=0.6946; L_main/L_gate=0.0271845; lambda=0.5
+Completed repeat=9/20, fold=8/10; lambda=0.5; significant-skill=0.1828; gate-AUROC=0.5391; gate-AUPRC=0.0649; AUPRC/prevalence=2.41x; elapsed=151.5 min
+repeat=9 fold=9 initial batch: L_main=0.015994; L_gate=0.693051; L_main/L_gate=0.0230776; lambda=0.5
+Completed repeat=9/20, fold=9/10; lambda=0.5; significant-skill=0.4532; gate-AUROC=0.6796; gate-AUPRC=0.0909; AUPRC/prevalence=14.57x; elapsed=153.0 min
+repeat=9 fold=10 initial batch: L_main=0.0225409; L_gate=0.692908; L_main/L_gate=0.0325309; lambda=0.5
+Completed repeat=9/20, fold=10/10; lambda=0.5; significant-skill=0.1992; gate-AUROC=0.4748; gate-AUPRC=0.0330; AUPRC/prevalence=1.78x; elapsed=154.3 min
+repeat=10 fold=1 initial batch: L_main=0.0176392; L_gate=0.694099; L_main/L_gate=0.0254131; lambda=0.5
+Completed repeat=10/20, fold=1/10; lambda=0.5; significant-skill=0.1095; gate-AUROC=0.4432; gate-AUPRC=0.0281; AUPRC/prevalence=2.17x; elapsed=155.8 min
+repeat=10 fold=2 initial batch: L_main=0.0202175; L_gate=0.693706; L_main/L_gate=0.0291442; lambda=0.5
+Completed repeat=10/20, fold=2/10; lambda=0.5; significant-skill=0.1311; gate-AUROC=0.4464; gate-AUPRC=0.0237; AUPRC/prevalence=2.00x; elapsed=157.2 min
+repeat=10 fold=3 initial batch: L_main=0.0181498; L_gate=0.692742; L_main/L_gate=0.0262; lambda=0.5
+Completed repeat=10/20, fold=3/10; lambda=0.5; significant-skill=0.1765; gate-AUROC=0.4861; gate-AUPRC=0.0210; AUPRC/prevalence=3.29x; elapsed=158.7 min
+repeat=10 fold=4 initial batch: L_main=0.0171173; L_gate=0.694652; L_main/L_gate=0.0246415; lambda=0.5
+Completed repeat=10/20, fold=4/10; lambda=0.5; significant-skill=0.1150; gate-AUROC=0.4752; gate-AUPRC=0.0155; AUPRC/prevalence=1.51x; elapsed=160.1 min
+repeat=10 fold=5 initial batch: L_main=0.0196741; L_gate=0.691579; L_main/L_gate=0.028448; lambda=0.5
+Completed repeat=10/20, fold=5/10; lambda=0.5; significant-skill=0.1082; gate-AUROC=0.4449; gate-AUPRC=0.0310; AUPRC/prevalence=1.91x; elapsed=161.5 min
+repeat=10 fold=6 initial batch: L_main=0.0155886; L_gate=0.693588; L_main/L_gate=0.0224752; lambda=0.5
+Completed repeat=10/20, fold=6/10; lambda=0.5; significant-skill=0.1112; gate-AUROC=0.4443; gate-AUPRC=0.0302; AUPRC/prevalence=1.12x; elapsed=162.9 min
+repeat=10 fold=7 initial batch: L_main=0.0244343; L_gate=0.69386; L_main/L_gate=0.035215; lambda=0.5
+Completed repeat=10/20, fold=7/10; lambda=0.5; significant-skill=0.1677; gate-AUROC=0.5229; gate-AUPRC=0.0216; AUPRC/prevalence=2.22x; elapsed=164.3 min
+repeat=10 fold=8 initial batch: L_main=0.0174085; L_gate=0.693489; L_main/L_gate=0.0251028; lambda=0.5
+Completed repeat=10/20, fold=8/10; lambda=0.5; significant-skill=0.2037; gate-AUROC=0.6542; gate-AUPRC=0.0473; AUPRC/prevalence=4.08x; elapsed=165.8 min
+repeat=10 fold=9 initial batch: L_main=0.0130566; L_gate=0.69353; L_main/L_gate=0.0188263; lambda=0.5
+Completed repeat=10/20, fold=9/10; lambda=0.5; significant-skill=0.3030; gate-AUROC=0.5833; gate-AUPRC=0.0390; AUPRC/prevalence=3.71x; elapsed=167.3 min
+repeat=10 fold=10 initial batch: L_main=0.0199104; L_gate=0.694778; L_main/L_gate=0.0286572; lambda=0.5
+Completed repeat=10/20, fold=10/10; lambda=0.5; significant-skill=0.2551; gate-AUROC=0.5462; gate-AUPRC=0.0447; AUPRC/prevalence=2.52x; elapsed=168.9 min
+repeat=11 fold=1 initial batch: L_main=0.0189256; L_gate=0.694378; L_main/L_gate=0.0272555; lambda=0.5
+Completed repeat=11/20, fold=1/10; lambda=0.5; significant-skill=0.1086; gate-AUROC=0.4254; gate-AUPRC=0.0312; AUPRC/prevalence=1.41x; elapsed=170.4 min
+repeat=11 fold=2 initial batch: L_main=0.0114729; L_gate=0.693296; L_main/L_gate=0.0165484; lambda=0.5
+Completed repeat=11/20, fold=2/10; lambda=0.5; significant-skill=0.0766; gate-AUROC=0.4137; gate-AUPRC=0.0134; AUPRC/prevalence=1.40x; elapsed=171.9 min
+repeat=11 fold=3 initial batch: L_main=0.0127122; L_gate=0.693395; L_main/L_gate=0.0183333; lambda=0.5
+Completed repeat=11/20, fold=3/10; lambda=0.5; significant-skill=0.1398; gate-AUROC=0.5173; gate-AUPRC=0.0269; AUPRC/prevalence=2.97x; elapsed=173.5 min
+repeat=11 fold=4 initial batch: L_main=0.012041; L_gate=0.693583; L_main/L_gate=0.0173605; lambda=0.5
+Completed repeat=11/20, fold=4/10; lambda=0.5; significant-skill=0.3265; gate-AUROC=0.6523; gate-AUPRC=0.0895; AUPRC/prevalence=7.08x; elapsed=175.0 min
+repeat=11 fold=5 initial batch: L_main=0.0228784; L_gate=0.693653; L_main/L_gate=0.0329825; lambda=0.5
+Completed repeat=11/20, fold=5/10; lambda=0.5; significant-skill=0.2215; gate-AUROC=0.5499; gate-AUPRC=0.0556; AUPRC/prevalence=4.80x; elapsed=176.6 min
+repeat=11 fold=6 initial batch: L_main=0.0105961; L_gate=0.693072; L_main/L_gate=0.0152886; lambda=0.5
+Completed repeat=11/20, fold=6/10; lambda=0.5; significant-skill=0.1979; gate-AUROC=0.5726; gate-AUPRC=0.0695; AUPRC/prevalence=3.86x; elapsed=178.5 min
+repeat=11 fold=7 initial batch: L_main=0.0147736; L_gate=0.694332; L_main/L_gate=0.0212775; lambda=0.5
+Completed repeat=11/20, fold=7/10; lambda=0.5; significant-skill=0.1131; gate-AUROC=0.4635; gate-AUPRC=0.0241; AUPRC/prevalence=1.52x; elapsed=180.3 min
+repeat=11 fold=8 initial batch: L_main=0.0182412; L_gate=0.693997; L_main/L_gate=0.0262842; lambda=0.5
+Completed repeat=11/20, fold=8/10; lambda=0.5; significant-skill=0.1612; gate-AUROC=0.4822; gate-AUPRC=0.0192; AUPRC/prevalence=2.13x; elapsed=181.8 min
+repeat=11 fold=9 initial batch: L_main=0.0160914; L_gate=0.694335; L_main/L_gate=0.0231752; lambda=0.5
+Completed repeat=11/20, fold=9/10; lambda=0.5; significant-skill=0.2861; gate-AUROC=0.5562; gate-AUPRC=0.0373; AUPRC/prevalence=2.35x; elapsed=183.7 min
+repeat=11 fold=10 initial batch: L_main=0.0193805; L_gate=0.692879; L_main/L_gate=0.027971; lambda=0.5
+Completed repeat=11/20, fold=10/10; lambda=0.5; significant-skill=0.1089; gate-AUROC=0.4925; gate-AUPRC=0.0236; AUPRC/prevalence=2.29x; elapsed=185.6 min
+repeat=12 fold=1 initial batch: L_main=0.0196056; L_gate=0.693228; L_main/L_gate=0.0282815; lambda=0.5
+Completed repeat=12/20, fold=1/10; lambda=0.5; significant-skill=0.1450; gate-AUROC=0.4939; gate-AUPRC=0.0310; AUPRC/prevalence=2.60x; elapsed=187.3 min
+repeat=12 fold=2 initial batch: L_main=0.0198246; L_gate=0.693919; L_main/L_gate=0.0285691; lambda=0.5
+Completed repeat=12/20, fold=2/10; lambda=0.5; significant-skill=0.1534; gate-AUROC=0.5545; gate-AUPRC=0.0451; AUPRC/prevalence=2.69x; elapsed=188.8 min
+repeat=12 fold=3 initial batch: L_main=0.0181842; L_gate=0.694473; L_main/L_gate=0.0261842; lambda=0.5
+Completed repeat=12/20, fold=3/10; lambda=0.5; significant-skill=0.1160; gate-AUROC=0.4476; gate-AUPRC=0.0186; AUPRC/prevalence=3.11x; elapsed=190.3 min
+repeat=12 fold=4 initial batch: L_main=0.0182597; L_gate=0.693075; L_main/L_gate=0.0263459; lambda=0.5
+Completed repeat=12/20, fold=4/10; lambda=0.5; significant-skill=0.1143; gate-AUROC=0.5493; gate-AUPRC=0.0281; AUPRC/prevalence=1.44x; elapsed=191.8 min
+repeat=12 fold=5 initial batch: L_main=0.0237787; L_gate=0.692928; L_main/L_gate=0.0343163; lambda=0.5
+Completed repeat=12/20, fold=5/10; lambda=0.5; significant-skill=0.3178; gate-AUROC=0.6002; gate-AUPRC=0.0459; AUPRC/prevalence=4.56x; elapsed=193.4 min
+repeat=12 fold=6 initial batch: L_main=0.0184612; L_gate=0.694708; L_main/L_gate=0.026574; lambda=0.5
+Completed repeat=12/20, fold=6/10; lambda=0.5; significant-skill=0.3536; gate-AUROC=0.5564; gate-AUPRC=0.0348; AUPRC/prevalence=2.61x; elapsed=194.9 min
+repeat=12 fold=7 initial batch: L_main=0.0175302; L_gate=0.693075; L_main/L_gate=0.0252934; lambda=0.5
+Completed repeat=12/20, fold=7/10; lambda=0.5; significant-skill=0.2540; gate-AUROC=0.6008; gate-AUPRC=0.1198; AUPRC/prevalence=8.00x; elapsed=196.5 min
+repeat=12 fold=8 initial batch: L_main=0.0133964; L_gate=0.695475; L_main/L_gate=0.0192622; lambda=0.5
+Completed repeat=12/20, fold=8/10; lambda=0.5; significant-skill=0.1416; gate-AUROC=0.4881; gate-AUPRC=0.0329; AUPRC/prevalence=2.10x; elapsed=198.0 min
+repeat=12 fold=9 initial batch: L_main=0.00927882; L_gate=0.693916; L_main/L_gate=0.0133717; lambda=0.5
+Completed repeat=12/20, fold=9/10; lambda=0.5; significant-skill=0.0953; gate-AUROC=0.4363; gate-AUPRC=0.0162; AUPRC/prevalence=1.18x; elapsed=199.5 min
+repeat=12 fold=10 initial batch: L_main=0.0190699; L_gate=0.693985; L_main/L_gate=0.0274789; lambda=0.5
+Completed repeat=12/20, fold=10/10; lambda=0.5; significant-skill=0.0544; gate-AUROC=0.5117; gate-AUPRC=0.0168; AUPRC/prevalence=1.48x; elapsed=201.1 min
+repeat=13 fold=1 initial batch: L_main=0.0155635; L_gate=0.692781; L_main/L_gate=0.0224653; lambda=0.5
+Completed repeat=13/20, fold=1/10; lambda=0.5; significant-skill=0.0850; gate-AUROC=0.3938; gate-AUPRC=0.0256; AUPRC/prevalence=1.24x; elapsed=202.6 min
+repeat=13 fold=2 initial batch: L_main=0.0180954; L_gate=0.694453; L_main/L_gate=0.026057; lambda=0.5
+Completed repeat=13/20, fold=2/10; lambda=0.5; significant-skill=0.0404; gate-AUROC=0.5133; gate-AUPRC=0.0150; AUPRC/prevalence=1.08x; elapsed=204.1 min
+repeat=13 fold=3 initial batch: L_main=0.0236332; L_gate=0.694329; L_main/L_gate=0.0340375; lambda=0.5
+Completed repeat=13/20, fold=3/10; lambda=0.5; significant-skill=0.2301; gate-AUROC=0.5292; gate-AUPRC=0.0315; AUPRC/prevalence=3.65x; elapsed=205.7 min
+repeat=13 fold=4 initial batch: L_main=0.0198963; L_gate=0.69341; L_main/L_gate=0.0286934; lambda=0.5
+Completed repeat=13/20, fold=4/10; lambda=0.5; significant-skill=0.0831; gate-AUROC=0.4584; gate-AUPRC=0.0338; AUPRC/prevalence=2.72x; elapsed=207.2 min
+repeat=13 fold=5 initial batch: L_main=0.00984499; L_gate=0.692375; L_main/L_gate=0.0142192; lambda=0.5
+Completed repeat=13/20, fold=5/10; lambda=0.5; significant-skill=0.1790; gate-AUROC=0.5472; gate-AUPRC=0.0453; AUPRC/prevalence=2.02x; elapsed=208.7 min
+repeat=13 fold=6 initial batch: L_main=0.0239038; L_gate=0.694001; L_main/L_gate=0.0344434; lambda=0.5
+Completed repeat=13/20, fold=6/10; lambda=0.5; significant-skill=0.2446; gate-AUROC=0.5814; gate-AUPRC=0.0290; AUPRC/prevalence=3.39x; elapsed=210.1 min
+repeat=13 fold=7 initial batch: L_main=0.0227527; L_gate=0.693098; L_main/L_gate=0.0328275; lambda=0.5
+Completed repeat=13/20, fold=7/10; lambda=0.5; significant-skill=0.4059; gate-AUROC=0.6181; gate-AUPRC=0.0523; AUPRC/prevalence=4.94x; elapsed=211.6 min
+repeat=13 fold=8 initial batch: L_main=0.0173587; L_gate=0.69312; L_main/L_gate=0.0250443; lambda=0.5
+Completed repeat=13/20, fold=8/10; lambda=0.5; significant-skill=0.2573; gate-AUROC=0.5768; gate-AUPRC=0.0731; AUPRC/prevalence=4.78x; elapsed=213.1 min
+repeat=13 fold=9 initial batch: L_main=0.0154511; L_gate=0.693204; L_main/L_gate=0.0222894; lambda=0.5
+Completed repeat=13/20, fold=9/10; lambda=0.5; significant-skill=0.1704; gate-AUROC=0.5606; gate-AUPRC=0.0350; AUPRC/prevalence=2.63x; elapsed=214.6 min
+repeat=13 fold=10 initial batch: L_main=0.0199466; L_gate=0.69384; L_main/L_gate=0.0287481; lambda=0.5
+Completed repeat=13/20, fold=10/10; lambda=0.5; significant-skill=0.3371; gate-AUROC=0.5512; gate-AUPRC=0.0506; AUPRC/prevalence=5.87x; elapsed=216.1 min
+repeat=14 fold=1 initial batch: L_main=0.0182161; L_gate=0.691793; L_main/L_gate=0.0263317; lambda=0.5
+Completed repeat=14/20, fold=1/10; lambda=0.5; significant-skill=0.2847; gate-AUROC=0.5699; gate-AUPRC=0.0362; AUPRC/prevalence=4.69x; elapsed=217.6 min
+repeat=14 fold=2 initial batch: L_main=0.0153274; L_gate=0.693469; L_main/L_gate=0.0221025; lambda=0.5
+Completed repeat=14/20, fold=2/10; lambda=0.5; significant-skill=0.2768; gate-AUROC=0.6140; gate-AUPRC=0.0672; AUPRC/prevalence=6.09x; elapsed=219.0 min
+repeat=14 fold=3 initial batch: L_main=0.0194953; L_gate=0.693412; L_main/L_gate=0.028115; lambda=0.5
+Completed repeat=14/20, fold=3/10; lambda=0.5; significant-skill=0.1761; gate-AUROC=0.5103; gate-AUPRC=0.0554; AUPRC/prevalence=4.82x; elapsed=220.5 min
+repeat=14 fold=4 initial batch: L_main=0.0196068; L_gate=0.694464; L_main/L_gate=0.028233; lambda=0.5
+Completed repeat=14/20, fold=4/10; lambda=0.5; significant-skill=0.1493; gate-AUROC=0.4276; gate-AUPRC=0.0215; AUPRC/prevalence=1.82x; elapsed=222.0 min
+repeat=14 fold=5 initial batch: L_main=0.0172352; L_gate=0.694883; L_main/L_gate=0.0248031; lambda=0.5
+Completed repeat=14/20, fold=5/10; lambda=0.5; significant-skill=0.0984; gate-AUROC=0.4077; gate-AUPRC=0.0280; AUPRC/prevalence=1.45x; elapsed=223.5 min
+repeat=14 fold=6 initial batch: L_main=0.0202827; L_gate=0.693501; L_main/L_gate=0.0292468; lambda=0.5
+Completed repeat=14/20, fold=6/10; lambda=0.5; significant-skill=0.1593; gate-AUROC=0.5054; gate-AUPRC=0.0329; AUPRC/prevalence=3.95x; elapsed=225.0 min
+repeat=14 fold=7 initial batch: L_main=0.0198187; L_gate=0.693431; L_main/L_gate=0.0285806; lambda=0.5
+Completed repeat=14/20, fold=7/10; lambda=0.5; significant-skill=0.1842; gate-AUROC=0.4818; gate-AUPRC=0.0414; AUPRC/prevalence=2.48x; elapsed=226.5 min
+repeat=14 fold=8 initial batch: L_main=0.00818665; L_gate=0.695095; L_main/L_gate=0.0117777; lambda=0.5
+Completed repeat=14/20, fold=8/10; lambda=0.5; significant-skill=0.1450; gate-AUROC=0.4957; gate-AUPRC=0.0355; AUPRC/prevalence=1.62x; elapsed=227.9 min
+repeat=14 fold=9 initial batch: L_main=0.0125149; L_gate=0.695124; L_main/L_gate=0.0180039; lambda=0.5
+Completed repeat=14/20, fold=9/10; lambda=0.5; significant-skill=0.2631; gate-AUROC=0.6656; gate-AUPRC=0.0584; AUPRC/prevalence=4.38x; elapsed=229.6 min
+repeat=14 fold=10 initial batch: L_main=0.018801; L_gate=0.692047; L_main/L_gate=0.0271672; lambda=0.5
+Completed repeat=14/20, fold=10/10; lambda=0.5; significant-skill=0.2133; gate-AUROC=0.5769; gate-AUPRC=0.0492; AUPRC/prevalence=4.21x; elapsed=232.4 min
+repeat=15 fold=1 initial batch: L_main=0.0185442; L_gate=0.694543; L_main/L_gate=0.0266998; lambda=0.5
+Completed repeat=15/20, fold=1/10; lambda=0.5; significant-skill=0.1773; gate-AUROC=0.4754; gate-AUPRC=0.0413; AUPRC/prevalence=2.71x; elapsed=235.9 min
+repeat=15 fold=2 initial batch: L_main=0.0157883; L_gate=0.693806; L_main/L_gate=0.0227561; lambda=0.5
+Completed repeat=15/20, fold=2/10; lambda=0.5; significant-skill=0.1938; gate-AUROC=0.5689; gate-AUPRC=0.0379; AUPRC/prevalence=4.32x; elapsed=238.6 min
+repeat=15 fold=3 initial batch: L_main=0.0188604; L_gate=0.692749; L_main/L_gate=0.0272254; lambda=0.5
+Completed repeat=15/20, fold=3/10; lambda=0.5; significant-skill=0.1265; gate-AUROC=0.4730; gate-AUPRC=0.0313; AUPRC/prevalence=1.91x; elapsed=241.4 min
+repeat=15 fold=4 initial batch: L_main=0.0142135; L_gate=0.691698; L_main/L_gate=0.0205487; lambda=0.5
+Completed repeat=15/20, fold=4/10; lambda=0.5; significant-skill=0.1268; gate-AUROC=0.5336; gate-AUPRC=0.0262; AUPRC/prevalence=1.83x; elapsed=244.7 min
+repeat=15 fold=5 initial batch: L_main=0.0189807; L_gate=0.692644; L_main/L_gate=0.0274032; lambda=0.5
+Completed repeat=15/20, fold=5/10; lambda=0.5; significant-skill=0.0914; gate-AUROC=0.4245; gate-AUPRC=0.0198; AUPRC/prevalence=1.55x; elapsed=246.2 min
+repeat=15 fold=6 initial batch: L_main=0.0199156; L_gate=0.693209; L_main/L_gate=0.0287296; lambda=0.5
+Completed repeat=15/20, fold=6/10; lambda=0.5; significant-skill=0.0642; gate-AUROC=0.3992; gate-AUPRC=0.0065; AUPRC/prevalence=1.03x; elapsed=249.6 min
+repeat=15 fold=7 initial batch: L_main=0.0227812; L_gate=0.692855; L_main/L_gate=0.0328802; lambda=0.5
+Completed repeat=15/20, fold=7/10; lambda=0.5; significant-skill=0.2891; gate-AUROC=0.6238; gate-AUPRC=0.0341; AUPRC/prevalence=5.14x; elapsed=253.2 min
+repeat=15 fold=8 initial batch: L_main=0.00929372; L_gate=0.69333; L_main/L_gate=0.0134045; lambda=0.5
+Completed repeat=15/20, fold=8/10; lambda=0.5; significant-skill=0.2067; gate-AUROC=0.5149; gate-AUPRC=0.0569; AUPRC/prevalence=2.93x; elapsed=255.5 min
+repeat=15 fold=9 initial batch: L_main=0.019445; L_gate=0.693407; L_main/L_gate=0.0280427; lambda=0.5
+Completed repeat=15/20, fold=9/10; lambda=0.5; significant-skill=0.1467; gate-AUROC=0.4116; gate-AUPRC=0.0380; AUPRC/prevalence=1.91x; elapsed=259.0 min
+repeat=15 fold=10 initial batch: L_main=0.0180251; L_gate=0.694282; L_main/L_gate=0.0259623; lambda=0.5
+Completed repeat=15/20, fold=10/10; lambda=0.5; significant-skill=0.2159; gate-AUROC=0.6395; gate-AUPRC=0.0692; AUPRC/prevalence=4.86x; elapsed=262.7 min
+repeat=16 fold=1 initial batch: L_main=0.0197039; L_gate=0.693013; L_main/L_gate=0.0284323; lambda=0.5
+Completed repeat=16/20, fold=1/10; lambda=0.5; significant-skill=0.1888; gate-AUROC=0.4698; gate-AUPRC=0.0270; AUPRC/prevalence=1.97x; elapsed=266.3 min
+repeat=16 fold=2 initial batch: L_main=0.0202111; L_gate=0.693991; L_main/L_gate=0.0291231; lambda=0.5
+Completed repeat=16/20, fold=2/10; lambda=0.5; significant-skill=0.1060; gate-AUROC=0.4563; gate-AUPRC=0.0308; AUPRC/prevalence=1.52x; elapsed=269.8 min
+repeat=16 fold=3 initial batch: L_main=0.012901; L_gate=0.693883; L_main/L_gate=0.0185925; lambda=0.5
+Completed repeat=16/20, fold=3/10; lambda=0.5; significant-skill=0.1053; gate-AUROC=0.4443; gate-AUPRC=0.0135; AUPRC/prevalence=1.07x; elapsed=273.4 min
+repeat=16 fold=4 initial batch: L_main=0.0195832; L_gate=0.693639; L_main/L_gate=0.0282326; lambda=0.5
+Completed repeat=16/20, fold=4/10; lambda=0.5; significant-skill=0.0945; gate-AUROC=0.4683; gate-AUPRC=0.0199; AUPRC/prevalence=1.75x; elapsed=277.1 min
+repeat=16 fold=5 initial batch: L_main=0.0179965; L_gate=0.693987; L_main/L_gate=0.0259321; lambda=0.5
+Completed repeat=16/20, fold=5/10; lambda=0.5; significant-skill=0.1794; gate-AUROC=0.4983; gate-AUPRC=0.0453; AUPRC/prevalence=2.80x; elapsed=280.7 min
+repeat=16 fold=6 initial batch: L_main=0.0154265; L_gate=0.695484; L_main/L_gate=0.022181; lambda=0.5
+Completed repeat=16/20, fold=6/10; lambda=0.5; significant-skill=0.1970; gate-AUROC=0.5090; gate-AUPRC=0.0330; AUPRC/prevalence=2.61x; elapsed=284.3 min
+repeat=16 fold=7 initial batch: L_main=0.0193253; L_gate=0.694022; L_main/L_gate=0.0278454; lambda=0.5
+Completed repeat=16/20, fold=7/10; lambda=0.5; significant-skill=0.1563; gate-AUROC=0.5159; gate-AUPRC=0.0171; AUPRC/prevalence=1.59x; elapsed=287.9 min
+repeat=16 fold=8 initial batch: L_main=0.0158326; L_gate=0.692545; L_main/L_gate=0.0228614; lambda=0.5
+Completed repeat=16/20, fold=8/10; lambda=0.5; significant-skill=0.2047; gate-AUROC=0.5537; gate-AUPRC=0.0519; AUPRC/prevalence=4.37x; elapsed=289.6 min
+repeat=16 fold=9 initial batch: L_main=0.0185108; L_gate=0.694258; L_main/L_gate=0.0266627; lambda=0.5
+Completed repeat=16/20, fold=9/10; lambda=0.5; significant-skill=0.1946; gate-AUROC=0.5481; gate-AUPRC=0.0519; AUPRC/prevalence=4.29x; elapsed=291.1 min
+repeat=16 fold=10 initial batch: L_main=0.0229299; L_gate=0.694346; L_main/L_gate=0.0330237; lambda=0.5
+Completed repeat=16/20, fold=10/10; lambda=0.5; significant-skill=0.1221; gate-AUROC=0.5677; gate-AUPRC=0.0544; AUPRC/prevalence=4.42x; elapsed=292.6 min
+repeat=17 fold=1 initial batch: L_main=0.019413; L_gate=0.693992; L_main/L_gate=0.027973; lambda=0.5
+Completed repeat=17/20, fold=1/10; lambda=0.5; significant-skill=0.1945; gate-AUROC=0.5561; gate-AUPRC=0.0346; AUPRC/prevalence=4.11x; elapsed=294.1 min
+repeat=17 fold=2 initial batch: L_main=0.0113641; L_gate=0.693725; L_main/L_gate=0.0163813; lambda=0.5
+Completed repeat=17/20, fold=2/10; lambda=0.5; significant-skill=0.1165; gate-AUROC=0.5102; gate-AUPRC=0.0283; AUPRC/prevalence=2.15x; elapsed=296.6 min
+repeat=17 fold=3 initial batch: L_main=0.0183368; L_gate=0.694376; L_main/L_gate=0.0264076; lambda=0.5
+Completed repeat=17/20, fold=3/10; lambda=0.5; significant-skill=0.2531; gate-AUROC=0.5501; gate-AUPRC=0.0466; AUPRC/prevalence=4.16x; elapsed=298.2 min
+repeat=17 fold=4 initial batch: L_main=0.0187968; L_gate=0.691613; L_main/L_gate=0.0271781; lambda=0.5
+Completed repeat=17/20, fold=4/10; lambda=0.5; significant-skill=0.2201; gate-AUROC=0.6265; gate-AUPRC=0.0827; AUPRC/prevalence=3.76x; elapsed=299.7 min
+repeat=17 fold=5 initial batch: L_main=0.0197852; L_gate=0.693305; L_main/L_gate=0.0285375; lambda=0.5
+Completed repeat=17/20, fold=5/10; lambda=0.5; significant-skill=0.0647; gate-AUROC=0.5516; gate-AUPRC=0.0181; AUPRC/prevalence=1.29x; elapsed=301.2 min
+repeat=17 fold=6 initial batch: L_main=0.0181596; L_gate=0.694401; L_main/L_gate=0.0261515; lambda=0.5
+Completed repeat=17/20, fold=6/10; lambda=0.5; significant-skill=0.0850; gate-AUROC=0.4279; gate-AUPRC=0.0204; AUPRC/prevalence=1.60x; elapsed=302.6 min
+repeat=17 fold=7 initial batch: L_main=0.0156463; L_gate=0.692636; L_main/L_gate=0.0225895; lambda=0.5
+Completed repeat=17/20, fold=7/10; lambda=0.5; significant-skill=0.1622; gate-AUROC=0.4931; gate-AUPRC=0.0177; AUPRC/prevalence=2.82x; elapsed=304.1 min
+repeat=17 fold=8 initial batch: L_main=0.0179909; L_gate=0.693883; L_main/L_gate=0.0259278; lambda=0.5
+Completed repeat=17/20, fold=8/10; lambda=0.5; significant-skill=0.1399; gate-AUROC=0.5916; gate-AUPRC=0.0383; AUPRC/prevalence=2.68x; elapsed=305.6 min
+repeat=17 fold=9 initial batch: L_main=0.0165051; L_gate=0.695263; L_main/L_gate=0.0237394; lambda=0.5
+Completed repeat=17/20, fold=9/10; lambda=0.5; significant-skill=0.1462; gate-AUROC=0.4997; gate-AUPRC=0.0367; AUPRC/prevalence=1.92x; elapsed=307.1 min
+repeat=17 fold=10 initial batch: L_main=0.0126643; L_gate=0.695163; L_main/L_gate=0.0182177; lambda=0.5
+Completed repeat=17/20, fold=10/10; lambda=0.5; significant-skill=0.1806; gate-AUROC=0.5293; gate-AUPRC=0.0340; AUPRC/prevalence=2.83x; elapsed=308.5 min
+repeat=18 fold=1 initial batch: L_main=0.0187628; L_gate=0.694341; L_main/L_gate=0.0270224; lambda=0.5
+Completed repeat=18/20, fold=1/10; lambda=0.5; significant-skill=0.2425; gate-AUROC=0.6276; gate-AUPRC=0.0431; AUPRC/prevalence=3.92x; elapsed=310.0 min
+repeat=18 fold=2 initial batch: L_main=0.0202232; L_gate=0.69352; L_main/L_gate=0.0291602; lambda=0.5
+Completed repeat=18/20, fold=2/10; lambda=0.5; significant-skill=0.1883; gate-AUROC=0.4446; gate-AUPRC=0.0183; AUPRC/prevalence=1.56x; elapsed=311.5 min
+repeat=18 fold=3 initial batch: L_main=0.0254183; L_gate=0.693392; L_main/L_gate=0.0366579; lambda=0.5
+Completed repeat=18/20, fold=3/10; lambda=0.5; significant-skill=0.1639; gate-AUROC=0.5438; gate-AUPRC=0.0212; AUPRC/prevalence=2.04x; elapsed=312.9 min
+repeat=18 fold=4 initial batch: L_main=0.0175747; L_gate=0.693786; L_main/L_gate=0.0253315; lambda=0.5
+Completed repeat=18/20, fold=4/10; lambda=0.5; significant-skill=0.2264; gate-AUROC=0.4929; gate-AUPRC=0.0522; AUPRC/prevalence=3.73x; elapsed=314.4 min
+repeat=18 fold=5 initial batch: L_main=0.0195079; L_gate=0.695212; L_main/L_gate=0.0280604; lambda=0.5
+Completed repeat=18/20, fold=5/10; lambda=0.5; significant-skill=0.3374; gate-AUROC=0.7076; gate-AUPRC=0.0583; AUPRC/prevalence=9.11x; elapsed=316.0 min
+repeat=18 fold=6 initial batch: L_main=0.0196052; L_gate=0.693707; L_main/L_gate=0.0282615; lambda=0.5
+Completed repeat=18/20, fold=6/10; lambda=0.5; significant-skill=0.2601; gate-AUROC=0.5205; gate-AUPRC=0.0432; AUPRC/prevalence=3.41x; elapsed=317.4 min
+repeat=18 fold=7 initial batch: L_main=0.0195408; L_gate=0.693845; L_main/L_gate=0.0281631; lambda=0.5
+Completed repeat=18/20, fold=7/10; lambda=0.5; significant-skill=0.1322; gate-AUROC=0.5057; gate-AUPRC=0.0309; AUPRC/prevalence=2.31x; elapsed=318.9 min
+repeat=18 fold=8 initial batch: L_main=0.0146524; L_gate=0.693264; L_main/L_gate=0.0211354; lambda=0.5
+Completed repeat=18/20, fold=8/10; lambda=0.5; significant-skill=0.1664; gate-AUROC=0.4869; gate-AUPRC=0.0551; AUPRC/prevalence=2.35x; elapsed=320.4 min
+repeat=18 fold=9 initial batch: L_main=0.021664; L_gate=0.693574; L_main/L_gate=0.0312354; lambda=0.5
+Completed repeat=18/20, fold=9/10; lambda=0.5; significant-skill=0.1367; gate-AUROC=0.5008; gate-AUPRC=0.0576; AUPRC/prevalence=4.44x; elapsed=321.8 min
+repeat=18 fold=10 initial batch: L_main=0.0157857; L_gate=0.694504; L_main/L_gate=0.0227295; lambda=0.5
+Completed repeat=18/20, fold=10/10; lambda=0.5; significant-skill=0.1537; gate-AUROC=0.4855; gate-AUPRC=0.0422; AUPRC/prevalence=2.43x; elapsed=323.3 min
+repeat=19 fold=1 initial batch: L_main=0.0169627; L_gate=0.694969; L_main/L_gate=0.0244079; lambda=0.5
+Completed repeat=19/20, fold=1/10; lambda=0.5; significant-skill=0.2833; gate-AUROC=0.6108; gate-AUPRC=0.0945; AUPRC/prevalence=5.52x; elapsed=324.8 min
+repeat=19 fold=2 initial batch: L_main=0.0179513; L_gate=0.69466; L_main/L_gate=0.0258419; lambda=0.5
+Completed repeat=19/20, fold=2/10; lambda=0.5; significant-skill=0.2402; gate-AUROC=0.5597; gate-AUPRC=0.0224; AUPRC/prevalence=4.23x; elapsed=326.2 min
+repeat=19 fold=3 initial batch: L_main=0.0129545; L_gate=0.692128; L_main/L_gate=0.0187169; lambda=0.5
+Completed repeat=19/20, fold=3/10; lambda=0.5; significant-skill=0.1795; gate-AUROC=0.5052; gate-AUPRC=0.0310; AUPRC/prevalence=2.39x; elapsed=327.7 min
+repeat=19 fold=4 initial batch: L_main=0.0183904; L_gate=0.69421; L_main/L_gate=0.0264911; lambda=0.5
+Completed repeat=19/20, fold=4/10; lambda=0.5; significant-skill=0.0073; gate-AUROC=0.3864; gate-AUPRC=0.0094; AUPRC/prevalence=0.76x; elapsed=329.2 min
+repeat=19 fold=5 initial batch: L_main=0.0192496; L_gate=0.693886; L_main/L_gate=0.0277417; lambda=0.5
+Completed repeat=19/20, fold=5/10; lambda=0.5; significant-skill=0.2256; gate-AUROC=0.5626; gate-AUPRC=0.0449; AUPRC/prevalence=2.79x; elapsed=330.6 min
+repeat=19 fold=6 initial batch: L_main=0.0188329; L_gate=0.694799; L_main/L_gate=0.0271055; lambda=0.5
+Completed repeat=19/20, fold=6/10; lambda=0.5; significant-skill=0.3327; gate-AUROC=0.6109; gate-AUPRC=0.0645; AUPRC/prevalence=5.42x; elapsed=332.1 min
+repeat=19 fold=7 initial batch: L_main=0.0143208; L_gate=0.692792; L_main/L_gate=0.0206711; lambda=0.5
+Completed repeat=19/20, fold=7/10; lambda=0.5; significant-skill=0.1881; gate-AUROC=0.5548; gate-AUPRC=0.0270; AUPRC/prevalence=3.42x; elapsed=333.6 min
+repeat=19 fold=8 initial batch: L_main=0.0159856; L_gate=0.693402; L_main/L_gate=0.0230539; lambda=0.5
+Completed repeat=19/20, fold=8/10; lambda=0.5; significant-skill=0.1360; gate-AUROC=0.4932; gate-AUPRC=0.0374; AUPRC/prevalence=2.45x; elapsed=335.1 min
+repeat=19 fold=9 initial batch: L_main=0.0174824; L_gate=0.694161; L_main/L_gate=0.025185; lambda=0.5
+Completed repeat=19/20, fold=9/10; lambda=0.5; significant-skill=0.2738; gate-AUROC=0.5764; gate-AUPRC=0.0535; AUPRC/prevalence=7.32x; elapsed=336.6 min
+repeat=19 fold=10 initial batch: L_main=0.0169722; L_gate=0.694249; L_main/L_gate=0.0244469; lambda=0.5
+Completed repeat=19/20, fold=10/10; lambda=0.5; significant-skill=0.1176; gate-AUROC=0.4523; gate-AUPRC=0.0393; AUPRC/prevalence=1.44x; elapsed=338.0 min
+repeat=20 fold=1 initial batch: L_main=0.0246858; L_gate=0.693019; L_main/L_gate=0.0356207; lambda=0.5
+Completed repeat=20/20, fold=1/10; lambda=0.5; significant-skill=0.2295; gate-AUROC=0.5270; gate-AUPRC=0.0548; AUPRC/prevalence=2.67x; elapsed=339.4 min
+repeat=20 fold=2 initial batch: L_main=0.015458; L_gate=0.692731; L_main/L_gate=0.0223146; lambda=0.5
+Completed repeat=20/20, fold=2/10; lambda=0.5; significant-skill=0.1603; gate-AUROC=0.6225; gate-AUPRC=0.0538; AUPRC/prevalence=3.96x; elapsed=340.9 min
+repeat=20 fold=3 initial batch: L_main=0.0173549; L_gate=0.692388; L_main/L_gate=0.0250653; lambda=0.5
+Completed repeat=20/20, fold=3/10; lambda=0.5; significant-skill=0.0872; gate-AUROC=0.4104; gate-AUPRC=0.0111; AUPRC/prevalence=1.34x; elapsed=342.3 min
+repeat=20 fold=4 initial batch: L_main=0.0191152; L_gate=0.693807; L_main/L_gate=0.0275512; lambda=0.5
+Completed repeat=20/20, fold=4/10; lambda=0.5; significant-skill=0.2374; gate-AUROC=0.5382; gate-AUPRC=0.0576; AUPRC/prevalence=6.13x; elapsed=343.8 min
+repeat=20 fold=5 initial batch: L_main=0.0211743; L_gate=0.694487; L_main/L_gate=0.0304891; lambda=0.5
+Completed repeat=20/20, fold=5/10; lambda=0.5; significant-skill=0.1936; gate-AUROC=0.5171; gate-AUPRC=0.0495; AUPRC/prevalence=3.96x; elapsed=345.2 min
+repeat=20 fold=6 initial batch: L_main=0.018659; L_gate=0.693626; L_main/L_gate=0.0269007; lambda=0.5
+Completed repeat=20/20, fold=6/10; lambda=0.5; significant-skill=0.0824; gate-AUROC=0.5049; gate-AUPRC=0.0313; AUPRC/prevalence=2.19x; elapsed=346.8 min
+repeat=20 fold=7 initial batch: L_main=0.0183888; L_gate=0.692328; L_main/L_gate=0.0265609; lambda=0.5
+Completed repeat=20/20, fold=7/10; lambda=0.5; significant-skill=0.1948; gate-AUROC=0.6006; gate-AUPRC=0.0350; AUPRC/prevalence=2.48x; elapsed=348.3 min
+repeat=20 fold=8 initial batch: L_main=0.0156756; L_gate=0.693199; L_main/L_gate=0.0226134; lambda=0.5
+Completed repeat=20/20, fold=8/10; lambda=0.5; significant-skill=0.2591; gate-AUROC=0.6798; gate-AUPRC=0.0556; AUPRC/prevalence=4.16x; elapsed=349.8 min
+repeat=20 fold=9 initial batch: L_main=0.0117445; L_gate=0.692717; L_main/L_gate=0.0169542; lambda=0.5
+Completed repeat=20/20, fold=9/10; lambda=0.5; significant-skill=0.0821; gate-AUROC=0.4288; gate-AUPRC=0.0258; AUPRC/prevalence=1.41x; elapsed=351.2 min
+repeat=20 fold=10 initial batch: L_main=0.0245112; L_gate=0.692002; L_main/L_gate=0.0354208; lambda=0.5
+Completed repeat=20/20, fold=10/10; lambda=0.5; significant-skill=0.1365; gate-AUROC=0.4455; gate-AUPRC=0.0372; AUPRC/prevalence=4.35x; elapsed=352.7 min
+Finished. Results: results/go_wps_set_encoder_gated_sparse_log2fc_lam0p5_auprc_dw256_epoch500

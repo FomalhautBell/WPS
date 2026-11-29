@@ -1,0 +1,8 @@
+{
+  "topology": "Jaccard kNN over filtered multi-hot GO/WormCat/WormPath annotations",
+  "k": 12,
+  "node_features": "learnable random lookup embedding, propagated by GCN/GAT/SGC",
+  "external_independent_network": false,
+  "random_edge_control": "same nodes with randomly sampled edges, plus self loops",
+  "warning": "Topology and annotation provenance are identical; GNN gains need comparison to random-edge control."
+}

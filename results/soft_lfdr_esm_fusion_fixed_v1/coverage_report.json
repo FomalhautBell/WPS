@@ -1,0 +1,23 @@
+{
+  "database": "esm/worm_esmc600_gene_embeddings.sqlite",
+  "database_embeddings": 9545,
+  "model_axis_genes": 9698,
+  "covered_model_genes": 9544,
+  "missing_model_genes": 154,
+  "raw_dimension": 1152,
+  "projected_dimension_plus_presence": 129,
+  "pca_explained_variance_ratio_sum": 0.8819055557250977,
+  "raw_preprocessing": "row L2 normalization for cosine KNN",
+  "projected_preprocessing": "coordinate z-score over covered genes, randomized PCA, component z-score, explicit presence bit",
+  "condition_genes_covered": 966,
+  "condition_genes_total": 968,
+  "readout_genes_covered": 9339,
+  "readout_genes_total": 9491,
+  "always_zero_readouts": 77,
+  "always_zero_esm_covered": 67,
+  "dag_report": {
+    "annotated_genes": 15768,
+    "terms": 12462,
+    "weighted_gene_term_links": 582137
+  }
+}

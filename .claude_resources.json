@@ -1,0 +1,85 @@
+{
+  "timestamp": "2026-08-22T06:13:14.638277",
+  "os": {
+    "system": "Linux",
+    "release": "6.18.33.2-microsoft-standard-WSL2",
+    "version": "#1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026",
+    "machine": "x86_64",
+    "python_version": "3.11.15"
+  },
+  "cpu": {
+    "physical_cores": 8,
+    "logical_cores": 16,
+    "max_frequency_mhz": 0.0,
+    "architecture": "x86_64",
+    "processor": "x86_64",
+    "current_frequency_mhz": 2995.199
+  },
+  "memory": {
+    "total_gb": 23.47,
+    "available_gb": 22.48,
+    "used_gb": 0.99,
+    "percent_used": 4.2,
+    "swap_total_gb": 6.0,
+    "swap_available_gb": 5.99
+  },
+  "disk": {
+    "path": "/root/WPS",
+    "total_gb": 1006.85,
+    "available_gb": 737.42,
+    "used_gb": 218.22,
+    "percent_used": 22.8
+  },
+  "gpu": {
+    "nvidia_gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "memory_total_mb": 8188.0,
+        "memory_free_mb": 7709.0,
+        "driver_version": "576.80",
+        "compute_capability": "8.9",
+        "type": "NVIDIA",
+        "backend": "CUDA"
+      }
+    ],
+    "amd_gpus": [],
+    "apple_silicon": null,
+    "total_gpus": 1,
+    "available_backends": [
+      "CUDA"
+    ]
+  },
+  "recommendations": {
+    "parallel_processing": {
+      "strategy": "high_parallelism",
+      "suggested_workers": 14,
+      "libraries": [
+        "joblib",
+        "multiprocessing",
+        "dask"
+      ]
+    },
+    "memory_strategy": {
+      "strategy": "memory_abundant",
+      "note": "Can load most datasets into memory"
+    },
+    "gpu_acceleration": {
+      "available": true,
+      "backends": [
+        "CUDA"
+      ],
+      "suggested_libraries": [
+        "pytorch",
+        "tensorflow",
+        "jax",
+        "cupy",
+        "rapids"
+      ]
+    },
+    "large_data_handling": {
+      "strategy": "disk_abundant",
+      "note": "Sufficient space for large intermediate files"
+    }
+  }
+}

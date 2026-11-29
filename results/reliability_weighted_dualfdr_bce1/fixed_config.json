@@ -1,0 +1,38 @@
+{
+  "condition_neighbors": [
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "ridge_alphas": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "readout_rank": 32,
+  "mlp_max_epochs": 60,
+  "mlp_min_epochs": 4,
+  "mlp_patience": 4,
+  "gnn_max_epochs": 100,
+  "gnn_min_epochs": 5,
+  "gnn_patience": 5,
+  "gnn_condition_batch": 64,
+  "mlp_condition_batch": 16,
+  "seed": 20260902,
+  "gamma": 1.0,
+  "lambda_bce": 1.0,
+  "self_rule": "off",
+  "zero_floor": false,
+  "train_mask_na": false,
+  "dualfdr_c": 0.5,
+  "stratum_thresholds": [
+    0.05,
+    0.3
+  ],
+  "device": "cuda"
+}

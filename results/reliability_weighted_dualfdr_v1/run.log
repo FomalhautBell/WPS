@@ -1,0 +1,61 @@
+{
+  "dualfdr_c": 0.5,
+  "lambda_mass": {
+    "pearson_log1p": 0.7987287883317061,
+    "spearman": 0.8596576055901571,
+    "high_definition": "r_hat >= 0.3 (lambda_hat >= 0.428571)",
+    "n_high": 211,
+    "n_high_mass_eq_0": 0,
+    "n_high_mass_le_1": 0,
+    "n_high_mass_le_5": 0
+  },
+  "condition_na_fraction": {
+    "0": 0.13655041618375308,
+    "0.01": 0.18051838583921606,
+    "0.05": 0.2332736276472448,
+    "0.25": 0.2815825518912654,
+    "0.5": 0.29786113159835637,
+    "0.75": 0.31350753345274474,
+    "0.95": 0.33832051417132025,
+    "0.99": 0.34419976820145404,
+    "1": 0.34696027815825514
+  },
+  "readout_na_fraction": {
+    "0": 0.0,
+    "0.01": 0.0,
+    "0.05": 0.0,
+    "0.25": 0.0,
+    "0.5": 0.0009891196834816984,
+    "0.75": 0.8100890207715133,
+    "0.95": 0.9980217606330366,
+    "0.99": 0.9990108803165183,
+    "1": 1.0
+  },
+  "axis_concentration": {
+    "condition_na_sd": 0.03310943859035599,
+    "readout_na_sd": 0.4190047745881946,
+    "conditions_na_ge_0_5": 0,
+    "conditions_na_ge_0_75": 0,
+    "readouts_na_ge_0_9": 2085,
+    "readouts_always_na": 4,
+    "fraction_all_missing_cells_from_readouts_na_ge_0_9": 0.7346085200486372
+  }
+}
+{"fold_done": 1, "selected": {"knn_one_sided": {"value": 256, "at_grid_boundary": true}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 4, "at_grid_boundary": true}, "gnn_base": {"value": 8, "at_grid_boundary": false}, "mlp_svd_profile": {"value": 4, "at_grid_boundary": true}, "gnn_svd_profile": {"value": 9, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+{"fold_done": 2, "selected": {"knn_one_sided": {"value": 128, "at_grid_boundary": false}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 10, "at_grid_boundary": false}, "gnn_base": {"value": 10, "at_grid_boundary": false}, "mlp_svd_profile": {"value": 5, "at_grid_boundary": false}, "gnn_svd_profile": {"value": 6, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+{"fold_done": 3, "selected": {"knn_one_sided": {"value": 256, "at_grid_boundary": true}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 4, "at_grid_boundary": true}, "gnn_base": {"value": 5, "at_grid_boundary": true}, "mlp_svd_profile": {"value": 6, "at_grid_boundary": false}, "gnn_svd_profile": {"value": 17, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+{"fold_done": 4, "selected": {"knn_one_sided": {"value": 128, "at_grid_boundary": false}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 5, "at_grid_boundary": false}, "gnn_base": {"value": 7, "at_grid_boundary": false}, "mlp_svd_profile": {"value": 5, "at_grid_boundary": false}, "gnn_svd_profile": {"value": 9, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+{"fold_done": 5, "selected": {"knn_one_sided": {"value": 256, "at_grid_boundary": true}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 8, "at_grid_boundary": false}, "gnn_base": {"value": 11, "at_grid_boundary": false}, "mlp_svd_profile": {"value": 5, "at_grid_boundary": false}, "gnn_svd_profile": {"value": 9, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+{"fold_done": 6, "selected": {"knn_one_sided": {"value": 256, "at_grid_boundary": true}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 5, "at_grid_boundary": false}, "gnn_base": {"value": 11, "at_grid_boundary": false}, "mlp_svd_profile": {"value": 5, "at_grid_boundary": false}, "gnn_svd_profile": {"value": 8, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+{"fold_done": 7, "selected": {"knn_one_sided": {"value": 256, "at_grid_boundary": true}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 6, "at_grid_boundary": false}, "gnn_base": {"value": 24, "at_grid_boundary": false}, "mlp_svd_profile": {"value": 6, "at_grid_boundary": false}, "gnn_svd_profile": {"value": 11, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+{"fold_done": 8, "selected": {"knn_one_sided": {"value": 256, "at_grid_boundary": true}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 10, "at_grid_boundary": false}, "gnn_base": {"value": 7, "at_grid_boundary": false}, "mlp_svd_profile": {"value": 6, "at_grid_boundary": false}, "gnn_svd_profile": {"value": 10, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+{"fold_done": 9, "selected": {"knn_one_sided": {"value": 256, "at_grid_boundary": true}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 7, "at_grid_boundary": false}, "gnn_base": {"value": 12, "at_grid_boundary": false}, "mlp_svd_profile": {"value": 6, "at_grid_boundary": false}, "gnn_svd_profile": {"value": 9, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+{"fold_done": 10, "selected": {"knn_one_sided": {"value": 256, "at_grid_boundary": true}, "ridge": {"value": 10000.0, "at_grid_boundary": true}, "mlp_base": {"value": 6, "at_grid_boundary": false}, "gnn_base": {"value": 19, "at_grid_boundary": false}, "mlp_svd_profile": {"value": 9, "at_grid_boundary": false}, "gnn_svd_profile": {"value": 10, "at_grid_boundary": false}, "zero_floor": {"inner": 0.0, "outer": 0.0, "at_grid_boundary": true}}}
+          model  macro_soft_ap_lambda_weighted  macro_soft_ap_lambda_weighted_ci_low  macro_soft_ap_lambda_weighted_ci_high  macro_soft_ap_high  pooled_soft_ap  pooled_hard_ap_fdr_lt_0_1
+  knn_one_sided                       0.398009                              0.369610                               0.425884            0.344395        0.151936                   0.149912
+          ridge                       0.385245                              0.353310                               0.412562            0.327497        0.096417                   0.093924
+       mlp_base                       0.376269                              0.348822                               0.401379            0.325722        0.108709                   0.102641
+mlp_svd_profile                       0.376767                              0.348986                               0.400283            0.324465        0.110483                   0.103821
+       gnn_base                       0.342936                              0.316176                               0.366657            0.291940        0.101934                   0.093679
+gnn_svd_profile                       0.371545                              0.344560                               0.398206            0.318304        0.120897                   0.115402
+       marginal                       0.342075                              0.315592                               0.366712            0.283884        0.059207                   0.050088

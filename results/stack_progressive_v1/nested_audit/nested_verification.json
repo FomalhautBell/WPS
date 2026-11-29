@@ -1,0 +1,83 @@
+{
+  "audit_folds": [
+    1,
+    2
+  ],
+  "development_folds": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "n_audit_conditions": 199,
+  "strict_nested_stack_weights": {
+    "knn": 0.8,
+    "mlp_svd": 0.1,
+    "ridge": 0.09999999999999998
+  },
+  "nested_weighted_macro_soft_ap": 0.42425119441663756,
+  "non_nested_weighted_macro_soft_ap": 0.42959013399899465,
+  "nested_minus_non_nested": -0.005338939582357094,
+  "absolute_difference_gt_0_01": false,
+  "action": "retain_non_nested",
+  "base_selections": {
+    "oof_3": {
+      "k": 256,
+      "alpha": 10000.0,
+      "mlp_epoch": 13,
+      "inner_val_fold": 10
+    },
+    "oof_4": {
+      "k": 256,
+      "alpha": 10000.0,
+      "mlp_epoch": 14,
+      "inner_val_fold": 10
+    },
+    "oof_5": {
+      "k": 256,
+      "alpha": 1000.0,
+      "mlp_epoch": 13,
+      "inner_val_fold": 10
+    },
+    "oof_6": {
+      "k": 256,
+      "alpha": 10000.0,
+      "mlp_epoch": 15,
+      "inner_val_fold": 10
+    },
+    "oof_7": {
+      "k": 256,
+      "alpha": 10000.0,
+      "mlp_epoch": 12,
+      "inner_val_fold": 10
+    },
+    "oof_8": {
+      "k": 256,
+      "alpha": 10000.0,
+      "mlp_epoch": 19,
+      "inner_val_fold": 10
+    },
+    "oof_9": {
+      "k": 256,
+      "alpha": 10000.0,
+      "mlp_epoch": 19,
+      "inner_val_fold": 10
+    },
+    "oof_10": {
+      "k": 256,
+      "alpha": 1000.0,
+      "mlp_epoch": 8,
+      "inner_val_fold": 9
+    },
+    "audit": {
+      "k": 256,
+      "alpha": 10000.0,
+      "mlp_epoch": 12,
+      "inner_val_fold": 10
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "condition_neighbors": [
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "readout_neighbors": [
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "ridge_alphas": [
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "readout_rank": 32,
+  "mlp_max_epochs": 20,
+  "mlp_min_epochs": 4,
+  "mlp_patience": 4,
+  "gnn_max_epochs": 30,
+  "gnn_min_epochs": 5,
+  "gnn_patience": 5,
+  "gnn_condition_batch": 64,
+  "seed": 20260902
+}

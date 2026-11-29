@@ -1,0 +1,140 @@
+{
+  "dimension": 102,
+  "go": {
+    "background_genes": 12272,
+    "embedding_dimension": 34,
+    "groups": [
+      {
+        "coverage_p95": 0.002852020860495437,
+        "group": "go::direct",
+        "n_background": 12272,
+        "n_tokens_after": 6473,
+        "n_tokens_before": 6808
+      }
+    ],
+    "matrix_shape": [
+      12272,
+      6473
+    ],
+    "missing_requested_genes": 2653,
+    "retained_svd_components": 32,
+    "source": "go"
+  },
+  "wormcat": {
+    "background_genes": 12453,
+    "embedding_dimension": 34,
+    "groups": [
+      {
+        "coverage_p95": 0.11022253129346313,
+        "group": "wormcat::hypodermis::level_1",
+        "n_background": 7190,
+        "n_tokens_after": 29,
+        "n_tokens_before": 31
+      },
+      {
+        "coverage_p95": 0.012037552155771904,
+        "group": "wormcat::hypodermis::level_2",
+        "n_background": 7190,
+        "n_tokens_after": 193,
+        "n_tokens_before": 204
+      },
+      {
+        "coverage_p95": 0.0060500695410292075,
+        "group": "wormcat::hypodermis::level_3",
+        "n_background": 7190,
+        "n_tokens_after": 157,
+        "n_tokens_before": 166
+      },
+      {
+        "coverage_p95": 0.0994263862332696,
+        "group": "wormcat::intestine::level_1",
+        "n_background": 9414,
+        "n_tokens_after": 29,
+        "n_tokens_before": 31
+      },
+      {
+        "coverage_p95": 0.01232207350754196,
+        "group": "wormcat::intestine::level_2",
+        "n_background": 9414,
+        "n_tokens_after": 205,
+        "n_tokens_before": 215
+      },
+      {
+        "coverage_p95": 0.005268748672190351,
+        "group": "wormcat::intestine::level_3",
+        "n_background": 9414,
+        "n_tokens_after": 166,
+        "n_tokens_before": 175
+      },
+      {
+        "coverage_p95": 0.1081924577373212,
+        "group": "wormcat::muscle::level_1",
+        "n_background": 7690,
+        "n_tokens_after": 29,
+        "n_tokens_before": 31
+      },
+      {
+        "coverage_p95": 0.011358907672301686,
+        "group": "wormcat::muscle::level_2",
+        "n_background": 7690,
+        "n_tokens_after": 201,
+        "n_tokens_before": 212
+      },
+      {
+        "coverage_p95": 0.005331599479843953,
+        "group": "wormcat::muscle::level_3",
+        "n_background": 7690,
+        "n_tokens_after": 160,
+        "n_tokens_before": 168
+      },
+      {
+        "coverage_p95": 0.10333688952109996,
+        "group": "wormcat::neurons::level_1",
+        "n_background": 8436,
+        "n_tokens_after": 28,
+        "n_tokens_before": 30
+      },
+      {
+        "coverage_p95": 0.011853959222380262,
+        "group": "wormcat::neurons::level_2",
+        "n_background": 8436,
+        "n_tokens_after": 203,
+        "n_tokens_before": 214
+      },
+      {
+        "coverage_p95": 0.005215742057847321,
+        "group": "wormcat::neurons::level_3",
+        "n_background": 8436,
+        "n_tokens_after": 167,
+        "n_tokens_before": 175
+      }
+    ],
+    "matrix_shape": [
+      12453,
+      1567
+    ],
+    "missing_requested_genes": 173,
+    "retained_svd_components": 32,
+    "source": "wormcat"
+  },
+  "wormpath": {
+    "background_genes": 1308,
+    "embedding_dimension": 34,
+    "groups": [
+      {
+        "coverage_p95": 0.040519877675840955,
+        "group": "wormpath::level_4",
+        "n_background": 1308,
+        "n_tokens_after": 80,
+        "n_tokens_before": 85
+      }
+    ],
+    "matrix_shape": [
+      1308,
+      80
+    ],
+    "missing_requested_genes": 8542,
+    "retained_svd_components": 32,
+    "source": "wormpath"
+  }
+}

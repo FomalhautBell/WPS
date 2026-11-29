@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# 大文件不入库（见 MANIFEST.md）
+*.Rdata
+z_post_publication_normalized_wald_mat_full_matrix.WBID.csv
+z_post_publication_log2FoldChange_raw_mat_full_matrix.WBID.csv
+z_post_publication_log2FoldChange_raw_mat_full_matrix.csv
+z_post_publication_dualFDR_mat_full_matrix.WBID.csv
+z_post_publication_normalized_wald_mat_full_matrix.pre_RNAi_WBID.csv
+esm/*.sqlite
+results/**/*.pt
+results/**/*.npz
+results/**/*.npy
+results/**/*.bin

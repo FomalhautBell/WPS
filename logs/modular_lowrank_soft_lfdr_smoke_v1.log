@@ -1,0 +1,24 @@
+{"conditions": 1011, "unique_condition_genes": 968, "readouts": 9491, "duplicate_condition_groups": 37, "extra_duplicate_experiment_columns": 43, "duplicate_group_sizes": {"WBGene00000214": 2, "WBGene00000996": 2, "WBGene00001239": 2, "WBGene00001241": 3, "WBGene00001243": 3, "WBGene00001244": 2, "WBGene00001245": 2, "WBGene00001395": 2, "WBGene00006465": 2, "WBGene00006510": 3, "WBGene00006601": 2, "WBGene00006914": 2, "WBGene00007517": 2, "WBGene00008132": 2, "WBGene00009051": 3, "WBGene00009319": 2, "WBGene00009739": 2, "WBGene00010456": 2, "WBGene00010697": 2, "WBGene00010988": 2, "WBGene00011122": 2, "WBGene00011128": 2, "WBGene00013030": 2, "WBGene00013258": 2, "WBGene00013301": 2, "WBGene00014202": 2, "WBGene00015326": 2, "WBGene00015512": 2, "WBGene00016943": 3, "WBGene00017283": 2, "WBGene00017440": 2, "WBGene00017763": 2, "WBGene00017765": 2, "WBGene00019001": 3, "WBGene00019198": 2, "WBGene00019978": 2, "WBGene00022787": 2}, "condition_genes_with_response_column": 761, "original_nonzero_rate": 0.01153083649135664, "dag": {"annotated_genes": 15768, "terms": 12462, "weighted_gene_term_links": 582137}, "base_graph": {"gene_nodes": 9698, "term_nodes": 12462, "bidirectional_gene_term_edges": 800642, "bidirectional_term_dag_edges": 36960, "total_edges_before_self_loops": 837602}, "device": "cuda", "leakage_policy": "all response kernels/SVD/profile features use only the relevant train partition"}
+/root/WPS/evaluate_modular_lowrank_soft_lfdr.py:153: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  y = torch.as_tensor(np.asarray(y_train, dtype=np.float32), device=device)
+{"epoch": 1.0, "loss": 0.48134228206681645, "weighted_soft_bce": 0.38304449050586487, "normalized_listwise_loss": 0.9829778877645888, "seconds": 1.5428249835968018}
+{"epoch": 2.0, "loss": 0.4573752010100418, "weighted_soft_bce": 0.359400201253213, "normalized_listwise_loss": 0.9797499823160073, "seconds": 1.5751323699951172}
+{"epoch": 3.0, "loss": 0.44919380409288195, "weighted_soft_bce": 0.3513451469173425, "normalized_listwise_loss": 0.9784865510333685, "seconds": 1.585789442062378}
+{"epoch": 4.0, "loss": 0.4366673334826042, "weighted_soft_bce": 0.3388370629831043, "normalized_listwise_loss": 0.978302689737565, "seconds": 1.5736961364746094}
+{"epoch": 5.0, "loss": 0.43120055764143955, "weighted_soft_bce": 0.3334433760911186, "normalized_listwise_loss": 0.9775717790584298, "seconds": 1.5559039115905762}
+{"epoch": 1.0, "loss": 0.4788484048627397, "weighted_soft_bce": 0.38052960117914897, "normalized_listwise_loss": 0.9831880375378887, "seconds": 1.5765323638916016}
+{"epoch": 2.0, "loss": 0.44297320825460035, "weighted_soft_bce": 0.3450340130572453, "normalized_listwise_loss": 0.9793919307214705, "seconds": 1.584791898727417}
+{"epoch": 3.0, "loss": 0.42459795683232776, "weighted_soft_bce": 0.3268690636836423, "normalized_listwise_loss": 0.9772889225955311, "seconds": 1.5752947330474854}
+{"epoch": 4.0, "loss": 0.4126335026338227, "weighted_soft_bce": 0.3150498005957341, "normalized_listwise_loss": 0.9758370060938167, "seconds": 1.566650629043579}
+{"epoch": 5.0, "loss": 0.40500126182979806, "weighted_soft_bce": 0.3076258940974226, "normalized_listwise_loss": 0.9737536697134557, "seconds": 1.5760374069213867}
+{"fold": 1, "training_seconds": 74.53472757339478}
+{"fold_done": 1}
+          model  soft_ap  pooled_soft_ap  soft_recall_at_100  soft_recall_at_500
+  knn_one_sided 0.094957        0.183797            0.085286            0.176020
+  knn_bilateral 0.096169        0.198006            0.070893            0.153561
+          ridge 0.093731        0.182005            0.084868            0.173223
+       mlp_base 0.085336        0.158109            0.058591            0.160314
+mlp_svd_profile 0.082344        0.191542            0.068928            0.167735
+       gnn_base 0.075565        0.169889            0.046311            0.139487
+gnn_svd_profile 0.079961        0.174738            0.063142            0.156252
+       marginal 0.077913        0.055380            0.055839            0.149726

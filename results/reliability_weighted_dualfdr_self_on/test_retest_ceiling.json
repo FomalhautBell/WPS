@@ -1,0 +1,76 @@
+{
+  "n_targets": 80,
+  "strata": {
+    "low": {
+      "status": "不可评估"
+    },
+    "mid": {
+      "n": 25,
+      "oracle_soft_ap": 0.12490765610635648,
+      "models": {
+        "knn_one_sided": {
+          "soft_ap": 0.06310434296000272,
+          "model_over_oracle": 0.5052079666459403
+        },
+        "ridge": {
+          "soft_ap": 0.041661609360653884,
+          "model_over_oracle": 0.3335392774097035
+        },
+        "mlp_base": {
+          "soft_ap": 0.05571433039230812,
+          "model_over_oracle": 0.4460441587733296
+        },
+        "mlp_svd_profile": {
+          "soft_ap": 0.05305271819613826,
+          "model_over_oracle": 0.4247355194221632
+        },
+        "gnn_base": {
+          "soft_ap": 0.041909754080340866,
+          "model_over_oracle": 0.33552590278898126
+        },
+        "gnn_svd_profile": {
+          "soft_ap": 0.04039411593701916,
+          "model_over_oracle": 0.3233918335848392
+        },
+        "marginal": {
+          "soft_ap": 0.030621596806758043,
+          "model_over_oracle": 0.24515388216623277
+        }
+      }
+    },
+    "high": {
+      "n": 16,
+      "oracle_soft_ap": 0.38297736931150306,
+      "models": {
+        "knn_one_sided": {
+          "soft_ap": 0.349248505012934,
+          "model_over_oracle": 0.9119298762764884
+        },
+        "ridge": {
+          "soft_ap": 0.35654297389643075,
+          "model_over_oracle": 0.9309766123711313
+        },
+        "mlp_base": {
+          "soft_ap": 0.35168603275810817,
+          "model_over_oracle": 0.9182945545590623
+        },
+        "mlp_svd_profile": {
+          "soft_ap": 0.33302468356408177,
+          "model_over_oracle": 0.8695675260467123
+        },
+        "gnn_base": {
+          "soft_ap": 0.3136130797067817,
+          "model_over_oracle": 0.8188814923204969
+        },
+        "gnn_svd_profile": {
+          "soft_ap": 0.3145327706641249,
+          "model_over_oracle": 0.821282916088686
+        },
+        "marginal": {
+          "soft_ap": 0.30167288369988615,
+          "model_over_oracle": 0.7877042036249245
+        }
+      }
+    }
+  }
+}

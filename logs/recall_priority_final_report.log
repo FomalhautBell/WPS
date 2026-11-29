@@ -1,0 +1,103 @@
+[setup] device=cuda; response source only=cosineSimilarity_inputMat_stationery_metabolic.csv
+[setup] building annotation feature matrices (not labels)...
+[setup] building Jaccard annotation kNN graph and random-edge control...
+
+[repeat=1 fold=1] train=729 val=182 test=100
+
+[repeat=1 fold=2] train=731 val=181 test=99
+
+[repeat=1 fold=3] train=725 val=182 test=104
+
+[repeat=1 fold=4] train=726 val=186 test=99
+
+[repeat=1 fold=5] train=722 val=185 test=104
+
+[repeat=1 fold=6] train=728 val=181 test=102
+
+[repeat=1 fold=7] train=729 val=181 test=101
+
+[repeat=1 fold=8] train=727 val=183 test=101
+
+[repeat=1 fold=9] train=727 val=180 test=104
+
+[repeat=1 fold=10] train=729 val=185 test=97
+
+[repeat=2 fold=1] train=733 val=181 test=97
+
+[repeat=2 fold=2] train=723 val=181 test=107
+
+[repeat=2 fold=3] train=723 val=185 test=103
+
+[repeat=2 fold=4] train=727 val=182 test=102
+
+[repeat=2 fold=5] train=728 val=183 test=100
+
+[repeat=2 fold=6] train=727 val=182 test=102
+
+[repeat=2 fold=7] train=732 val=183 test=96
+
+[repeat=2 fold=8] train=725 val=179 test=107
+
+[repeat=2 fold=9] train=726 val=187 test=98
+
+[repeat=2 fold=10] train=733 val=179 test=99
+
+[repeat=3 fold=1] train=731 val=179 test=101
+
+[repeat=3 fold=2] train=724 val=182 test=105
+
+[repeat=3 fold=3] train=722 val=186 test=103
+
+[repeat=3 fold=4] train=725 val=186 test=100
+
+[repeat=3 fold=5] train=730 val=183 test=98
+
+[repeat=3 fold=6] train=724 val=186 test=101
+
+[repeat=3 fold=7] train=726 val=181 test=104
+
+[repeat=3 fold=8] train=732 val=181 test=98
+
+[repeat=3 fold=9] train=736 val=176 test=99
+
+[repeat=3 fold=10] train=728 val=181 test=102
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 20132 (\N{CJK UNIFIED IDEOGRAPH-4EA4}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 21449 (\N{CJK UNIFIED IDEOGRAPH-53C9}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 39564 (\N{CJK UNIFIED IDEOGRAPH-9A8C}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 35777 (\N{CJK UNIFIED IDEOGRAPH-8BC1}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 26354 (\N{CJK UNIFIED IDEOGRAPH-66F2}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 32447 (\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 20132 (\N{CJK UNIFIED IDEOGRAPH-4EA4}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 21449 (\N{CJK UNIFIED IDEOGRAPH-53C9}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 39564 (\N{CJK UNIFIED IDEOGRAPH-9A8C}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 35777 (\N{CJK UNIFIED IDEOGRAPH-8BC1}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 26354 (\N{CJK UNIFIED IDEOGRAPH-66F2}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 32447 (\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 39640 (\N{CJK UNIFIED IDEOGRAPH-9AD8}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 21484 (\N{CJK UNIFIED IDEOGRAPH-53EC}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 22238 (\N{CJK UNIFIED IDEOGRAPH-56DE}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 25918 (\N{CJK UNIFIED IDEOGRAPH-653E}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 22823 (\N{CJK UNIFIED IDEOGRAPH-5927}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+/root/WPS/train_recall_priority_sparse_binary.py:1081: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(figures / f"pr_curve_{suffix}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+
+[complete] outputs written to results/recall_priority_sparse_binary_3x10_final

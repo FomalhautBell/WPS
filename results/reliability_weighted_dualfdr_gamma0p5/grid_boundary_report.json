@@ -1,0 +1,52 @@
+{
+  "gnn_base": {
+    "boundary_hits": 4,
+    "folds": 10,
+    "majority": false
+  },
+  "gnn_svd_profile": {
+    "boundary_hits": 1,
+    "folds": 10,
+    "majority": false
+  },
+  "knn_one_sided": {
+    "boundary_hits": 7,
+    "folds": 10,
+    "majority": true,
+    "next_grid": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ]
+  },
+  "mlp_base": {
+    "boundary_hits": 3,
+    "folds": 10,
+    "majority": false
+  },
+  "mlp_svd_profile": {
+    "boundary_hits": 3,
+    "folds": 10,
+    "majority": false
+  },
+  "ridge": {
+    "boundary_hits": 10,
+    "folds": 10,
+    "majority": true,
+    "next_grid": [
+      10,
+      100,
+      1000.0,
+      10000.0,
+      100000.0
+    ]
+  },
+  "zero_floor": {
+    "boundary_hits": 10,
+    "folds": 10,
+    "majority": true
+  }
+}

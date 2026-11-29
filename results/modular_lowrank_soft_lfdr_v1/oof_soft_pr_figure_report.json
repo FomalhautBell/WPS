@@ -1,0 +1,14 @@
+{
+  "n_conditions": 1011,
+  "n_pairs": 9595401,
+  "soft_label_prevalence": 0.04565125420263027,
+  "final_model_pooled_soft_ap": {
+    "knn_bilateral": 0.1302914022546323,
+    "ridge": 0.1276587342684856,
+    "mlp_svd_profile": 0.108791486149602,
+    "gnn_svd_profile": 0.1281816857491667
+  },
+  "test_retest_ceiling_pooled_soft_ap": 0.20615912728063365,
+  "test_retest_ceiling_macro_soft_ap": 0.15077783371710582,
+  "figure_note": "Curves are exact grouped-OOF soft-label PR curves; test-retest is a separate duplicate-column oracle ceiling, not a PR curve on the full OOF population."
+}

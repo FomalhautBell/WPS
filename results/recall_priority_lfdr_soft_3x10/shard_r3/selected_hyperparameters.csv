@@ -1,0 +1,51 @@
+model,repeat,fold,params_json,selection_recall_c5,selection_precision_c5,inner_best_epoch,best_epoch,outer_focal_epochs,ranking_activated,control_fixed_from_annotation
+ridge,3,1,"{""C"": 0.1, ""pos_weight"": 10.0}",0.4003674995954006,0.086907009218533,,,,,
+knn,3,1,"{""metric"": ""jaccard"", ""n_neighbors"": 63}",0.4866605604089987,0.1145724828192594,,,,,
+mlp,3,1,"{""alpha"": 0.7, ""gamma"": 1.5, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2727101707030369,0.0584619735974017,16.0,16.0,12.0,0.0,
+gnn_annotation_knn,3,1,"{""alpha"": 0.8, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gcn""}",0.3236177443940186,0.0707785763026573,16.0,16.0,12.0,0.0,0.0
+gnn_random_edge_control,3,1,"{""alpha"": 0.8, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gcn""}",0.3133606624376417,0.0697034097776551,16.0,16.0,12.0,0.0,1.0
+ridge,3,2,"{""C"": 1.0, ""pos_weight"": 15.0}",0.3786891089610071,0.0677167472653607,,,,,
+knn,3,2,"{""metric"": ""cosine"", ""n_neighbors"": 63}",0.4432391100192114,0.0830505867759807,,,,,
+mlp,3,2,"{""alpha"": 0.6, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2478900655839409,0.0436432749228202,18.0,18.0,14.0,0.0,
+gnn_annotation_knn,3,2,"{""alpha"": 0.75, ""gamma"": 1.5, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gcn""}",0.2797521272050539,0.0484971352574699,16.0,16.0,12.0,0.0,0.0
+gnn_random_edge_control,3,2,"{""alpha"": 0.75, ""gamma"": 1.5, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gcn""}",0.2421067971477285,0.0422816139418608,18.0,18.0,14.0,0.0,1.0
+ridge,3,3,"{""C"": 1.0, ""pos_weight"": 5.0}",0.3806630749218201,0.0627281512499276,,,,,
+knn,3,3,"{""metric"": ""jaccard"", ""n_neighbors"": 63}",0.412208145555998,0.0691793488904266,,,,,
+mlp,3,3,"{""alpha"": 0.6, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2554887724058414,0.0413494774790633,18.0,18.0,14.0,0.0,
+gnn_annotation_knn,3,3,"{""alpha"": 0.7, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.2981818385834296,0.0463873316551568,16.0,16.0,12.0,0.0,0.0
+gnn_random_edge_control,3,3,"{""alpha"": 0.7, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.259776709404759,0.0415400555856824,18.0,18.0,14.0,0.0,1.0
+ridge,3,4,"{""C"": 1.0, ""pos_weight"": 5.0}",0.404859018885745,0.0602578584807271,,,,,
+knn,3,4,"{""metric"": ""jaccard"", ""n_neighbors"": 63}",0.4473389273325492,0.0702437646133788,,,,,
+mlp,3,4,"{""alpha"": 0.6, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2826167142002856,0.0417153470241348,18.0,18.0,14.0,0.0,
+gnn_annotation_knn,3,4,"{""alpha"": 0.6, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.3264927659443637,0.0474907896049124,18.0,18.0,14.0,0.0,0.0
+gnn_random_edge_control,3,4,"{""alpha"": 0.6, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.2638052351701747,0.0398835240653466,16.0,16.0,12.0,0.0,1.0
+ridge,3,5,"{""C"": 0.1, ""pos_weight"": 5.0}",0.3759267636369922,0.0769853283606738,,,,,
+knn,3,5,"{""metric"": ""jaccard"", ""n_neighbors"": 63}",0.4327597915002686,0.0918561353334379,,,,,
+mlp,3,5,"{""alpha"": 0.6, ""gamma"": 1.5, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2415878842492911,0.0517825157695945,18.0,18.0,14.0,0.0,
+gnn_annotation_knn,3,5,"{""alpha"": 0.7, ""gamma"": 1.5, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gat""}",0.2912322193251345,0.0597188018862083,18.0,18.0,14.0,0.0,0.0
+gnn_random_edge_control,3,5,"{""alpha"": 0.7, ""gamma"": 1.5, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gat""}",0.227745626598156,0.0510570164132119,18.0,18.0,14.0,0.0,1.0
+ridge,3,6,"{""C"": 1.0, ""pos_weight"": 10.0}",0.3728380029820339,0.0639948501865974,,,,,
+knn,3,6,"{""metric"": ""cosine"", ""n_neighbors"": 63}",0.4554644319254653,0.0833173097302628,,,,,
+mlp,3,6,"{""alpha"": 0.7, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2293912464373761,0.0388128897474661,18.0,18.0,14.0,0.0,
+gnn_annotation_knn,3,6,"{""alpha"": 0.6, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.285426095263054,0.0485861950983703,18.0,18.0,14.0,0.0,0.0
+gnn_random_edge_control,3,6,"{""alpha"": 0.6, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.2527031197227864,0.0438086824349694,18.0,18.0,14.0,0.0,1.0
+ridge,3,7,"{""C"": 1.0, ""pos_weight"": 15.0}",0.4042666225809445,0.0632971216901336,,,,,
+knn,3,7,"{""metric"": ""cosine"", ""n_neighbors"": 63}",0.4663262819236082,0.077474526751064,,,,,
+mlp,3,7,"{""alpha"": 0.6, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2755512981423465,0.0421293811806034,16.0,16.0,12.0,0.0,
+gnn_annotation_knn,3,7,"{""alpha"": 0.6, ""gamma"": 1.5, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gat""}",0.3154026449125392,0.0463113066962339,18.0,18.0,14.0,0.0,0.0
+gnn_random_edge_control,3,7,"{""alpha"": 0.6, ""gamma"": 1.5, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gat""}",0.2909955894259913,0.0459170235338754,18.0,18.0,14.0,0.0,1.0
+ridge,3,8,"{""C"": 1.0, ""pos_weight"": 10.0}",0.3543823272453693,0.0763952376071609,,,,,
+knn,3,8,"{""metric"": ""cosine"", ""n_neighbors"": 63}",0.4046603843319522,0.0909986357486838,,,,,
+mlp,3,8,"{""alpha"": 0.6, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2174993894425587,0.0505909395593306,16.0,16.0,12.0,0.0,
+gnn_annotation_knn,3,8,"{""alpha"": 0.6, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.2671946669067405,0.0593363828751633,18.0,18.0,14.0,0.0,0.0
+gnn_random_edge_control,3,8,"{""alpha"": 0.6, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.2342044064484305,0.0557583284291397,16.0,16.0,12.0,0.0,1.0
+ridge,3,9,"{""C"": 1.0, ""pos_weight"": 5.0}",0.3680624744905986,0.0743340839670916,,,,,
+knn,3,9,"{""metric"": ""cosine"", ""n_neighbors"": 63}",0.4675696775925813,0.0986260697066061,,,,,
+mlp,3,9,"{""alpha"": 0.6, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2297141594723185,0.0493546174665868,18.0,18.0,14.0,0.0,
+gnn_annotation_knn,3,9,"{""alpha"": 0.6, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.268824438387675,0.056855976953447,16.0,16.0,12.0,0.0,0.0
+gnn_random_edge_control,3,9,"{""alpha"": 0.6, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""sgc""}",0.2204946120082054,0.048231011333216,18.0,18.0,14.0,0.0,1.0
+ridge,3,10,"{""C"": 0.1, ""pos_weight"": 15.0}",0.4234748668849667,0.0603914295740113,,,,,
+knn,3,10,"{""metric"": ""jaccard"", ""n_neighbors"": 63}",0.4703564365235264,0.0692783823631742,,,,,
+mlp,3,10,"{""alpha"": 0.6, ""gamma"": 2.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0}",0.2728027500905383,0.0382815955935471,16.0,16.0,12.0,0.0,
+gnn_annotation_knn,3,10,"{""alpha"": 0.6, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gat""}",0.3401801377033373,0.0466395561921346,18.0,18.0,14.0,0.0,0.0
+gnn_random_edge_control,3,10,"{""alpha"": 0.6, ""gamma"": 1.0, ""learning_rate"": 0.001, ""weight_decay"": 0.0001, ""lambda_rank"": 0.0, ""architecture"": ""gat""}",0.2540798753443517,0.03713131243162682,18.0,18.0,14.0,0.0,1.0

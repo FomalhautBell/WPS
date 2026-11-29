@@ -1,0 +1,76 @@
+{
+  "n_targets": 80,
+  "strata": {
+    "low": {
+      "status": "不可评估"
+    },
+    "mid": {
+      "n": 25,
+      "oracle_soft_ap": 0.12490765610635648,
+      "models": {
+        "knn_one_sided": {
+          "soft_ap": 0.0662422060166653,
+          "model_over_oracle": 0.5303294296088731
+        },
+        "ridge": {
+          "soft_ap": 0.04296292048009633,
+          "model_over_oracle": 0.3439574628116809
+        },
+        "mlp_base": {
+          "soft_ap": 0.05792290751425225,
+          "model_over_oracle": 0.4637258381098113
+        },
+        "mlp_svd_profile": {
+          "soft_ap": 0.055164850052870806,
+          "model_over_oracle": 0.4416450662231544
+        },
+        "gnn_base": {
+          "soft_ap": 0.042720367199334336,
+          "model_over_oracle": 0.3420156020136889
+        },
+        "gnn_svd_profile": {
+          "soft_ap": 0.04172911598655185,
+          "model_over_oracle": 0.33407972967662053
+        },
+        "marginal": {
+          "soft_ap": 0.03143855457978192,
+          "model_over_oracle": 0.2516943761478687
+        }
+      }
+    },
+    "high": {
+      "n": 16,
+      "oracle_soft_ap": 0.38297736931150306,
+      "models": {
+        "knn_one_sided": {
+          "soft_ap": 0.3531142737478434,
+          "model_over_oracle": 0.9220238636623725
+        },
+        "ridge": {
+          "soft_ap": 0.36008692621875693,
+          "model_over_oracle": 0.940230298375339
+        },
+        "mlp_base": {
+          "soft_ap": 0.3554395149157064,
+          "model_over_oracle": 0.9280953481786592
+        },
+        "mlp_svd_profile": {
+          "soft_ap": 0.3361819463365165,
+          "model_over_oracle": 0.87781151910069
+        },
+        "gnn_base": {
+          "soft_ap": 0.3165407346913115,
+          "model_over_oracle": 0.8265259518085157
+        },
+        "gnn_svd_profile": {
+          "soft_ap": 0.31719332905218184,
+          "model_over_oracle": 0.8282299542200513
+        },
+        "marginal": {
+          "soft_ap": 0.30407720390987847,
+          "model_over_oracle": 0.793982173036837
+        }
+      }
+    }
+  }
+}

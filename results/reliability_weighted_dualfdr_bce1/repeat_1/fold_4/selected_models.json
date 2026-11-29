@@ -1,0 +1,31 @@
+{
+  "knn_one_sided": {
+    "value": 128,
+    "at_grid_boundary": false
+  },
+  "ridge": {
+    "value": 10000.0,
+    "at_grid_boundary": true
+  },
+  "mlp_base": {
+    "value": 15,
+    "at_grid_boundary": false
+  },
+  "gnn_base": {
+    "value": 18,
+    "at_grid_boundary": false
+  },
+  "mlp_svd_profile": {
+    "value": 15,
+    "at_grid_boundary": false
+  },
+  "gnn_svd_profile": {
+    "value": 24,
+    "at_grid_boundary": false
+  },
+  "zero_floor": {
+    "inner": 0.0,
+    "outer": 0.0,
+    "at_grid_boundary": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "mapping_under_diagnosis": {
+    "c": 0.5,
+    "na_policy": "FDR=1 -> Y=0"
+  },
+  "dualfdr": {
+    "n_pairs": 9595401,
+    "n_tested": 6782741,
+    "na_fraction": 0.293125842265477,
+    "tested_fdr_equal_1_fraction": 0.001005050907885175,
+    "tested_fdr_lt_0_1_fraction": 0.020770364075526397,
+    "tested_fdr_le_0_5_fraction": 0.046551386821345526,
+    "tested_fdr_quantiles": {
+      "0": 0.0,
+      "0.01": 0.003538144240155814,
+      "0.05": 0.5378305912017822,
+      "0.25": 0.9539183378219604,
+      "0.5": 0.9939727187156677,
+      "0.75": 0.9994553923606873,
+      "0.95": 0.9999430179595947,
+      "0.99": 0.9999912977218628,
+      "1": 1.0
+    }
+  },
+  "all_zero_readout_negative_control": {
+    "n_original_all_zero_readouts": 77,
+    "n_y_values": 77847,
+    "y_mean": 0.003109240941704755,
+    "y_median": 0.0,
+    "y_p95": 0.0,
+    "y_p99": 0.0,
+    "y_positive_fraction": 0.007090832016648041,
+    "y_gt_0_5_fraction": 0.0029802047606201907
+  },
+  "mass": {
+    "condition": {
+      "0": 0.0,
+      "0.05": 0.0,
+      "0.25": 0.8471348285675049,
+      "0.5": 5.237928628921509,
+      "0.75": 129.72106444835663,
+      "0.95": 1197.0385000109673,
+      "1": 4866.197615861893
+    },
+    "readout": {
+      "0": 0.0,
+      "0.05": 1.0,
+      "0.25": 5.896299242973328,
+      "0.5": 14.471579313278198,
+      "0.75": 29.09246701002121,
+      "0.95": 64.67432987689972,
+      "1": 210.62408804893494
+    }
+  },
+  "self": {
+    "n_condition_rows_with_self_readout": 798,
+    "n_unique_condition_genes_with_self_readout": 761,
+    "y_self_gt_0_5_count": 0,
+    "y_self_gt_0_5_fraction": 0.0,
+    "y_self_na_to_zero_count": 798,
+    "y_self_na_to_zero_fraction": 1.0,
+    "y_self_equal_zero_fraction": 1.0
+  }
+}

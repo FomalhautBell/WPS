@@ -1,0 +1,43 @@
+{
+  "go": {
+    "direct_genes": 12272,
+    "direct_terms": 6808,
+    "obo_terms": 38092,
+    "obsolete_terms": 10248,
+    "edges_is_a_or_part_of": 63726
+  },
+  "wormpath": {
+    "genes": 1308,
+    "direct_terms": 235,
+    "dag_edges": 225,
+    "sheets": [
+      "LEVEL 1",
+      "LEVEL 2",
+      "LEVEL 3",
+      "LEVEL 4"
+    ]
+  },
+  "wormcat": {
+    "genes": 12320,
+    "direct_terms": 1724,
+    "dag_edges": 2672,
+    "tissues": [
+      "hypodermis",
+      "intestine",
+      "muscle",
+      "neurons"
+    ]
+  },
+  "combined": {
+    "annotated_genes": 15768,
+    "terms": 12462,
+    "weighted_gene_term_links": 582137
+  },
+  "embedding": {
+    "genes_on_model_axis": 9698,
+    "annotated_on_axis": 9634,
+    "rank": 96,
+    "svd_explained_variance_ratio_sum": 0.5052090883255005,
+    "weighting": "DAG distance decay × information content, gene L2 normalization"
+  }
+}

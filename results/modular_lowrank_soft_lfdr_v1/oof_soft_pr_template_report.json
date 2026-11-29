@@ -1,0 +1,22 @@
+{
+  "n_pairs": 9595401,
+  "mean_y": 0.04565125331282616,
+  "models": {
+    "knn_bilateral": {
+      "pooled_soft_ap": 0.13029140225463237,
+      "macro_soft_ap": 0.1079449686659519
+    },
+    "ridge": {
+      "pooled_soft_ap": 0.12765873426848562,
+      "macro_soft_ap": 0.1031115023930292
+    },
+    "mlp_svd_profile": {
+      "pooled_soft_ap": 0.10879148614960202,
+      "macro_soft_ap": 0.1003412948136243
+    },
+    "gnn_svd_profile": {
+      "pooled_soft_ap": 0.12818168574916677,
+      "macro_soft_ap": 0.0984207143240275
+    }
+  }
+}
