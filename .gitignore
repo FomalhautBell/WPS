@@ -24,3 +24,10 @@ esm/*.npz
 # 文本嵌入（两种编码器）显式纳入版本库
 !esm/text_emb.npz
 !esm/text_emb_qwen.npz
+
+# 本机/编辑器产物（2026-11-29 清理：这两个文件在 05c7ca2 里被误提交）
+.Rhistory
+.RData
+.Rproj.user/
+.claude_resources.json
+.claude/
