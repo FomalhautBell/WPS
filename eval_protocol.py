@@ -36,7 +36,11 @@ MIN_POS = 10           # eligibility threshold (primary); 5 and 20 reported as s
 K_NEIGHBORS = 31       # fixed
 RIDGE_ALPHA = 10.0     # fixed
 TERM_MIN, TERM_MAX = 2, 150
-MODELS = ("knn", "ridge")
+RESP_MIN = 5           # hurdle: a training condition is "responsive" if it has >= RESP_MIN positives (fixed a priori)
+BASE_MODELS = ("knn", "ridge")
+RESP_MODELS = ("marginal_resp", "knn_resp", "ridge_resp")   # trained on responsive conditions only
+MODELS = BASE_MODELS + RESP_MODELS
+GATE_THRESHOLDS = (1, 10)
 
 
 def load_labels(path):
@@ -113,8 +117,17 @@ def r_precision(y, score):
     return float(y[np.argsort(-score, kind="stable")[:n]].sum() / n)
 
 
+def gate_scores(Xtr, ytr, Xte):
+    """Condition-level 'does this perturbation respond at all' score (dual ridge on the indicator)."""
+    norm = lambda M: M / np.maximum(np.linalg.norm(M, axis=1, keepdims=True), 1e-9)
+    A, B = norm(Xtr), norm(Xte)
+    mu = ytr.mean()
+    coef = np.linalg.solve(A @ A.T + RIDGE_ALPHA * np.eye(len(A)), ytr - mu)
+    return mu + (B @ A.T) @ coef
+
+
 def run(Y, X, groups, repeats, folds, seed):
-    rows = []
+    rows, gate = [], []
     for r in range(repeats):
         rng = np.random.default_rng(seed + r)
         perm = rng.permutation(len(groups))  # GroupKFold is deterministic; shuffle group order per repeat
@@ -122,7 +135,16 @@ def run(Y, X, groups, repeats, folds, seed):
             tr, te = perm[tr], perm[te]
             assert not set(groups[tr]) & set(groups[te]), "group leak between train and test"
             marg = Y[tr].mean(0)
-            scores = {m: predict(m, X[tr], Y[tr], X[te], marg) for m in MODELS}
+            scores = {m: predict(m, X[tr], Y[tr], X[te], marg) for m in BASE_MODELS}
+            resp = Y[tr].sum(1) >= RESP_MIN          # training-side hurdle; test labels never used
+            marg_r = Y[tr][resp].mean(0)
+            scores["marginal_resp"] = np.tile(marg_r, (len(te), 1))
+            for m in BASE_MODELS:
+                scores[f"{m}_resp"] = predict(m, X[tr][resp], Y[tr][resp], X[te], marg_r)
+            for thr in GATE_THRESHOLDS:
+                g = gate_scores(X[tr], (Y[tr].sum(1) >= thr).astype(float), X[te])
+                gate += [{"repeat": r, "cond": int(i), "thr": thr, "y": int(Y[i].sum() >= thr), "score": float(v)}
+                         for i, v in zip(te, g)]
             for a, i in enumerate(te):
                 if Y[i].sum() < 5:
                     continue
@@ -133,7 +155,23 @@ def run(Y, X, groups, repeats, folds, seed):
                     row[f"ap_{m}"] = average_precision_score(Y[i], scores[m][a])
                     row[f"rp_{m}"] = r_precision(Y[i], scores[m][a])
                 rows.append(row)
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows), pd.DataFrame(gate)
+
+
+def gate_auc(gate, seed=0):
+    from sklearn.metrics import roc_auc_score
+    g = gate.groupby(["thr", "cond"]).mean(numeric_only=True).reset_index()   # collapse repeats
+    rng, out = np.random.default_rng(seed), {}
+    for thr, d in g.groupby("thr"):
+        y, sc = d.y.values, d.score.values
+        bs = []
+        for _ in range(1000):
+            i = rng.integers(0, len(y), len(y))
+            if 0 < y[i].sum() < len(i):
+                bs.append(roc_auc_score(y[i], sc[i]))
+        out[f"responsive_ge_{thr}"] = {"n_conditions": len(y), "n_responsive": int(y.sum()),
+            "auc": float(roc_auc_score(y, sc)), "ci95": [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]}
+    return out
 
 
 def summarise(df, min_pos, seed=0):
@@ -168,10 +206,13 @@ def main():
     if a.shuffle_control:
         X = X[np.random.default_rng(a.seed).permutation(len(conds))]
     groups = np.array(conds)
-    df = run(Y, X, groups, a.repeats, a.folds, a.seed)
+    df, gate = run(Y, X, groups, a.repeats, a.folds, a.seed)
     tag = "shuffle_control" if a.shuffle_control else "main"
     a.out.mkdir(parents=True, exist_ok=True)
     df.to_csv(a.out / f"per_condition_{tag}.csv", index=False)
+    ga = gate_auc(gate)
+    (a.out / f"gate_auc_{tag}.json").write_text(json.dumps(ga, indent=2))
+    print("gate AUC:", json.dumps(ga))
     summ = pd.concat([summarise(df, t) for t in (MIN_POS, 5, 20)])
     summ.to_csv(a.out / f"summary_{tag}.csv", index=False)
     (a.out / f"config_{tag}.json").write_text(json.dumps({

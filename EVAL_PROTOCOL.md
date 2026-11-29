@@ -34,6 +34,28 @@ python eval_protocol.py                    # 主评估
 python eval_protocol.py --shuffle-control  # 泄露对照
 ```
 
+## Hurdle（先判断有无响应，再排序）的检验
+
+`eval_protocol.py` 现含三个"只用响应条件训练"的变体（`marginal_resp` / `knn_resp` / `ridge_resp`，响应条件 = 训练折内阳性数 ≥5，事先固定）和条件层 gate-AUC（`gate_auc_*.json`）。
+
+| 结果 | 数值 |
+|---|---|
+| gate-AUC（仅 GO 特征，阳性数 ≥1） | 0.730 [0.698, 0.760]；打乱对照 0.525 [0.492, 0.562] |
+| gate-AUC（阳性数 ≥10） | 0.728 [0.694, 0.760]；打乱对照 0.513 [0.475, 0.549] |
+| 条件内 ΔAP：knn_resp / ridge_resp | +0.0470 / +0.0501（对比 knn / ridge：+0.0526 / +0.0508）→ **无增益** |
+
+条件内指标**看不到 gate 的作用**：gate 对同一条件内所有读出基因是同一个常数，不改变排序；`marginal_resp` 与 `marginal` 排序完全相同（ΔAP 恒为 0 是预期的健全性检查）。gate 的价值只能在跨条件的指标里体现。
+
+探索性（`explore_hurdle_pooled.py`，全部测试配对上的 pooled AP，含无响应条件；30 次折评估相关、无 CI，仅描述）：
+
+| 方法 | pooled AP |
+|---|---|
+| marginal | 0.048 |
+| gate × marginal | 0.085 |
+| kNN | 0.119 |
+| gate × kNN（hurdle） | 0.126 |
+| 完美 gate × kNN（上界） | 0.167 |
+
 ## 已知缺口
 
 - **没有重复实验归一化的 skill 分数**（Arc 的 0=均值、1=重复实验尺度）。稀疏二值矩阵里重复已合并，原始 Wald/dualFDR 矩阵不在仓库中，无法在本标签上构造重复上限。旧的 oracle 比值（`stack_progressive_v1`）是软标签口径，且按可靠度分层差别很大（mid 层 kNN 仅达 oracle 的 52%，high 层 92%），不能直接挪用。
