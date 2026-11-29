@@ -69,6 +69,67 @@ if not contrib:
 在我们自己的评估协议里做对照。结果见 `EVAL_PROTOCOL.md`「扰动侧第四条路」：
 `GO + OpenAI 文本` 的 Ridge 上是 **+0.0659**，配对检验比纯 GO 高 **+0.0061 [+0.0027, +0.0094]**（206/314 个 WBID）。
 
+## 实测记录：缩减版跑完 + 阳性对照（2026-11-29）
+
+按上面 B 路径实际跑了一遍，**结论是这个版本不可用**，记录如下。
+
+### 跑通了什么
+
+| 步骤 | 结果 |
+|---|---|
+| donor 下载 | jiang 220 MB + arc_vcc_25 49 MB（xet CDN 会间歇断，`--http1.1` 加重试可过） |
+| 人类 + 线虫源合并 | `gene_text` 41,175 键 / `perturbation_text` 13,411 键 / `context_text` 89 键 |
+| evidence | key `57890028a5d3`，donors 只有 `arc_vcc_25, jiang`（488 个配对） |
+| 模型加载 | 8 个源缺失 → `load_state_dict(strict=False)` + 过滤 unexpected keys |
+| 推理 | 970 扰动 × 9491 基因，CPU 3.7 s/batch，约 8 分钟 |
+
+### 踩到并绕过的三个坑
+
+1. **`resolve_split` 报 unknown dataset**：原 `train.json` 有 71 个 context、5 个数据集，我们只有 2 个。
+   → `mk_worm_split.py` 过滤出 `worm_xdataset/train.json`（24 context / 488 配对），`train_json_sha256` 一并重算。
+2. **`mat1 and mat2 shapes cannot be multiplied (16384x6 and 12x64)`**：checkpoint 按 4 个 donor 训练
+   （`evidence_prov_enc` 输入 `3 * n_donor = 12`），我们只有 2 个（6 维）。
+   → 在 `pie.model.evidence.encoder` 外面包一层零填充，缺的 orion/tahoe 槽位补 0。
+   **这一步本身就会影响结果**：证据编码器看到的 12 维里有一半恒为 0。
+3. **CPU 上 bf16 是模拟的**，换成 `precision="32-true"`；顺带加 `PieModel.forward` 计数器才有进度可看
+   （PIE 的 predict 循环本身不打印任何日志；`py-spy` 在 macOS 要 root，用不了）。
+
+### 线虫结果（看起来很差）
+
+| 指标 | AP | ΔAP vs marginal | 95% CI | 赢的 WBID |
+|---|---|---|---|---|
+| PIE `p_de` | 0.0403 | −0.1590 | [−0.175, −0.143] | 5% |
+| PIE `|lfc|` | 0.0411 | −0.1581 | [−0.175, −0.142] | 9% |
+| marginal | 0.1993 | — | — | — |
+
+预测本身没有退化（`p_de` 0.198–0.733，`lfc` −1.46–+2.11，逐行 9466 个不同取值），
+但中位 `p_de` = 0.42 表明**在 bulk 线虫数据上严重失去校准**。
+
+### 阳性对照：这个数字不可信
+
+同一套 patch、同一份合并源，只把查询换成 **Replogle**（这个 checkpoint 的主场测试集）：
+
+| | AUPRC |
+|---|---|
+| PIE（我们的接线）在 Replogle 上 | **0.1245** |
+| 随机基线（阳性率） | 0.0932 |
+| 论文报告水平 | ~0.4–0.5（该 checkpoint 就是按 `best_auprc` 选的） |
+
+**在自家测试集上只比随机高 0.03**，说明缺的东西不是"锦上添花"，而是决定性的：
+evidence 供体少了一半（tahoe 51,144 + orion 12,628 个配对全部缺席，只剩 488 个），
+外加 8 个知识源缺失。
+
+### 因此
+
+- 线虫那个 −0.159 **不能用来评价 PIE**，它是"证据缺失 + 跨物种 + 尺度错配"的混合结果。
+- 要得到可用的数字，至少需要下载 tahoe + orion 的 preprocessed（约 28 GB），
+  再补 esm2 / string_space / depmap（约 200 MB）；若要连 `ncbi_text` 也补，再加 43 GB。
+- **可复用判据**：以后任何人要在别的数据上跑 PIE，先跑一次 Replogle 阳性对照；
+  **AUPRC < 0.3 就说明接线不对**，不必往目标数据上套。
+
+脚本：`pie_infer_worm.py`（推理 + patch）、`pie_control_replogle.py`（阳性对照）、
+`eval_pie.py` / `eval_ctrl.py`（评估）、`merge_sources.py`、`mk_worm_split.py`。
+对照素材 `pred_worm.npz`（67 MB）与 `pred_ctrl_replogle.npz` 未入库。
 ## 跑之前还要注意
 
 - `context_text` 现在是**占位符**（全部基因嵌入的均值向量），因为跑的时候本机到 `api.openai.com` 断了；
