@@ -1,0 +1,30 @@
+{
+  "shuffle_control": false,
+  "repeats": 3,
+  "folds": 10,
+  "seed": 20261129,
+  "w_text": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "k": [
+    63,
+    255,
+    0
+  ],
+  "gamma": [
+    1.0,
+    3.0,
+    6.0
+  ],
+  "tau": [
+    0.0,
+    2.0,
+    4.0
+  ],
+  "n_configs": 108,
+  "target": "log1p(max(|z|-tau,0)) of EmpirDE-normalised Wald z",
+  "criterion": "AP of dualFDR<0.05 calls",
+  "baseline_file": "results/eval_protocol_dualfdr/per_condition_main.csv"
+}
