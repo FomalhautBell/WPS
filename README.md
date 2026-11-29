@@ -68,3 +68,8 @@
 ```
 
 > 文章号请以 Zenodo 记录与 `41467_2025_60154_MOESM5_ESM.xlsx` 为准核对。
+
+
+---
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
