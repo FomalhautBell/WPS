@@ -19,6 +19,7 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `z_post_publication_normalized_wald_mat_full_matrix.NTP67.csv.gz` | 9491 × 67 | 对照 | 67 个 NTP 对照的 Wald 统计量（噪声尺度来源） |
 | `z_post_publication_log2FoldChange_raw_mat_NTP67.csv.gz` | 9491 × 67 | 对照 | 同上，log2FC 版 |
 | `cosineSimilarity_inputMat_stationery_metabolic.csv.gz` | 9491 × 1011 | WBGene | **稀疏掩码矩阵**：非零处 = 显著的 DE 调用，值为 raw log2FC；其余为 0 |
+| `iCEL1314.json` | 2230 反应 / 1533 代谢物 / 1314 基因 | WBGene | 线虫代谢网络模型 iCEL1314（COBRA JSON）。来源：<https://wormflux.umassmed.edu/Downloads/iCEL1314.json>，2026-11-29 取得；`wormpath/` 的通路层级与 `iCELgenes.csv` 来自同一站点 |
 | `rdata_metaDataTable_RNAiID_WBID.csv` | 3708 行 | — | RNAi 元数据（RNAiID ↔ WBID、QC 标记、空载对照） |
 | `41467_2025_60154_MOESM5_ESM.xlsx` | — | — | 论文补充表 |
 
