@@ -4,7 +4,7 @@ import sys; sys.path.insert(0,'/home/user/WPS')
 import numpy as np, eval_protocol as ep
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import average_precision_score
-conds,reads,Y=ep.load_labels(ep.LABELS); X=ep.go_features(conds); g=np.array(conds)
+conds,reads,Y,_=ep.load_labels('dualfdr'); g=np.array(conds); X=ep.go_features(list(g))
 res=[]
 for r in range(3):
     perm=np.random.default_rng(20261129+r).permutation(len(g))
