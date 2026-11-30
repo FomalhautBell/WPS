@@ -48,7 +48,7 @@ from eval_stratum import TAU, load
 
 K_NN, GAMMA, TOP = ep.K_NEIGHBORS, 3, 10
 WALD = ep.DATA / "z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz"
-PRED = ("coexpr", "coexpr2", "text+coexpr", "go_only", "text_only", "knn_go", "kernel_txt", "hub")
+PRED = ("coexpr", "coexpr2", "text+coexpr", "coexpr_man", "text+coexpr_man", "go_only", "text_only", "knn_go", "kernel_txt", "hub")
 CONTRASTS = (("knn_go", "hub"), ("kernel_txt", "hub"), ("knn_go", "go_only"), ("kernel_txt", "knn_go"),
              ("go_only", "hub"), ("text_only", "hub"))
 _norm = lambda M: M / np.maximum(np.linalg.norm(M, axis=-1, keepdims=True), 1e-12)
@@ -104,6 +104,8 @@ def run(groups, lib, X, Temb, prof, n):
             preds["coexpr"] = KB["first"][ka][kr]
             preds["coexpr2"] = KB["second"][ka][kr]
             preds["text+coexpr"] = 0.5 * tx + 0.5 * KB["first"][ka][kr]
+            preds["coexpr_man"] = KB["man"][ka][kr]
+            preds["text+coexpr_man"] = 0.5 * tx + 0.5 * KB["man"][ka][kr]
         r = {"col": int(a), "wbid": groups[a], "n_calls": int(n[a]), "n_ref": len(ref)}
         for k, v in preds.items():
             r[f"{k}_spearman"], r[f"{k}_p10"], r[f"{k}_ap"] = metrics(tgt, v)
@@ -153,7 +155,7 @@ def main():
     P = profiles(groups, readouts)
     global KB
     import os as _os
-    _k = np.load(_os.path.join("..", "migration", "PIE", "compendium_coexpr.npy"))
+    _k = np.load(_os.path.join("..", "migration", "PIE", "compendium_coexpr_median.npy"))
     _k = np.nan_to_num(_k, nan=0.0)
     import gzip as _gz, csv as _csv
     with _gz.open("data/z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz", "rt") as _fh:
@@ -161,7 +163,10 @@ def main():
     _gi = {g: i for i, g in enumerate(_perts)}
     _rows = np.array([_gi[g] for g in groups])
     _kn = _k / np.maximum(np.linalg.norm(_k, axis=1, keepdims=True), 1e-9)
-    KB = {"row": _rows, "first": _k, "second": _kn @ _kn.T}
+    _km = np.load(_os.path.join("..", "migration", "PIE", "coexpr_kernel.npy"))
+    _km = np.nan_to_num(_km, nan=0.0)
+    _kmn = _km / np.maximum(np.linalg.norm(_km, axis=1, keepdims=True), 1e-9)
+    KB = {"row": _rows, "first": _k, "second": _kn @ _kn.T, "man": _km, "man2": _kmn @ _kmn.T}
     rng = np.random.default_rng(0)
     out.mkdir(parents=True, exist_ok=True)
     summaries, contr, twins = [], [], []
