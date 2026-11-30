@@ -22,6 +22,8 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `iCEL1314.json` | 2230 反应 / 1533 代谢物 / 1314 基因 | WBGene | 线虫代谢网络模型 iCEL1314（COBRA JSON）。来源：<https://wormflux.umassmed.edu/Downloads/iCEL1314.json>，2026-11-29 取得；`wormpath/` 的通路层级与 `iCELgenes.csv` 来自同一站点 |
 | `string_6239_v12_wbgene_min400.tsv.gz` | 619,067 基因对 / 15,133 基因 | WBGene | STRING v12.0 线虫（taxon 6239）互作，`combined_score ≥ 400`，同工型按基因合并取最大分数（`build_string_genes.py` 生成）。来源：`stringdb-downloads.org/download/protein.links.v12.0/6239.protein.links.v12.0.txt.gz`，2026-11-29 取得；原始 60 MB 文件未入库。STRING 蛋白与 WBGene 一一对应（0 个歧义），覆盖 99.9% 的扰动基因、98.3% 的读出基因 |
 | `rdata_metaDataTable_RNAiID_WBID.csv` | 3708 行 | — | RNAi 元数据（RNAiID ↔ WBID、QC 标记、空载对照） |
+| `ctrl_expression_427.csv.gz` | 39,575 行 | WBGene | **427 个空载对照**的基线表达（log1p CPM 均值），由 `pie/build_knockdown.py` 从原始 read counts 生成 |
+| `knockdown_by_construct.csv` | 968 行 | WBGene + RNAiID | 每个构建体**靶基因自身的敲低倍数**（`target_log2fc`）。**DE 矩阵里没有这个量**：靶基因自己的 cell 被掩掉（矩阵里中位 −0.015、仅 5.8% 低于 −0.5）；这里从原始 counts 重算，中位 −1.48、64.5% 低于 −1 |
 | `41467_2025_60154_MOESM5_ESM.xlsx` | — | — | 论文补充表 |
 
 ## 两个关键口径
