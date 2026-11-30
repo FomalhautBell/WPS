@@ -26,6 +26,9 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `knockdown_by_construct.csv` | 968 行 | WBGene + RNAiID | 每个构建体**靶基因自身的敲低倍数**（`target_log2fc`）。**DE 矩阵里没有这个量**：靶基因自己的 cell 被掩掉（矩阵里中位 −0.015、仅 5.8% 低于 −0.5）；这里从原始 counts 重算，中位 −1.48、64.5% 低于 −1 |
 | `cao_tissue_expression.csv` | 20,271 × 28 | WBGene | **Cao et al. 2017 全虫单细胞图谱**按细胞类型汇总的 log1p CPM（30,515 个细胞 / 28 类）。**注意：L2 幼虫期，与 WPS 的 gravid adult 阶段不匹配**，见 `../ABSTENTION_AND_POWER.md` |
 | `cao_tissue_expression_970.csv` | 969 × 28 | WBGene | 同上，只保留 970 个扰动基因 |
+| `coexpr_compendium_median.npy` | 970 × 970 | 行/列顺序见 `coexpr_genes.csv` | **重建的 Walhout 式共表达矩阵**：466 个 SPELL 公开数据集 → 过滤（≥10 条件、≥100 基因）→ 每集 z 标准化 → 209 个可用 → 两两 Pearson 的**中位数**。对角为 1，对称 |
+| `coexpr_genemania41.npy` | 970 × 970 | 同上 | **GeneMANIA 线虫共表达网络**（41 个独立研究，86,309 对基因）加权的加权邻接和，对称；稀疏散布，度中位数 60 |
+| `coexpr_genes.csv` | 970 × 1 | `wbgene` | 上面两个矩阵的行/列顺序（排序后的 970 个扰动基因） |
 | `41467_2025_60154_MOESM5_ESM.xlsx` | — | — | 论文补充表 |
 
 ## 两个关键口径
