@@ -102,7 +102,8 @@ class WeightedAP:
         if tp[-1] <= 0:
             return np.nan
         dtp = np.diff(tp, prepend=0.0)
-        return float(np.sum(dtp * (tp / al)) / tp[-1])
+        prec = np.divide(tp, al, out=np.zeros_like(tp), where=al > 0)   # al == 0 only where dtp == 0 too
+        return float(np.sum(dtp * prec) / tp[-1])
 
 
 def main():
