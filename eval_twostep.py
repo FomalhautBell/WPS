@@ -20,8 +20,13 @@ Expression proxy (target gene's baseline expression, known in advance for any ge
 Conditional: text kernel and GO kNN (fixed hyper-parameters), trained on all constructs or only on n_calls >= TAU.
 Metrics   : pooled AP over all (construct, readout) cells, the virtual-screen metric; a construct-weighted pooled AP
             (cell weights 1/max(n_calls,1)); gate AUC and gate AP (construct level, base rate = share >= TAU).
-Control   : --shuffle-control permutes GO and text features across constructs (the expression proxy is left as is).
-Output    : results/eval_twostep_dualfdr[_shuffle]/ ; not overwritten without --overwrite.
+--expr ctrl: replace the proxy by the real baseline expression of the perturbed gene, mean log1p(CPM) over the 427
+            empty-vector controls (data/ctrl_expression_427.csv.gz; wild-type baseline, so admissible a priori), plus an
+            indicator for genes absent from that table. Results go to ..._ctrl[_shuffle]/.
+            Knockdown fold change (data/knockdown_by_construct.csv) is NOT used: it is measured from the perturbed samples
+            themselves, so it can only triage a finished run, not predict a new one.
+Control   : --shuffle-control permutes GO and text features across constructs (the expression feature is left as is).
+Output    : results/eval_twostep_dualfdr[_ctrl][_shuffle]/ ; not overwritten without --overwrite.
 """
 from __future__ import annotations
 
@@ -47,6 +52,13 @@ def expression_proxy(groups):
     expr = np.array([tested[ridx[g]] if g in ridx else 0.0 for g in groups])
     absent = np.array([g not in ridx for g in groups])
     return np.c_[expr, expr < LOW_EXPR, absent].astype(float)
+
+
+def ctrl_expression(groups):
+    ctrl = pd.read_csv(ep.DATA / "ctrl_expression_427.csv.gz").set_index("gene")["ctrl_log1p_cpm"]
+    e = np.array([ctrl.get(g, 0.0) for g in groups])
+    absent = np.array([g not in ctrl.index for g in groups])
+    return np.c_[e, absent].astype(float)
 
 
 def run(groups, Y, lib, X, T, fe, repeats, seed):
@@ -105,15 +117,17 @@ def main():
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--seed", type=int, default=20261129)
     p.add_argument("--shuffle-control", action="store_true")
+    p.add_argument("--expr", choices=("proxy", "ctrl"), default="proxy", help="expression feature for the gate")
     p.add_argument("--out", type=Path, default=None)
     p.add_argument("--overwrite", action="store_true")
     a = p.parse_args()
-    out = a.out or Path("results/eval_twostep_dualfdr" + ("_shuffle" if a.shuffle_control else ""))
+    out = a.out or Path("results/eval_twostep_dualfdr" + ("_ctrl" if a.expr == "ctrl" else "")
+                        + ("_shuffle" if a.shuffle_control else ""))
     if (out / "summary.csv").exists() and not a.overwrite:
         raise SystemExit(f"{out}/summary.csv exists; pass --overwrite to replace it")
 
     groups, readouts, Y, lib, X, T = load(TAU)
-    fe = expression_proxy(groups)
+    fe = ctrl_expression(groups) if a.expr == "ctrl" else expression_proxy(groups)
     if a.shuffle_control:
         perm = np.random.default_rng(a.seed).permutation(len(groups))
         X, T = X[perm], T[perm]
@@ -131,7 +145,7 @@ def main():
     n = Y.sum(1)
     (out / "config.json").write_text(json.dumps({
         "tau": TAU, "repeats": a.repeats, "seed": a.seed, "split": "library-out 10-fold",
-        "low_expr_cut": LOW_EXPR, "gate_base_rate": float((n >= TAU).mean()),
+        "expr_feature": a.expr, "low_expr_cut": LOW_EXPR, "gate_base_rate": float((n >= TAU).mean()),
         "shuffle_control": a.shuffle_control}, indent=2))
     pd.set_option("display.width", 200)
     print(summ.round(4).to_string())
