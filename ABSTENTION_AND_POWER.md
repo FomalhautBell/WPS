@@ -1,6 +1,9 @@
 # 两个后续实验：功效归一化、弃权曲线、全身组织表达
 
 > 承接 STRENGTH_PREDICTION.md。三件事都做了：功效归一化不改观、弃权曲线有效但被 oracle 上界包住、全身组织表达对 gate 无益。
+>
+> **2026-11-30 更正**：第 3 节的"组织表达无益"是**阶段错配**下的结果，不能当作结论。核实后确认 WPS 测的是 **gravid adult（妊娠成虫）**，
+> 而我们用的 Cao 2017 是 **L2 幼虫**、CeNGEN 是 **L4 幼虫且只有神经元**。证据见第 3 节末尾的"阶段核实"。
 
 ## 1. 功效归一化：换目标没有帮助
 
@@ -60,7 +63,30 @@ gate 在 20% 覆盖率上拿到 0.4962，是这个上界的 95%。换句话说�
 
 数据：Cao et al. 2017（Science）全虫单细胞图谱，从 ZJU 镜像取 dge.txt.gz（31 MB）+ annotation.txt，30,515 个细胞、**28 种细胞类型**（体壁肌 10,508、生殖腺 5,144、缝细胞 3,523、腔胞 1,358、非缝皮下 1,268、胆碱能神经元 1,015…），按细胞类型汇总为 CPM→log1p，得到 **20,271 个基因 × 28 个组织** 的矩阵（data/cao_tissue_expression.csv）。
 
-这是**幼虫 L2 期**（不是成虫）——PLOS Genetics 那篇成人组织文章只给了按组织的基因**排序表**（s016，且只覆盖转录因子/分泌蛋白/核受体/跨膜蛋白等类别），拿不到全基因矩阵。这点在解读时要记住。
+这是**幼虫 L2 期**（Cao 2017 的取样阶段），而 PLOS Genetics 那篇成人组织文章只给了按组织的基因**排序表**
+（s016，且只覆盖转录因子/分泌蛋白/核受体/跨膜蛋白等类别），拿不到全基因矩阵。
+
+### 阶段核实：WPS 其实是成虫
+
+两条独立证据：
+
+1. **本地元数据**（Rdata 的 `metaDataTable`，3,708 条样本）的 `RNAi_seeding_stage` 列：
+   L1 = 3,384、L2 = 267、L3 = 51、L4 = 6。**RNAi 从 L1 开始喂**——这是"看起来像幼虫实验"的原因。
+2. **论文方法**（Nat Commun 16:4785, 2025）：
+   "Animals develop from L1 to **gravid adults** in ~58 hours at 20°C … the **gravid adult transcriptome** was
+   most stable between **60 and 68 hours** post-L1-plating. Therefore, we used a time of **~63 hours post-plating**,
+   which is in between the first egg laid at 58 hours and the first egg hatched at 68 hours."
+
+即：**接种在 L1，收获在 ~63 h 的妊娠成虫**，测的是成虫转录组。所以：
+
+| 图谱 | 阶段 | 与本数据匹配吗 |
+|---|---|---|
+| Cao 2017（本文用的 28 组织） | L2 幼虫 | ❌ 阶段错配 |
+| CeNGEN（41 维神经谱） | L4 幼虫，只有神经元 | ❌ 阶段 + 组织双重错配 |
+| PLOS Genet 2018 成年分选组织 | **day-1 成虫**（肠/皮下/肌肉/神经元） | ✅ 阶段匹配，但只有 **PRJNA400796 的 SRA 原始 reads**，GEO 无处理后矩阵 |
+
+因此**第 3 节的负结果只对"幼虫图谱"成立**，不能推出"组织表达对 gate 无用"。要回答原本的问题
+（代谢基因在肠/皮下/肌肉起作用），必须用成人组织数据，最现实的做法是从 PRJNA400796 自行定量。
 
 把它（28 维丰度 + 28 维占比，共 56 维）加进 gate：
 
