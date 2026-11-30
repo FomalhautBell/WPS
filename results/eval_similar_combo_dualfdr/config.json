@@ -1,0 +1,12 @@
+{
+  "tau": 21,
+  "k_nn": 31,
+  "text_gamma": 3,
+  "sources": {
+    "C": "coexpr_compendium_median.npy",
+    "G": "coexpr_genemania41.npy"
+  },
+  "combination": "0.5*z(method)+0.5*z(coexpr)",
+  "shuffle_control": false,
+  "seed": 20261129
+}
