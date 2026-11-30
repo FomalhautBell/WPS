@@ -125,3 +125,38 @@ python eval_gate_tissue.py      # 组织表达进 gate
 数据：data/cao_tissue_expression.csv（20,271 × 28）、data/cao_tissue_expression_970.csv（扰动基因子集）。
 原始下载：https://bis.zju.edu.cn/cellatlas/data/caenorhabditis-elegans-cell-atlas/Caenorhabditis_elegans_dge.txt.gz
 
+## 6. 补做：阶段匹配的成人组织（Roux et al. 2023）
+
+第 3 节用的是幼虫图谱（Cao 2017 = L2、CeNGEN = L4），阶段不匹配。按 WPS 论文自己 Fig. 5b 用的
+Roux et al. 2023（Cell Reports 42:112902）成虫单细胞图谱重做了一次。
+
+阶段核实：本地元数据 RNAi_seeding_stage 为 L1 3384 / L2 267 / L3 51 / L4 6（RNAi 从 L1 开始喂）；
+论文方法写明 L1 到 gravid adult 约 58 h，gravid adult 转录组在 60-68 h 最稳定，实际约 63 h 收获；
+参考 TPM 谱也来自 62-65 h 的 vector control。所以 WPS 测的是妊娠成虫。
+
+数据获取：Roux 的 per-cell 聚类标签没有随论文或 GEO 发布（GSE208154 只有每样本 barcodes/features/matrix；
+Cell Reports 正文 403；Europe PMC 5xx；Calico 门户无数据端点）。因此用作者自己的 Table S2 标记基因
+加 Table S1 的 cluster 到组织映射给细胞打分归类。
+
+流程：day-1 样本 GSM6338211（11,000 nuclei）+ GSM6338216（11,604 nuclei）；每个 cluster 取 20 个标记基因
+的 log1p CPM 均值，减基因均值后按列 z 标准化；细胞取 argmax（211 个 cluster），再经 Table S1 映射到
+"Tissue type (higher degree)"；伪 bulk 为原始 counts 求和后 CPM 再 log1p。
+
+限定四个代谢组织后：neuron 8,105 / muscle 1,583 / hypodermis 1,311 / intestine 605（单个样本）。
+标记验证：myo-3 到 muscle、unc-119 到 neuron、ges-1 / vit-2 / elt-2 到 intestine 均正确；
+dpy-7 被分到 intestine（应为 hypodermis），说明注释仍有误差。
+
+结果：
+
+| gate 特征 | AUC |
+|---|---|
+| GO + 表达（logistic） | 0.7936 |
+| + 成人四组织（logistic） | 0.7936（-0.0001） |
+| + 成人四组织（HistGBM） | 0.7756（-0.0180） |
+
+换成阶段匹配的成人图谱后结论不变：组织表达对"会不会响应"没有增益。
+三次独立尝试方向一致（CeNGEN L4 神经 41 维 -0.002、Cao L2 全身 28 维 -0.006/-0.019、Roux day-1 成人 4 维 -0.0001/-0.018）。
+
+仍存的不确定性：本表注释由标记基因推断，不是原文聚类（dpy-7 已示误差），且神经元占 75%（图谱本身偏神经）。
+
+数据：data/roux_day1_four_tissue.csv（30,166 x 4）、data/roux_day1_four_tissue_970.csv（扰动基因子集）。
