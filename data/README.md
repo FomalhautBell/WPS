@@ -24,6 +24,8 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `rdata_metaDataTable_RNAiID_WBID.csv` | 3708 行 | — | RNAi 元数据（RNAiID ↔ WBID、QC 标记、空载对照） |
 | `ctrl_expression_427.csv.gz` | 39,575 行 | WBGene | **427 个空载对照**的基线表达（log1p CPM 均值），由 `pie/build_knockdown.py` 从原始 read counts 生成 |
 | `knockdown_by_construct.csv` | 968 行 | WBGene + RNAiID | 每个构建体**靶基因自身的敲低倍数**（`target_log2fc`）。**DE 矩阵里没有这个量**：靶基因自己的 cell 被掩掉（矩阵里中位 −0.015、仅 5.8% 低于 −0.5）；这里从原始 counts 重算，中位 −1.48、64.5% 低于 −1 |
+| `cao_tissue_expression.csv` | 20,271 × 28 | WBGene | **Cao et al. 2017 全虫单细胞图谱**按细胞类型汇总的 log1p CPM（30,515 个细胞 / 28 类）。**注意：L2 幼虫期，与 WPS 的 gravid adult 阶段不匹配**，见 `../ABSTENTION_AND_POWER.md` |
+| `cao_tissue_expression_970.csv` | 969 × 28 | WBGene | 同上，只保留 970 个扰动基因 |
 | `41467_2025_60154_MOESM5_ESM.xlsx` | — | — | 论文补充表 |
 
 ## 两个关键口径
