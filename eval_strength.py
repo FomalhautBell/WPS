@@ -79,12 +79,63 @@ def models():
     return out
 
 
+def part_b(groups, Y, lib, X, f, seeds=3, boot=500):
+    """Twin-construct ceilings, then strength among responders (>= TAU calls) only: OLS on the GO dual-ridge score
+    (inner out-of-fold, fitted on responders) + features; OOF Spearman averaged over `seeds` library-out partitions;
+    paired difference vs go+expr with a WBID bootstrap."""
+    import collections
+    import itertools
+    from scipy.stats import pearsonr
+    n = Y.sum(1).astype(int)
+    u, resp = np.log1p(n), n >= TAU
+    grp = collections.defaultdict(list)
+    for i, g in enumerate(groups):
+        grp[g].append(i)
+    pairs = [(a, b) for v in grp.values() for a, b in itertools.combinations(v, 2)]
+    ua, ub = np.array([u[a] for a, b in pairs]), np.array([u[b] for a, b in pairs])
+    both = np.array([resp[a] and resp[b] for a, b in pairs])
+    print(f"twin pairs {len(pairs)} ({len({groups[a] for a, b in pairs})} WBIDs): u Spearman {spearmanr(ua, ub)[0]:.3f}, "
+          f"Pearson {pearsonr(ua, ub)[0]:.3f}; both >= {TAU} ({both.sum()} pairs): Spearman "
+          f"{spearmanr(ua[both], ub[both])[0]:.3f}, Pearson {pearsonr(ua[both], ub[both])[0]:.3f}")
+    sets = {"go+expr": f["expr"], "+alliance": np.c_[f["expr"], f["alliance"]], "+string": np.c_[f["expr"], f["string"]],
+            "+tissue41 (neuronal)": np.c_[f["expr"], f["tissue"]],
+            "+alliance+string": np.c_[f["expr"], f["alliance"], f["string"]],
+            "+all": np.c_[f["expr"], f["paralog"], f["string"], f["alliance"], f["tissue"]]}
+    pred = {k: np.zeros((seeds, len(u))) for k in sets}
+    for s in range(seeds):
+        for te in library_folds(lib, 10, SEED + s):
+            tr = np.where(~np.isin(lib, lib[te]) & ~np.isin(groups, groups[te]))[0]
+            trR = tr[resp[tr]]
+            g_te = ep.gate_scores(X[trR], u[trR], X[te])
+            g_tr = np.zeros(len(trR))
+            for te2 in library_folds(lib[trR], 5, SEED + 2000 + s):
+                tr2 = np.setdiff1d(np.arange(len(trR)), te2)
+                tr2 = tr2[~np.isin(groups[trR][tr2], groups[trR][te2])]
+                g_tr[te2] = ep.gate_scores(X[trR][tr2], u[trR][tr2], X[trR][te2])
+            for k, F in sets.items():
+                pred[k][s, te] = LinearRegression().fit(np.c_[g_tr, F[trR]], u[trR]).predict(np.c_[g_te, F[te]])
+    ids, inv = np.unique(groups[resp], return_inverse=True)
+    rng = np.random.default_rng(0)
+    B = [np.concatenate([np.where(inv == k)[0] for k in rng.integers(0, len(ids), len(ids))]) for _ in range(boot)]
+    ur, base = u[resp], pred["go+expr"].mean(0)[resp]
+    print(f"part B: strength among the {resp.sum()} responders, OOF Spearman (mean of {seeds} seeds), diff vs go+expr:")
+    for k in sets:
+        p = pred[k].mean(0)[resp]
+        rho = spearmanr(p, ur)[0]
+        d = [spearmanr(p[b], ur[b])[0] - spearmanr(base[b], ur[b])[0] for b in B]
+        print(f"  {k:24s} {rho:.3f}   {rho - spearmanr(base, ur)[0]:+.3f} [{np.percentile(d, 2.5):+.3f}, {np.percentile(d, 97.5):+.3f}]")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", action="store_true")
+    ap.add_argument("--part-b", action="store_true", help="twin ceilings + strength among responders only")
     a = ap.parse_args()
     groups, readouts, Y, lib, X, _ = load(TAU)
     f = base_features(groups)
+    if a.part_b:
+        part_b(groups, Y, lib, X, f)
+        return
     u = np.log1p(Y.sum(1).astype(int))
     sets = {
         "go only": None,
