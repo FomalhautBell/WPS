@@ -34,6 +34,9 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `rewiring_perturbation_clusters.csv` | 385 × 8 | `rnai_id` | 385 个有响应（N_DE ≥ 5）的扰动 → 簇/程序；**只有 110 个落进 44 个程序**。来源：同上 Table 5 |
 | `icel_gpr_reactions.csv` | 1,094 × 8 | `rxn_id` | iCEL1314 有 GPR 的反应：规则字符串、基因数、是否有多重同工酶、最大复合物大小 |
 | `icel_gene_groups.csv` | 1,033 × 4 | `group_id`(+`kind`) | 由 GPR 解析出的 **499 条同工酶组**（OR 分支）与 **534 个复合物组**（AND 分支，最大 32 个亚基） |
+| `icel_flux_coupling_pairs.csv` | 6,413 × 7 | `rxn_i`+`rxn_j` | **通量耦联反应对**：对共享代谢物（hub<100）的活性反应对做 LP 检验（强制 v_i=0 后 v_j 的最大通量是否为 0）。1,615 对完全耦联，4,798 对单向耦联 |
+| `icel_flux_coupled_reactions.csv` | 2,230 × 5 | `rxn_id` | 每个反应的通量耦联模块 ID 与模块大小；1,190 个反应落在 374 个模块里（最大 78 个反应） |
+| `icel_flux_coupled_genes.csv` | 1,640 × 4 | `wbgene` | 758 个基因映射到耦联模块（经 GPR） |
 | `41467_2025_60154_MOESM5_ESM.xlsx` | — | — | 论文补充表 |
 
 ## 两个关键口径
