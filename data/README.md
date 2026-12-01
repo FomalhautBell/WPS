@@ -29,6 +29,11 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `coexpr_compendium_median.npy` | 970 × 970 | 行/列顺序见 `coexpr_genes.csv` | **重建的 Walhout 式共表达矩阵**：466 个 SPELL 公开数据集 → 过滤（≥10 条件、≥100 基因）→ 每集 z 标准化 → 209 个可用 → 两两 Pearson 的**中位数**。对角为 1，对称 |
 | `coexpr_genemania41.npy` | 970 × 970 | 同上 | **GeneMANIA 线虫共表达网络**（41 个独立研究，86,309 对基因）加权的加权邻接和，对称；稀疏散布，度中位数 60 |
 | `coexpr_genes.csv` | 970 × 1 | `wbgene` | 上面两个矩阵的行/列顺序（排序后的 970 个扰动基因） |
+| `rewiring_gep_genes.csv` | 9,414 × 4 | `wbgene` | **44 个转录程序的定义**：每个 DEG 属于哪个程序（`program`），附带 `cluster`（153 个原始簇）与基因名。来源：REWIRING（Li et al., Nature 2025, s41586-025-08636-5）Supplementary Table 6 |
+| `rewiring_gep_programs.csv` | 153 × 6 | `cluster` | 153 个簇 → 44 个程序的映射，含 `n_genes`、富集条目、`curated_tissue`。来源：同上 Table 7 |
+| `rewiring_perturbation_clusters.csv` | 385 × 8 | `rnai_id` | 385 个有响应（N_DE ≥ 5）的扰动 → 簇/程序；**只有 110 个落进 44 个程序**。来源：同上 Table 5 |
+| `icel_gpr_reactions.csv` | 1,094 × 8 | `rxn_id` | iCEL1314 有 GPR 的反应：规则字符串、基因数、是否有多重同工酶、最大复合物大小 |
+| `icel_gene_groups.csv` | 1,033 × 4 | `group_id`(+`kind`) | 由 GPR 解析出的 **499 条同工酶组**（OR 分支）与 **534 个复合物组**（AND 分支，最大 32 个亚基） |
 | `41467_2025_60154_MOESM5_ESM.xlsx` | — | — | 论文补充表 |
 
 ## 两个关键口径
