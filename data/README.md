@@ -32,6 +32,10 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `rewiring_gep_genes.csv` | 9,414 × 4 | `wbgene` | **44 个转录程序的定义**：每个 DEG 属于哪个程序（`program`），附带 `cluster`（153 个原始簇）与基因名。来源：REWIRING（Li et al., Nature 2025, s41586-025-08636-5）Supplementary Table 6 |
 | `rewiring_gep_programs.csv` | 153 × 6 | `cluster` | 153 个簇 → 44 个程序的映射，含 `n_genes`、富集条目、`curated_tissue`。来源：同上 Table 7 |
 | `rewiring_perturbation_clusters.csv` | 385 × 8 | `rnai_id` | 385 个有响应（N_DE ≥ 5）的扰动 → 簇/程序；**只有 110 个落进 44 个程序**。来源：同上 Table 5 |
+| `rewiring_program_activity.csv` | 1,109 × 44 | `construct`(矩阵列名) | **扰动 × 44 程序活性**：每个构建体在其所属程序基因集上的 log2FC 均值（全部 1,109 个构建体，含 NHR 与对照） |
+| `rewiring_program_activity_metabolic.csv` | 849 × 44 | 同上 | 只保留 `isMetabolic` 的构建体（849 个基因） |
+| `rewiring_program_activity_z.csv` | 1,109 × 44 | 同上 | 每个程序按构建体 z 标准化后的版本 |
+| `rewiring_program_activity_constructs.csv` | 1,109 × 7 | `construct` | 列名 → 基因名/WBGene/`is_metabolic`/`is_icel`/`is_responsive`/`n_de`（来自 REWIRING Table 1） |
 | `icel_gpr_reactions.csv` | 1,094 × 8 | `rxn_id` | iCEL1314 有 GPR 的反应：规则字符串、基因数、是否有多重同工酶、最大复合物大小 |
 | `icel_gene_groups.csv` | 1,033 × 4 | `group_id`(+`kind`) | 由 GPR 解析出的 **499 条同工酶组**（OR 分支）与 **534 个复合物组**（AND 分支，最大 32 个亚基） |
 | `icel_flux_coupling_pairs.csv` | 6,413 × 7 | `rxn_i`+`rxn_j` | **通量耦联反应对**：对共享代谢物（hub<100）的活性反应对做 LP 检验（强制 v_i=0 后 v_j 的最大通量是否为 0）。1,615 对完全耦联，4,798 对单向耦联 |
