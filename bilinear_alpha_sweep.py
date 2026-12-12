@@ -9,13 +9,12 @@ import collections, csv, gzip
 import numpy as np, pandas as pd
 from scipy.linalg import cho_factor, cho_solve
 from sklearn.metrics import average_precision_score
-from sklearn.model_selection import GroupKFold
 
 import eval_protocol as ep
 
 
 def main():
-    groups, readouts, Y = ep.load_labels("dualfdr", 0.05)
+    groups, readouts, Y, _ = ep.load_labels("dualfdr", 0.05)
     groups = np.array(groups)
     X, Xr = ep.go_shared_features(list(groups), readouts)
     norm = lambda M: M / np.maximum(np.linalg.norm(M, axis=1, keepdims=True), 1e-9)
@@ -25,9 +24,7 @@ def main():
     for alpha in (1.0, 10.0, 50.0, 200.0):
         Gr_c = cho_factor(B.T @ B + alpha * np.eye(k))
         rows = []
-        perm = np.random.default_rng(20261129).permutation(len(groups))
-        for tr, te in GroupKFold(10).split(perm, groups=groups[perm]):
-            tr, te = perm[tr], perm[te]
+        for tr, te in ep.group_folds(groups, 10, 20261129):
             A = norm(X[tr]); mu = Y[tr].mean(0)
             Gp_c = cho_factor(A.T @ A + alpha * np.eye(k))
             M = A.T @ (Y[tr] - mu) @ B

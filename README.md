@@ -4,7 +4,7 @@
 
 > 给定一个**没见过的** RNAi 扰动基因，凭它的注释（GO、基因描述文本、通路等），能多好地预测整个转录组里**哪些读出基因会被调用为差异表达**？
 
-**先读 [`EVAL_PROTOCOL.md`](EVAL_PROTOCOL.md) 的"结果总览"一节**：它是这个仓库的结论本体，含"站得住的发现"和"检验过的阴性结果"两张表。
+**先读 [v2 复核结果与复现步骤](results/eval_v2/README.md)**。主协议已改为真正按 WBID 重新随机分折，程序预测也已统一构建体和通路分组。[`EVAL_PROTOCOL.md`](EVAL_PROTOCOL.md) 保留历史实验记录，原分折的数字仅用于回溯。
 仓库里更早的脚本和结果（`train_*`、`evaluate_*`、`results/` 里不带 `eval_` 前缀的目录）用的是**旧口径**，数字**不能**与新协议混比，见下文"旧管线"。
 
 - **原始数据**：Zhang H.#, **Li X.#**, Song D., Yukselen O., Nanda S., Kucukural A., Li J.J., Garber M., Walhout A.J.M.
@@ -15,12 +15,10 @@
 
 评估口径：dualFDR<0.05 的 DE 调用；只统计 ≥10 个调用的留出构建体（314 个 WBID）；指标是相对 marginal（训练集里各读出基因的阳性率，不看扰动）的 **ΔAP**；marginal 的 AP 为 **0.199**。
 
-1. **条件信息有用，但增量不大。** 凭 GO 注释的 kNN/Ridge 比 marginal 高约 **+0.06 AP**，对标签口径、阈值、被检验基因、身份 QC 都稳健，打乱对照为负（无泄露）。
-2. **最好的做法很朴素**：用基因描述的**文本嵌入相似度**挑邻居，对全体训练扰动做"相似度³加权平均"，约 **+0.073**（事先声明的网格）；再加 WormPath 通路层级作为核，约 **+0.087**（边缘显著，净增益约 +0.008）。复杂模型没有赢。
-3. **绝大多数"合理的"改进都没有净增益**：蛋白语言模型、SAE、读出基因侧特征、可靠度加权、iCEL 与 STRING 网络（富集是真的，但冗余）、读出基因低秩/模块、扰动模块去噪、拉普拉斯平滑……完整清单见 `EVAL_PROTOCOL.md`。
-4. **这份数据本身复现很差**：同一基因的两个独立构建体，z 的相关只有 0.26，调用只有 31% 重合；模型已走完 marginal→"另一个构建体"差距的约 72%（仅 18 个 WBID，区间很宽）。**基因级 AP 继续往上推的空间很小。**
-5. **响应矩阵不是低秩的**（有效秩约 100–200），可预测的那部分响应是**基因特异**的：沿读出基因方向做低秩投影或模块平均都会变差。
-6. **PIE（Arc）没有被忠实测试**：接线后在 PIE 自己的主场数据上阳性对照就没过（AUPRC 0.12，随机 0.09，应为 0.4–0.5），所以线虫上的数字作废，不能写成"PIE 不适用"。
+1. **GO 注释提供了额外的预测信息。** 在三套不同的 WBID 分折上，GO-kNN 与 Ridge 的 ΔAP 分别为 +0.0554 和 +0.0569。
+2. **文本核加 WormPath 的 ΔAP 为 +0.0839。** 纯文本核为 +0.0742。两者的配对差为 +0.0097，95% CI [0.0034, 0.0171]。这些结果来自原数据上的嵌套交叉验证。
+3. **程序预测需要区分全体和响应组。** 同时留出基因与文库时，GO 加通量邻居的平均 profile r 在全体为 0.222，在 ≥21 次调用的响应组为 0.499。两组中均未确认其相对共享代谢物组合的独立优势。
+4. 历史重复构建体比较只覆盖 18 个达到 ≥10 次调用条件的 WBID，不能据此断定基因级 AP 已饱和。其他历史对照及 PIE 阳性对照的限制见协议记录。
 
 ## 评估协议（`eval_protocol.py`）
 
@@ -50,7 +48,7 @@
 ## 复现
 
 ```bash
-pip install numpy scipy pandas scikit-learn xlrd        # xlrd 读 WormPath 的 .xls
+pip install numpy scipy pandas "scikit-learn>=1.6" xlrd        # xlrd 读 WormPath 的 .xls
 python eval_protocol.py                                 # 主评估：GO 的 kNN/Ridge，约几分钟
 python eval_protocol.py --shuffle-control               # 泄露对照
 python eval_kernels.py                                  # 文本核/多核岭回归/加权邻居迁移（可加 --grid v2）
@@ -62,14 +60,14 @@ python eval_pert_modules.py                             # 扰动侧模块去噪
 python eval_laplacian.py                                # 正则化拉普拉斯核
 ```
 
-每个脚本都支持 `--shuffle-control`，输出在 `results/eval_*_dualfdr[_shuffle]/`（含逐构建体表、选中的超参、配置 JSON）。已有结果不会被覆盖，除非加 `--overwrite`。
+以上 DE 脚本都支持 `--shuffle-control`，新输出在 `results/eval_v2/`（含逐构建体表、选中的超参、配置 JSON）。已有结果不会被覆盖，除非加 `--overwrite`。
 `explore_*.py` 是探索性分析（富集诊断、有效秩、模块层面预测等），**不带内层调参**，只用来理解结构。
 
 ## 目录地图
 
 ```
 .
-├── EVAL_PROTOCOL.md              # 结论本体：评估协议 + 总览 + 每个实验的详细记录
+├── EVAL_PROTOCOL.md              # 评估协议与历史实验记录
 ├── eval_protocol.py              # 协议：标签、切分、指标、kNN/Ridge/hurdle/双线性
 ├── eval_kernels.py  eval_tree.py  eval_icel.py  eval_string.py
 ├── eval_magnitude.py  eval_pert_modules.py  eval_laplacian.py     # 各"一个一个加"的单因素实验
@@ -80,7 +78,7 @@ python eval_laplacian.py                                # 正则化拉普拉斯�
 ├── compare_*.py  paired_*.py     # 扰动侧特征对比（ESM、SAE、文本）
 ├── data/  worm_go/  wormcat/  wormpath/  esm/                     # 数据与注释
 ├── pie/                          # Arc PIE 的接线尝试与阳性对照（见 pie/README.md）
-├── results/eval_*/               # 新协议的结果
+├── results/eval_v2/              # 复核结果与复现说明
 └── train_*.py  evaluate_*.py  stack_*.py  results/其余目录  logs/     # 旧管线（见下）
 ```
 

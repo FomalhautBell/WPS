@@ -13,7 +13,7 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 |---|---|---|---|
 | `z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz` | 9491 × 1013 | WBGene | EmpirDE 校正后的 Wald 检验统计量，有正负（约 −34 … +114） |
 | `z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz` | 9491 × 1013 | WBGene | EmpirDE 的 dualFDR（0–1，含约 29% 的 NaN，即未检验的配对）。DE 调用阈值为 **FDR < 0.05**（作者口头确认，非书面出处）；门户导出另用 FDR < 0.1 & FC > 1.5，见下 |
-| `z_post_publication_log2FoldChange_raw_mat_full_matrix.WBID.csv.gz` | 9491 × 1013 | WBGene | DESeq2 原始 log2FC（未剪裁/未收缩） |
+| `z_post_publication_log2FoldChange_raw_mat_full_matrix.WBID.csv.gz` | 9491 × 1109 | WBGene 或构建体 | DESeq2 原始 log2FC（未剪裁/未收缩） |
 | `z_post_publication_log2FoldChange_raw_mat_full_matrix.csv.gz` | 9491 × 1109 | RNAi 构建体 | 同上，但按构建体键控（每个基因可能有多个构建体） |
 | `z_post_publication_normalized_wald_mat_full_matrix.pre_RNAi_WBID.csv.gz` | 9491 × 1109 | RNAi 构建体 | RNAi 归一化前的 Wald 统计量 |
 | `z_post_publication_normalized_wald_mat_full_matrix.NTP67.csv.gz` | 9491 × 67 | 对照 | 67 个 NTP 对照的 Wald 统计量（噪声尺度来源） |
@@ -33,9 +33,10 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `rewiring_gep_programs.csv` | 153 × 6 | `cluster` | 153 个簇 → 44 个程序的映射，含 `n_genes`、富集条目、`curated_tissue`。来源：同上 Table 7 |
 | `rewiring_perturbation_clusters.csv` | 385 × 8 | `rnai_id` | 385 个有响应（N_DE ≥ 5）的扰动 → 簇/程序；**只有 110 个落进 44 个程序**。来源：同上 Table 5 |
 | `rewiring_program_activity.csv` | 1,109 × 44 | `construct`(矩阵列名) | **扰动 × 44 程序活性**：每个构建体在其所属程序基因集上的 log2FC 均值（全部 1,109 个构建体，含 NHR 与对照） |
-| `rewiring_program_activity_metabolic.csv` | 849 × 44 | 同上 | 只保留 `isMetabolic` 的构建体（849 个基因） |
+| `rewiring_program_activity_metabolic.csv` | 888 × 44 | 同上 | 888 个代谢构建体，849 个不同的 WBID 字符串，其中一个为复合标识 |
 | `rewiring_program_activity_z.csv` | 1,109 × 44 | 同上 | 每个程序按构建体 z 标准化后的版本 |
-| `rewiring_program_activity_constructs.csv` | 1,109 × 7 | `construct` | 列名 → 基因名/WBGene/`is_metabolic`/`is_icel`/`is_responsive`/`n_de`（来自 REWIRING Table 1） |
+| `rewiring_program_activity_constructs.csv` | 1,109 × 8 | `rnai_id` | 原始构建体键、活动表行名、WBID 与注释 |
+| `rewiring_annotations.csv` | 971 × 7 | `wbgene` | 从 d35a929 版构建体表保留的 REWIRING Table 1 基因级注释及单构建体响应记录 |
 | `icel_gpr_reactions.csv` | 1,094 × 8 | `rxn_id` | iCEL1314 有 GPR 的反应：规则字符串、基因数、是否有多重同工酶、最大复合物大小 |
 | `icel_gene_groups.csv` | 1,033 × 4 | `group_id`(+`kind`) | 由 GPR 解析出的 **499 条同工酶组**（OR 分支）与 **534 个复合物组**（AND 分支，最大 32 个亚基） |
 | `icel_flux_coupling_pairs.csv` | 6,413 × 7 | `rxn_i`+`rxn_j` | **通量耦联反应对**：对共享代谢物（hub<100）的活性反应对做 LP 检验（强制 v_i=0 后 v_j 的最大通量是否为 0）。1,615 对完全耦联，4,798 对单向耦联 |
@@ -43,7 +44,13 @@ R 里用 `read.csv(gzfile("…csv.gz"))`。
 | `icel_flux_coupled_genes.csv` | 1,640 × 4 | `wbgene` | 758 个基因映射到耦联模块（经 GPR） |
 | `41467_2025_60154_MOESM5_ESM.xlsx` | — | — | 论文补充表 |
 
-## 两个关键口径
+## 程序活性与构建体身份
+
+在仓库根目录运行 `python build_program_activity.py`。脚本核对两份构建体矩阵表头，以原始列位置连接 WBID 和 RNAi 键。`construct` 保留活动表行名，带 .1、.2 的行名仅用于查表。重复基因只共享基因级注释。构建体级响应在有唯一记录时取自 Table 1 的归档字段，或按 RNAi 键匹配 `rewiring_perturbation_clusters.csv`（Table 5）。37 条带 WBID 的记录缺少可核实的构建体级标签，响应标志与调用数留空。无 WBID 的行也保留缺失值。
+
+导出的活动值是平均 log2FC。程序评估直接从 Wald z 构建目标。后者仅使用与 dualFDR 对齐的 1,013 个构建体，不含复合标识 `WBGene00008514/WBGene00303021`，其中代谢组有 848 个 WBID。
+
+## 关键口径
 
 1. **`dualFDR` 是 EmpirDE 的 FDR**：做两次检验（横向跨条件、纵向跨基因），取**保守**的那个合并，
    因此和任何单路 FDR 重算都对不上。NaN = 未检验，不等于不显著。

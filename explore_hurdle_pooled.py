@@ -1,15 +1,12 @@
 """EXPLORATORY (not part of the primary protocol): pooled AP over all test pairs, with a condition-level gate.
 Fold-evals are correlated and there is no CI; treat as descriptive only."""
-import sys; sys.path.insert(0,'/home/user/WPS')
 import numpy as np, eval_protocol as ep
-from sklearn.model_selection import GroupKFold
 from sklearn.metrics import average_precision_score
 conds,reads,Y,_=ep.load_labels('dualfdr'); g=np.array(conds); X=ep.go_features(list(g))
 res=[]
 for r in range(3):
-    perm=np.random.default_rng(20261129+r).permutation(len(g))
-    for tr,te in GroupKFold(10).split(perm,groups=g[perm]):
-        tr,te=perm[tr],perm[te]; marg=Y[tr].mean(0)
+    for tr,te in ep.group_folds(g, 10, 20261129+r):
+        marg=Y[tr].mean(0)
         knn=ep.predict('knn',X[tr],Y[tr],X[te],marg)
         gate=np.clip(ep.gate_scores(X[tr],(Y[tr].sum(1)>=ep.RESP_MIN).astype(float),X[te]),1e-3,1)
         truth=(Y[te].sum(1)>=ep.RESP_MIN).astype(float)

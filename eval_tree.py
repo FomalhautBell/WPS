@@ -19,7 +19,7 @@ import argparse
 import glob
 import json
 import os
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -28,7 +28,6 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
-from sklearn.model_selection import GroupKFold
 
 import eval_kernels as ek
 import eval_protocol as ep
@@ -84,7 +83,9 @@ def wormcat_blocks(genes):
 
 def wormpath_blocks(genes):
     blocks, cov = [], np.zeros(len(genes), bool)
-    pos = {g: i for i, g in enumerate(genes)}
+    pos_all = {}
+    for i, g in enumerate(genes):
+        pos_all.setdefault(g, []).append(i)
     sheets = pd.read_excel("wormpath/GeneSetsAtFourLevels_WBID.xls", sheet_name=None, header=None)
     for name in ("LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"):
         sets = [str(r[1]).split(";") for r in sheets[name].itertuples(index=False)]
@@ -141,10 +142,8 @@ def predict_configs(tr, te, configs):
 
 def inner_scores(tr, seed):
     Y, groups = G["Y"], G["groups"]
-    perm = tr[np.random.default_rng(seed).permutation(len(tr))]
     acc = {c: [] for c in CONFIGS}
-    for itr, iva in GroupKFold(INNER_FOLDS).split(perm, groups=groups[perm]):
-        itr, iva = perm[itr], perm[iva]
+    for itr, iva in ep.group_folds(groups, INNER_FOLDS, seed, tr):
         elig = iva[Y[iva].sum(1) >= MIN_POS]
         if len(elig) == 0:
             continue
@@ -170,7 +169,7 @@ def outer_task(args):
         if Y[i].sum() < 5:
             continue
         y = Y[i]
-        row = {"repeat": r, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
+        row = {"repeat": r, "fold": fold, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
                "ap_marginal": average_precision_score(y, mu)}
         for name, cfg in chosen.items():
             row[f"ap_{name}"] = average_precision_score(y, scores[cfg][a] + 1e-6 * mu)
@@ -205,16 +204,12 @@ def main():
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--overwrite", action="store_true")
     a = p.parse_args()
-    out = Path("results/eval_tree_dualfdr" + ("_shuffle" if a.shuffle_control else ""))
+    out = Path("results/eval_v2/eval_tree_dualfdr" + ("_shuffle" if a.shuffle_control else ""))
     if (out / "summary.csv").exists() and not a.overwrite:
         raise SystemExit(f"{out}/summary.csv exists; pass --overwrite")
 
     groups, readouts, Y, _ = ep.load_labels("dualfdr", 0.05)
     groups = np.array(groups)
-    global pos_all
-    pos_all = {}
-    for i, g in enumerate(groups):
-        pos_all.setdefault(g, []).append(i)
     Kgo, Kt, cov_t = ek.build_kernels(groups)
     wc, wp, cov_wc, cov_wp, comb = build_hier(list(groups), None)
     print(f"coverage of perturbed constructs: text {cov_t:.3f} wormcat {cov_wc:.3f} wormpath {cov_wp:.3f}", flush=True)
@@ -226,16 +221,10 @@ def main():
         wp = [B[ix] for B in wp]
     G.update(Y=Y, groups=groups, Kt=Kt, wc=wc, wp=wp, comb=comb, cache={})
 
-    tasks = []
-    for r in range(a.repeats):
-        perm = np.random.default_rng(a.seed + r).permutation(len(groups))
-        for fold, (tr, te) in enumerate(GroupKFold(a.folds).split(perm, groups=groups[perm])):
-            tr, te = perm[tr], perm[te]
-            assert not set(groups[tr]) & set(groups[te])
-            tasks.append((r, fold, tr, te, a.seed))
+    tasks = ep.outer_tasks(groups, a.repeats, a.folds, a.seed)
     print(f"{len(tasks)} outer folds, {len(CONFIGS)} configs", flush=True)
     rows, sel = [], []
-    with ProcessPoolExecutor(a.workers) as ex:
+    with ThreadPoolExecutor(a.workers) as ex:
         for k, (rw, sl) in enumerate(ex.map(outer_task, tasks), 1):
             rows += rw
             sel += sl
@@ -244,12 +233,13 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / "per_condition.csv", index=False)
     pd.DataFrame(sel).to_csv(out / "selected_configs.csv", index=False)
-    base = Path("results/eval_protocol_dualfdr") / ("per_condition_shuffle_control.csv" if a.shuffle_control
+    base = (ep.RESULTS / "eval_protocol_dualfdr") / ("per_condition_shuffle_control.csv" if a.shuffle_control
                                                     else "per_condition_main.csv")
     m = ek.paired_vs(df, base)
     summ = pd.concat([summarise(m, list(SUBSETS), t) for t in (MIN_POS, 5, 20)])
     summ.to_csv(out / "summary.csv", index=False)
     (out / "config.json").write_text(json.dumps({
+        "repeats": a.repeats, "folds": a.folds, "seed": a.seed, "inner_folds": INNER_FOLDS,
         "shuffle_control": a.shuffle_control, "h": H, "rho": RHO, "sources": SOURCES, "gamma": GAMMAS, "k": "all",
         "n_configs": len(CONFIGS), "coverage": {"text": cov_t, "wormcat": cov_wc, "wormpath": cov_wp}}, indent=2))
     pd.set_option("display.width", 240)

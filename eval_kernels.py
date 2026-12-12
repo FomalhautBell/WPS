@@ -16,7 +16,7 @@ Tuning    : grids are fixed below, a priori. For every outer fold the config is 
             inner-validation constructs with >= MIN_POS calls). Outer test folds never influence
             a choice. Ablations (GO-only, text-only, plain kNN) are subsets of the SAME inner
             score table, so every variant gets an equally tuned baseline.
-Output    : results/eval_kernels_<labels>[_shuffle]/ ; --shuffle-control permutes the gene each
+Output    : results/eval_v2/eval_kernels_<labels>[_shuffle]/ ; --shuffle-control permutes the gene each
             construct's features come from (jointly for GO and text).
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ import argparse
 import itertools
 import json
 import os
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -35,7 +35,6 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.metrics import average_precision_score
-from sklearn.model_selection import GroupKFold
 
 import eval_protocol as ep
 
@@ -74,14 +73,18 @@ SUBSETS = {
     "wknn_multi": lambda c: c[0] == "knn",
 }
 
-G = {}   # populated before forking: Y, groups, kernels, ...
+G = {}   # shared by worker threads: Y, groups, kernels, ...
 
 
 def fast_ap(y, s):
-    o = np.argsort(-s, kind="stable")
-    yy = y[o].astype(np.float64)
-    tp = np.cumsum(yy)
-    return float((tp / np.arange(1, len(y) + 1) * yy).sum() / yy.sum())
+    """Average precision at distinct thresholds, including tied scores."""
+    order = np.argsort(-s, kind="stable")
+    scores = s[order]
+    ends = np.r_[np.flatnonzero(scores[:-1] != scores[1:]), len(s) - 1]
+    tp = np.cumsum(y[order], dtype=np.float64)[ends]
+    if not tp[-1]:
+        return 0.0
+    return float(np.sum(np.diff(tp, prepend=0) * tp / (ends + 1)) / tp[-1])
 
 
 def cosine_kernel(F):
@@ -123,11 +126,15 @@ def mkr_pred(K, tr, te, fit, lam, mu):
 
 def knn_pred(S, Ytr, k, gamma, c, marg):
     S = np.maximum(S, 0.0)
-    idx = np.argpartition(-S, k - 1, axis=1)[:, :k]
-    rel = np.ones(len(Ytr)) if c == 0.0 else (lambda n: n / (n + c))(Ytr.sum(1).astype(np.float64))
-    w = np.take_along_axis(S, idx, 1) ** gamma * rel[idx]
-    W = np.zeros_like(S)
-    np.put_along_axis(W, idx, w, 1)
+    if k < len(Ytr):
+        idx = np.argsort(-S, axis=1, kind="stable")[:, :k]
+        kept = np.zeros_like(S)
+        np.put_along_axis(kept, idx, np.take_along_axis(S, idx, axis=1), axis=1)
+        S = kept
+    W = S ** gamma
+    if c != 0.0:
+        n = Ytr.sum(1).astype(np.float64)
+        W = W * (n / (n + c))
     tot = W.sum(1, keepdims=True)
     out = (W @ Ytr) / np.maximum(tot, 1e-12)
     out[tot[:, 0] <= 0] = marg
@@ -156,11 +163,8 @@ def predict_configs(tr, te, configs):
 def inner_scores(tr, seed):
     """Mean AP over inner-validation constructs with >= MIN_POS calls, per config."""
     Y, groups = G["Y"], G["groups"]
-    rng = np.random.default_rng(seed)
-    perm = tr[rng.permutation(len(tr))]
     acc = {cfg: [] for cfg in CONFIGS}
-    for itr, iva in GroupKFold(INNER_FOLDS).split(perm, groups=groups[perm]):
-        itr, iva = perm[itr], perm[iva]
+    for itr, iva in ep.group_folds(groups, INNER_FOLDS, seed, tr):
         elig = iva[Y[iva].sum(1) >= MIN_POS]
         if len(elig) == 0:
             continue
@@ -186,7 +190,7 @@ def outer_task(args):
         if Y[i].sum() < 5:
             continue
         y = Y[i]
-        row = {"repeat": r, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
+        row = {"repeat": r, "fold": fold, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
                "ap_marginal": average_precision_score(y, mu)}
         for name, cfg in chosen.items():
             row[f"ap_{name}"] = average_precision_score(y, scores[cfg][a] + 1e-6 * mu)
@@ -197,11 +201,13 @@ def outer_task(args):
 
 
 def paired_vs(df, base_path, min_pos=MIN_POS):
-    """Add paired differences against eval_protocol's fixed-hyper-parameter knn/ridge, by (repeat, col)."""
-    b = pd.read_csv(base_path)[["repeat", "col", "ap_knn", "ap_ridge", "ap_marginal"]]
-    m = df.merge(b, on=["repeat", "col"], suffixes=("", "_ep"))
-    assert np.allclose(m.ap_marginal, m.ap_marginal_ep), "outer folds differ from eval_protocol"
-    return m
+    """Add paired differences against eval_protocol's fixed-hyper-parameter knn/ridge, using the full scored-row identity."""
+    keys = ["repeat", "fold", "col", "wbid", "npos"]
+    b = pd.read_csv(base_path)[keys + ["ap_knn", "ap_ridge", "ap_marginal"]]
+    m = df.merge(b, on=keys, how="outer", indicator=True, validate="one_to_one", suffixes=("", "_ep"))
+    if not m["_merge"].eq("both").all() or not np.allclose(m.ap_marginal, m.ap_marginal_ep):
+        raise ValueError("mismatched baseline: rerun eval_protocol with matching labels, folds and seed")
+    return m.drop(columns="_merge")
 
 
 def summarise(m, models, min_pos, seed=0):
@@ -235,7 +241,7 @@ def main():
     p.add_argument("--overwrite", action="store_true")
     a = p.parse_args()
     set_grid(a.grid)
-    out = a.out or Path(f"results/eval_kernels_{a.labels}" + ("" if a.grid == "v1" else "_grid2")
+    out = a.out or Path(f"results/eval_v2/eval_kernels_{a.labels}" + ("" if a.grid == "v1" else "_grid2")
                         + ("_shuffle" if a.shuffle_control else ""))
     if (out / "summary.csv").exists() and not a.overwrite:
         raise SystemExit(f"{out}/summary.csv exists; pass --overwrite")
@@ -244,16 +250,10 @@ def main():
     groups = np.array(groups)
     Kgo, Kt, cov = build_kernels(groups, a.seed if a.shuffle_control else None)
     G.update(Y=Y, groups=groups, Kgo=Kgo, Kt=Kt)
-    tasks = []
-    for r in range(a.repeats):
-        perm = np.random.default_rng(a.seed + r).permutation(len(groups))    # identical to eval_protocol.run
-        for fold, (tr, te) in enumerate(GroupKFold(a.folds).split(perm, groups=groups[perm])):
-            tr, te = perm[tr], perm[te]
-            assert not set(groups[tr]) & set(groups[te])
-            tasks.append((r, fold, tr, te, a.seed))
+    tasks = ep.outer_tasks(groups, a.repeats, a.folds, a.seed)
     print(f"{len(tasks)} outer folds, {len(CONFIGS)} configs, text coverage {cov:.3f}", flush=True)
     rows, sel = [], []
-    with ProcessPoolExecutor(a.workers) as ex:
+    with ThreadPoolExecutor(a.workers) as ex:
         for k, (rw, sl) in enumerate(ex.map(outer_task, tasks), 1):
             rows += rw
             sel += sl
@@ -262,7 +262,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / "per_condition.csv", index=False)
     pd.DataFrame(sel).to_csv(out / "selected_configs.csv", index=False)
-    base = Path(f"results/eval_protocol_{a.labels}" + ("" if not a.shuffle_control else "")) / (
+    base = (ep.RESULTS / f"eval_protocol_{a.labels}") / (
         "per_condition_shuffle_control.csv" if a.shuffle_control else "per_condition_main.csv")
     m = paired_vs(df, base)
     summ = pd.concat([summarise(m, list(SUBSETS), t) for t in (MIN_POS, 5, 20)])

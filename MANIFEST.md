@@ -9,7 +9,7 @@
 |---|---|---|---|
 | `z_post_publication_normalized_wald_mat_full_matrix.WBID.csv.gz` | 166.4 MB | 76.9 MB | 9491 × 1013 |
 | `z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz` | 124.3 MB | 24.2 MB | 9491 × 1013 |
-| `z_post_publication_log2FoldChange_raw_mat_full_matrix.WBID.csv.gz` | 181.8 MB | 81.8 MB | 9491 × 1013 |
+| `z_post_publication_log2FoldChange_raw_mat_full_matrix.WBID.csv.gz` | 181.8 MB | 81.8 MB | 9491 × 1109 |
 | `z_post_publication_log2FoldChange_raw_mat_full_matrix.csv.gz` | 181.8 MB | 81.8 MB | 9491 × 1109（构建体键） |
 | `z_post_publication_normalized_wald_mat_full_matrix.pre_RNAi_WBID.csv.gz` | 182.2 MB | 84.2 MB | 9491 × 1109（构建体键） |
 | `*_NTP67.csv.gz` ×2 | 22.3 MB | 10.1 MB | 9491 × 67 |
