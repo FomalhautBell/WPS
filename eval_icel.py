@@ -20,7 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -29,7 +29,6 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
-from sklearn.model_selection import GroupKFold
 
 import eval_kernels as ek
 import eval_protocol as ep
@@ -96,10 +95,8 @@ def predict_configs(tr, te, configs):
 
 def inner_scores(tr, seed):
     Y, groups = G["Y"], G["groups"]
-    perm = tr[np.random.default_rng(seed).permutation(len(tr))]
     acc = {c: [] for c in CONFIGS}
-    for itr, iva in GroupKFold(INNER_FOLDS).split(perm, groups=groups[perm]):
-        itr, iva = perm[itr], perm[iva]
+    for itr, iva in ep.group_folds(groups, INNER_FOLDS, seed, tr):
         elig = iva[Y[iva].sum(1) >= MIN_POS]
         if len(elig) == 0:
             continue
@@ -125,7 +122,7 @@ def outer_task(args):
         if Y[i].sum() < 5:
             continue
         y = Y[i]
-        row = {"repeat": r, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
+        row = {"repeat": r, "fold": fold, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
                "ap_marginal": average_precision_score(y, mu)}
         for name, cfg in chosen.items():
             row[f"ap_{name}"] = average_precision_score(y, scores[cfg][a] + 1e-6 * mu)
@@ -192,16 +189,13 @@ def main():
     a = p.parse_args()
     betas = tuple(float(x) for x in a.betas.split(","))
     set_grid(betas)
-    out = Path("results/eval_icel_dualfdr" + ("" if betas == (2.0, 5.0, 10.0) else "_beta2")
+    out = Path("results/eval_v2/eval_icel_dualfdr" + ("" if betas == (2.0, 5.0, 10.0) else "_beta2")
                + ("_shuffle" if a.shuffle_control else ""))
     if (out / "summary.csv").exists() and not a.overwrite:
         raise SystemExit(f"{out}/summary.csv exists; pass --overwrite")
 
     groups, readouts, Y, _ = ep.load_labels("dualfdr", 0.05)
     groups = np.array(groups)
-    et.pos_all = {}
-    for i, g in enumerate(groups):
-        et.pos_all.setdefault(g, []).append(i)
     Kgo, Kt, cov_t = ek.build_kernels(groups)
     wc, wp, cov_wc, cov_wp, comb = et.build_hier(list(groups), None)
     Kw = comb(wp, 0.5)
@@ -214,16 +208,10 @@ def main():
     print(f"coverage: iCEL perturbed {cov_ig:.3f}, iCEL readouts {cov_r:.3f}", flush=True)
     G.update(Y=Y, groups=groups, Kb=Kb, Kicel=Kicel, M=M)
 
-    tasks = []
-    for r in range(a.repeats):
-        perm = np.random.default_rng(a.seed + r).permutation(len(groups))
-        for fold, (tr, te) in enumerate(GroupKFold(a.folds).split(perm, groups=groups[perm])):
-            tr, te = perm[tr], perm[te]
-            assert not set(groups[tr]) & set(groups[te])
-            tasks.append((r, fold, tr, te, a.seed))
+    tasks = ep.outer_tasks(groups, a.repeats, a.folds, a.seed)
     print(f"{len(tasks)} outer folds, {len(CONFIGS)} configs", flush=True)
     rows, sel = [], []
-    with ProcessPoolExecutor(a.workers) as ex:
+    with ThreadPoolExecutor(a.workers) as ex:
         for k, (rw, sl) in enumerate(ex.map(outer_task, tasks), 1):
             rows += rw
             sel += sl
@@ -232,7 +220,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / "per_condition.csv", index=False)
     pd.DataFrame(sel).to_csv(out / "selected_configs.csv", index=False)
-    base = Path("results/eval_protocol_dualfdr") / ("per_condition_shuffle_control.csv" if a.shuffle_control
+    base = (ep.RESULTS / "eval_protocol_dualfdr") / ("per_condition_shuffle_control.csv" if a.shuffle_control
                                                     else "per_condition_main.csv")
     m = ek.paired_vs(df, base)
     summ = pd.concat([summarise(m, list(SUBSETS), t) for t in (MIN_POS, 5, 20)])

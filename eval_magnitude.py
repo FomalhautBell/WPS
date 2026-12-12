@@ -21,7 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -31,7 +31,6 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 from sklearn.metrics import average_precision_score
-from sklearn.model_selection import GroupKFold
 
 import eval_kernels as ek
 import eval_protocol as ep
@@ -80,10 +79,8 @@ def predict_configs(tr, te, configs):
 
 def inner_scores(tr, seed):
     Y, groups = G["Y"], G["groups"]
-    perm = tr[np.random.default_rng(seed).permutation(len(tr))]
     acc = {c: [] for c in CONFIGS}
-    for itr, iva in GroupKFold(INNER_FOLDS).split(perm, groups=groups[perm]):
-        itr, iva = perm[itr], perm[iva]
+    for itr, iva in ep.group_folds(groups, INNER_FOLDS, seed, tr):
         elig = iva[Y[iva].sum(1) >= MIN_POS]
         if len(elig) == 0:
             continue
@@ -110,7 +107,7 @@ def outer_task(args):
         if Y[i].sum() < 5:
             continue
         y = Y[i]
-        row = {"repeat": r, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
+        row = {"repeat": r, "fold": fold, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
                "ap_marginal": average_precision_score(y, mu)}
         for name, cfg in chosen.items():
             row[f"ap_{name}"] = average_precision_score(y, scores[cfg][a] + 1e-6 * mu)
@@ -127,11 +124,11 @@ def replicate_ceiling(Y, Z, groups, model_df):
     """Predict construct A's calls from the |z| of another construct B of the same WBID."""
     rows = []
     wb = pd.Series(np.arange(len(groups))).groupby(groups).apply(list)
-    mu = Y.mean(0)
     per = (model_df.groupby("col").mean(numeric_only=True)) if model_df is not None else None
     for w, idx in wb.items():
         if len(idx) < 2:
             continue
+        mu = Y[groups != w].mean(0)
         for a in idx:
             if Y[a].sum() < MIN_POS:
                 continue
@@ -142,7 +139,7 @@ def replicate_ceiling(Y, Z, groups, model_df):
                 row = {"wbid": w, "A": int(a), "B": int(b), "npos_A": int(Y[a].sum()), "npos_B": int(Y[b].sum()),
                        "ap_replicate_absz": average_precision_score(Y[a], np.abs(zb) + 1e-6 * mu),
                        "ap_replicate_calls": average_precision_score(Y[a], Y[b] + 1e-6 * mu),
-                       "ap_marginal_fullY": average_precision_score(Y[a], mu),
+                       "ap_marginal_leave_wbid_out": average_precision_score(Y[a], mu),
                        "spearman_absz": spearmanr(np.abs(za), np.abs(zb))[0],
                        "pearson_z": float(np.corrcoef(za, zb)[0, 1]),
                        "frac_calls_A_also_called_B": float(Y[b][Y[a] == 1].mean())}
@@ -182,7 +179,7 @@ def main():
     p.add_argument("--out", type=Path, default=None)
     p.add_argument("--overwrite", action="store_true")
     a = p.parse_args()
-    out = a.out or Path("results/eval_magnitude_dualfdr" + ("_shuffle" if a.shuffle_control else ""))
+    out = a.out or Path("results/eval_v2/eval_magnitude_dualfdr" + ("_shuffle" if a.shuffle_control else ""))
     if (out / "summary.csv").exists() and not a.overwrite:
         raise SystemExit(f"{out}/summary.csv exists; pass --overwrite")
 
@@ -198,16 +195,10 @@ def main():
     Kgo, Kt, cov = ek.build_kernels(groups, a.seed if a.shuffle_control else None)
     G.update(Y=Y, T=T, groups=groups, Kgo=Kgo, Kt=Kt)
 
-    tasks = []
-    for r in range(a.repeats):
-        perm = np.random.default_rng(a.seed + r).permutation(len(groups))
-        for fold, (tr, te) in enumerate(GroupKFold(a.folds).split(perm, groups=groups[perm])):
-            tr, te = perm[tr], perm[te]
-            assert not set(groups[tr]) & set(groups[te])
-            tasks.append((r, fold, tr, te, a.seed))
+    tasks = ep.outer_tasks(groups, a.repeats, a.folds, a.seed)
     print(f"{len(tasks)} outer folds, {len(CONFIGS)} configs, text coverage {cov:.3f}", flush=True)
     rows, sel = [], []
-    with ProcessPoolExecutor(a.workers) as ex:
+    with ThreadPoolExecutor(a.workers) as ex:
         for k, (rw, sl) in enumerate(ex.map(outer_task, tasks), 1):
             rows += rw
             sel += sl
@@ -216,7 +207,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / "per_condition.csv", index=False)
     pd.DataFrame(sel).to_csv(out / "selected_configs.csv", index=False)
-    base = Path("results/eval_protocol_dualfdr") / ("per_condition_shuffle_control.csv" if a.shuffle_control
+    base = (ep.RESULTS / "eval_protocol_dualfdr") / ("per_condition_shuffle_control.csv" if a.shuffle_control
                                                     else "per_condition_main.csv")
     m = ek.paired_vs(df, base)
     summ = pd.concat([summarise(m, list(SUBSETS), t) for t in (MIN_POS, 5, 20)])

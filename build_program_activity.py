@@ -1,56 +1,64 @@
-"""Perturbation x 44-program activity matrix, with construct metadata."""
-import numpy as np, pandas as pd
+"""Rebuild mean log2FC exports from tracked data. Run from the repository root."""
+import pandas as pd
 
-L = pd.read_csv("WPS-repo/data/z_post_publication_log2FoldChange_raw_mat_full_matrix.WBID.csv.gz",
-                index_col=0)
-L.columns = [c.strip('"') for c in L.columns]
-L.index = [str(i).strip('"') for i in L.index]
+import eval_protocol as ep
+from eval_stratum import PRE, _header
 
-t1 = pd.read_excel("/tmp/rew/supp_tables.xlsx", sheet_name="Supplementary Table 1")
-t1["RNAi_WBID"] = t1.RNAi_WBID.astype(str)
-meta_by_wb = t1.drop_duplicates("RNAi_WBID").set_index("RNAi_WBID")
 
-is_wb = np.array([c.startswith("WBGene") for c in L.columns])
-print("columns: %d | WBGene-style: %d | other: %d" % (len(L.columns), is_wb.sum(), (~is_wb).sum()), flush=True)
+def construct_metadata(column_names):
+    """Keep the original activity row names as aliases. Join real identities by position."""
+    raw = _header(ep.LFC_PATH)
+    keys = _header(PRE)
+    if keys != _header(ep.DATA / "z_post_publication_log2FoldChange_raw_mat_full_matrix.csv.gz"):
+        raise ValueError("RNAi columns differ between Wald and log2FC")
+    if len(set(keys)) != len(raw) or len(keys) != len(raw):
+        raise ValueError("missing or duplicate RNAi keys")
+    meta = pd.DataFrame({"construct": column_names, "rnai_id": keys, "wbgene": raw})
+    meta["wbgene"] = meta.wbgene.where(meta.wbgene.str.startswith("WBGene"))
+    ann = pd.read_csv(ep.DATA / "rewiring_annotations.csv", dtype={"is_responsive": "boolean"})
+    gene = ann.set_index("wbgene")
+    if not gene.index.is_unique:
+        raise ValueError("duplicate WBID annotation")
+    for field in ("gene_name", "is_metabolic", "is_icel"):
+        meta[field] = meta.wbgene.map(gene[field])
+    if meta.loc[meta.wbgene.notna(), "is_metabolic"].isna().any():
+        raise ValueError("incomplete gene annotations")
 
-g = pd.read_csv("WPS-repo/data/rewiring_gep_genes.csv")
-progs = sorted(g.program.dropna().unique())
-have = set(L.index)
-act = {}
-coverage = {}
-for p in progs:
-    genes = [x for x in g.loc[g.program == p, "wbgene"] if x in have]
-    coverage[p] = len(genes)
-    if genes:
-        act[p] = L.loc[genes].mean(0)
-A = pd.DataFrame(act)
-A.index.name = "construct"
-A.to_csv("WPS-repo/data/rewiring_program_activity.csv", float_format="%.4f")
+    # Supplementary Table 5 identifies individual responsive constructs, including twins.
+    table = pd.read_csv(ep.DATA / "rewiring_perturbation_clusters.csv")
+    table["rnai_id"] = table.rnai_id.str.replace(" ", "_", regex=False)
+    table["is_responsive"] = True
+    fields = ["rnai_id", "wbgene", "is_responsive", "n_de"]
+    labels = pd.concat([table[fields], ann[fields].dropna(subset=["rnai_id"])], ignore_index=True)
+    labels = labels.drop_duplicates().set_index("rnai_id")
+    if not labels.index.is_unique:
+        raise ValueError("conflicting construct labels")
+    if not labels.wbgene.eq(meta.set_index("rnai_id").wbgene.reindex(labels.index)).all():
+        raise ValueError("RNAi key and WBID disagree")
+    for field in ("is_responsive", "n_de"):
+        meta[field] = meta.rnai_id.map(labels[field])
+    return meta
 
-# construct metadata aligned to the matrix columns
-rows = []
-for c in L.columns:
-    if c.startswith("WBGene") and c in meta_by_wb.index:
-        r = meta_by_wb.loc[c]
-        rows.append({"construct": c, "gene_name": r.RNAi_geneName, "wbgene": c,
-                     "is_metabolic": bool(r.isMetabolic), "is_icel": bool(r.isICEL),
-                     "is_responsive": bool(r.isResponsive),
-                     "n_de": r.N_DE_targetExcluded})
-    else:
-        rows.append({"construct": c, "gene_name": "", "wbgene": "",
-                     "is_metabolic": False, "is_icel": False, "is_responsive": False,
-                     "n_de": np.nan})
-M = pd.DataFrame(rows)
-M.to_csv("WPS-repo/data/rewiring_program_activity_constructs.csv", index=False)
 
-met = M.is_metabolic.to_numpy()
-A.loc[met].to_csv("WPS-repo/data/rewiring_program_activity_metabolic.csv", float_format="%.4f")
-z = (A - A.mean()) / A.std().replace(0, np.nan)
-z.to_csv("WPS-repo/data/rewiring_program_activity_z.csv", float_format="%.4f")
+def main():
+    L = pd.read_csv(ep.LFC_PATH, index_col=0)
+    meta = construct_metadata(L.columns)
+    genes = pd.read_csv(ep.DATA / "rewiring_gep_genes.csv")
+    activity = pd.DataFrame({
+        name: L.loc[part.wbgene[part.wbgene.isin(L.index)]].mean(axis=0)
+        for name, part in genes.groupby("program")
+    })
+    activity.index.name = "construct"
+    if activity.shape[1] != 44 or activity.isna().all().any():
+        raise ValueError("incomplete program membership")
+    activity.to_csv(ep.DATA / "rewiring_program_activity.csv", float_format="%.4f")
+    meta.to_csv(ep.DATA / "rewiring_program_activity_constructs.csv", index=False)
+    metabolic = activity.loc[meta.is_metabolic.eq(True).to_numpy(dtype=bool, na_value=False)]
+    metabolic.to_csv(ep.DATA / "rewiring_program_activity_metabolic.csv", float_format="%.4f")
+    z = (activity - activity.mean()) / activity.std().replace(0, float("nan"))
+    z.to_csv(ep.DATA / "rewiring_program_activity_z.csv", float_format="%.4f")
+    print("activity:", activity.shape, "metabolic:", metabolic.shape)
 
-print("activity matrix:", A.shape, "| metabolic construct rows:", int(met.sum()), flush=True)
-print("unique metabolic genes:", M.loc[met, "wbgene"].replace("", np.nan).nunique(), flush=True)
-print("programs covered:", len(act), "/", len(progs),
-      "| genes used per program: min %d median %.0f max %d" % (min(coverage.values()),
-      np.median(list(coverage.values())), max(coverage.values())), flush=True)
-print("most variable programs:", A.std().sort_values(ascending=False).head(4).round(2).to_dict(), flush=True)
+
+if __name__ == "__main__":
+    main()

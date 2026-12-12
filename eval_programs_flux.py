@@ -19,7 +19,7 @@ Paired contrasts: fluxnb - netnb, fluxnb - mean, ridge_flux - ridge_icel, mlp_fl
 Coverage-restricted view: the same metrics on constructs whose gene sits in a coupled module (where fluxnb can act).
 Descriptive check: Pearson of the 44-program vectors (published programs) for responsive pairs of different genes:
   flux-coupled pairs vs pairs sharing a non-currency metabolite but not coupled vs random pairs.
-Output: results/eval_programs_flux_dualfdr/
+Output: results/eval_v2/eval_programs_flux_dualfdr/
 """
 from __future__ import annotations
 
@@ -31,14 +31,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
-from sklearn.model_selection import GroupKFold
 from sklearn.neural_network import MLPRegressor
 
 import eval_protocol as ep
-from eval_programs import WALD, fold_programs, icel_features, prof_r, program_matrix, top3
-from eval_stratum import TAU, library_folds, load
+from eval_programs import (SEED, WALD, fold_programs, icel_features, populations, prof_r,
+                           program_digest, program_matrix, program_splits, split_manifest, standardize, top3)
+from eval_stratum import TAU, load
 
-SEED, K_NN = 20261129, ep.K_NEIGHBORS
+K_NN = ep.K_NEIGHBORS
 MODELS = ("mean", "netnb", "fluxnb", "ridge_icel", "ridge_flux", "mlp_flux", "go_knn")
 CONTRASTS = (("fluxnb", "netnb"), ("fluxnb", "mean"), ("ridge_flux", "ridge_icel"), ("mlp_flux", "ridge_flux"),
              ("go_knn", "mean"))
@@ -73,8 +73,7 @@ def predict(tr, te, T, Fi, Ff, met_sets, csets, Xn):
     out = {"mean": np.tile(T[tr].mean(0), (len(te), 1)),
            "netnb": nb_mean(T, tr, te, met_sets), "fluxnb": nb_mean(T, tr, te, csets)}
     for name, F in (("icel", Fi), ("flux", np.c_[Fi, Ff])):
-        mu, sd = F[tr].mean(0), F[tr].std(0) + 1e-9
-        Ftr, Fte = (F[tr] - mu) / sd, (F[te] - mu) / sd
+        Ftr, Fte = standardize(F, tr, te)
         out[f"ridge_{name}"] = Ridge(alpha=10.0).fit(Ftr, T[tr]).predict(Fte)
         if name == "flux":
             out["mlp_flux"] = np.mean([MLPRegressor(hidden_layer_sizes=(64,), alpha=1e-2, early_stopping=True,
@@ -83,7 +82,7 @@ def predict(tr, te, T, Fi, Ff, met_sets, csets, Xn):
     S = Xn[te] @ Xn[tr].T
     kn = np.tile(T[tr].mean(0), (len(te), 1))
     for a in range(len(te)):
-        idx = np.argsort(-S[a])[:K_NN]
+        idx = np.argsort(-S[a], kind="stable")[:K_NN]
         w = np.maximum(S[a, idx], 0)
         if w.sum() > 0:
             kn[a] = (w[:, None] * T[tr][idx]).sum(0) / w.sum()
@@ -93,7 +92,7 @@ def predict(tr, te, T, Fi, Ff, met_sets, csets, Xn):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", type=Path, default=Path("results/eval_programs_flux_dualfdr"))
+    ap.add_argument("--out", type=Path, default=Path("results/eval_v2/eval_programs_flux_dualfdr"))
     ap.add_argument("--overwrite", action="store_true")
     a = ap.parse_args()
     if (a.out / "summary.csv").exists() and not a.overwrite:
@@ -108,28 +107,19 @@ def main():
     Xn = _norm(X)
     Ppub, progs = program_matrix(readouts)
     K = len(progs)
-    plate = np.array([l.split("_")[0] for l in lib])
+    manifest = split_manifest(groups, lib, main_sub)
     coupled = Ff[:, 0] > 0
     print(f"constructs in a coupled module: {coupled.sum()} / {len(groups)}; responsive: {(coupled & (n >= TAU)).sum()}", flush=True)
 
-    def splits(kind):
-        if kind == "geneLib":
-            for te in library_folds(lib, 10, SEED):
-                yield np.where(~np.isin(lib, lib[te]) & ~np.isin(groups, groups[te]))[0], te
-        elif kind == "pathway":
-            for _, te in GroupKFold(10).split(np.zeros(len(groups)), groups=main_sub):
-                yield np.where(~np.isin(np.arange(len(groups)), te) & ~np.isin(groups, groups[te]))[0], te
-        else:
-            for p in np.unique(plate):
-                te = np.where(plate == p)[0]
-                yield np.where((plate != p) & ~np.isin(groups, groups[te]))[0], te
-
+    fold_hashes = {}
     rows = []
     for target, kind in (("published", "geneLib"), ("published", "pathway"), ("published", "plate"), ("fold_programs", "geneLib")):
         OOF = {m: np.zeros((len(groups), K)) for m in MODELS}
         TRUE = np.zeros((len(groups), K))
-        for tr, te in splits(kind):
+        for fold, (tr, te) in enumerate(program_splits(manifest, kind)):
             P = Ppub if target == "published" else fold_programs(Z, tr, K)
+            if target == "fold_programs":
+                fold_hashes[fold] = program_digest(P)
             T = Z @ P
             pr = predict(tr, te, T, Fi, Ff, met_sets, csets, Xn)
             for m in MODELS:
@@ -141,10 +131,10 @@ def main():
                 r[f"{m}_r"], r[f"{m}_top3"] = prof_r(TRUE[i], OOF[m][i]), top3(TRUE[i], OOF[m][i])
             rows.append(r)
         print(f"{target} / {kind} done", flush=True)
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows).merge(manifest[["col", "wbid", "metabolic"]], on=["col", "wbid"], validate="many_to_one")
     summ = []
     for (target, kind), dk in df.groupby(["target", "split"]):
-        for pop, mask in ((f"responsive (>= {TAU})", dk.n_calls >= TAU), (f"responsive, coupled genes", (dk.n_calls >= TAU) & dk.coupled)):
+        for pop, mask in populations(dk) + [("responsive, coupled genes", (dk.n_calls >= TAU) & dk.coupled)]:
             d = dk[mask].groupby("wbid").mean(numeric_only=True)
             for met in ("r", "top3"):
                 for m in MODELS:
@@ -158,7 +148,6 @@ def main():
     # descriptive pair check on the published program vectors
     T = Z @ Ppub
     resp = np.where(n >= TAU)[0]
-    rng = np.random.default_rng(0)
     kinds = collections.defaultdict(list)
     for x in range(len(resp)):
         for y in range(x + 1, len(resp)):
@@ -167,24 +156,36 @@ def main():
                 continue
             c = np.corrcoef(T[i], T[j])[0, 1]
             if csets[i] & csets[j]:
-                kinds["flux-coupled"].append(c)
+                kinds["flux-coupled"].append((groups[i], groups[j], c))
             elif met_sets[i] & met_sets[j]:
-                kinds["share metabolite, not coupled"].append(c)
+                kinds["share metabolite, not coupled"].append((groups[i], groups[j], c))
             else:
-                kinds["other"].append(c)
+                kinds["other"].append((groups[i], groups[j], c))
     pairs = []
     for k, v in kinds.items():
+        # Resample WBIDs. Each edge inherits the multiplicities of both endpoints.
+        ids = np.unique(groups[resp])
+        pos = dict(zip(ids, range(len(ids))))
+        i, j, v = zip(*v)
+        left, right = np.array([pos[g] for g in i]), np.array([pos[g] for g in j])
         v = np.array(v)
-        bs = [rng.choice(v, len(v)).mean() for _ in range(1000)]
+        rng = np.random.default_rng(0)
+        bs = []
+        for _ in range(1000):
+            count = np.bincount(rng.integers(len(ids), size=len(ids)), minlength=len(ids))
+            weights = count[left] * count[right]
+            if weights.sum():
+                bs.append(np.average(v, weights=weights))
         pairs.append({"pair_kind": k, "n_pairs": len(v), "mean_r": v.mean(), "ci95_low": np.percentile(bs, 2.5),
                       "ci95_high": np.percentile(bs, 97.5)})
     pairs = pd.DataFrame(pairs)
     a.out.mkdir(parents=True, exist_ok=True)
+    manifest.to_csv(a.out / "folds.csv", index=False)
     df.to_csv(a.out / "per_construct.csv", index=False)
     summ.to_csv(a.out / "summary.csv", index=False)
     pairs.to_csv(a.out / "pair_similarity.csv", index=False)
-    (a.out / "config.json").write_text(json.dumps({"seed": SEED, "k_nn": K_NN, "n_programs": K,
-        "n_coupled_constructs": int(coupled.sum()), "flux_features": ["in_module", "n_modules", "log1p_max_size", "log1p_partners"]}, indent=2))
+    (a.out / "config.json").write_text(json.dumps({"fold_program_sha256": fold_hashes, "seed": SEED, "k_nn": K_NN, "n_programs": K,
+        "pair_bootstrap": "WBID endpoint multiplicity, 1000 draws", "n_coupled_constructs": int(coupled.sum()), "flux_features": ["in_module", "n_modules", "log1p_max_size", "log1p_partners"]}, indent=2))
     pd.set_option("display.width", 250)
     print(pairs.round(3).to_string(index=False))
     v = summ[(summ.metric == "r") & (~summ.method.str.contains(" - "))].pivot_table(index=["target", "split", "population"], columns="method", values="value")

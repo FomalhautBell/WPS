@@ -21,7 +21,7 @@ Options  : --tested-only      score only readouts that were actually tested (dua
                               for ~29% of pairs; by default NaN counts as a negative)
            --exclude-flagged  drop WBIDs whose identity QC is swap/error in the metadata
 
-Output goes to results/eval_protocol_<labels>[_testedonly][_noflagged]/ and an existing
+Output goes to results/eval_v2/eval_protocol_<labels>[_testedonly][_noflagged]/ and an existing
 run is never overwritten unless --overwrite is given.
 """
 from __future__ import annotations
@@ -39,6 +39,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import GroupKFold
 
 DATA = Path("data")
+RESULTS = Path("results/eval_v2")
 LABEL_SOURCES = {
     "dualfdr": DATA / "z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz",
     "portal": DATA / "z_post_publication_dualFDR_mat_full_matrix.WBID.csv.gz",
@@ -191,7 +192,7 @@ def predict(model, Xtr, Ytr, Xte, marg):
         S = B @ A.T
         out = np.tile(marg, (len(Xte), 1))
         for a in np.where(has)[0]:
-            idx = np.argsort(-S[a])[:K_NEIGHBORS]
+            idx = np.argsort(-S[a], kind="stable")[:K_NEIGHBORS]
             w = S[a, idx]
             if w.sum() > 0:
                 out[a] = (w[:, None] * Ytr[idx]).sum(0) / w.sum()
@@ -208,7 +209,7 @@ def predict(model, Xtr, Ytr, Xte, marg):
 
 def r_precision(y, score):
     """Precision among the top-n scored readouts, n = number of true positives.
-    Unlike AP it needs the model to commit to the right *number* of calls."""
+    The cutoff uses the true count and does not evaluate count prediction."""
     n = int(y.sum())
     return float(y[np.argsort(-score, kind="stable")[:n]].sum() / n)
 
@@ -222,6 +223,37 @@ def gate_scores(Xtr, ytr, Xte):
     return mu + (B @ A.T) @ coef
 
 
+def group_folds(groups, folds, seed, indices=None):
+    """Shuffle WBIDs, not rows. Returned indices always refer to the full matrix."""
+    groups = np.asarray(groups)
+    idx = np.arange(len(groups)) if indices is None else np.asarray(indices)
+    cv = GroupKFold(folds, shuffle=True, random_state=int(seed) % (2**32))
+    for train, test in cv.split(idx, groups=groups[idx]):
+        tr, te = idx[train], idx[test]
+        if not set(groups[tr]).isdisjoint(groups[te]):
+            raise ValueError("WBID overlap")
+        yield tr, te
+
+
+def outer_tasks(groups, repeats, folds, seed):
+    tasks = []
+    seen = set()
+    for r in range(repeats):
+        splits = list(group_folds(groups, folds, seed + r))
+        partition = frozenset(frozenset(te) for _, te in splits)
+        if partition in seen:
+            raise ValueError("repeated outer partition: change seed or reduce repeats")
+        seen.add(partition)
+        for fold, (tr, te) in enumerate(splits):
+            tasks.append((r, fold, tr, te, seed))
+    return tasks
+
+
+def fold_manifest(groups, tasks):
+    return pd.DataFrame([(r, fold, int(i), groups[i]) for r, fold, _, te, _ in tasks for i in te],
+                        columns=["repeat", "fold", "col", "wbid"])
+
+
 def run(Y, X, groups, repeats, folds, seed, tested=None, Xr=None):
     """X = perturbation-side features; Xr (optional) = readout-side features for bilinear."""
     rows, gate = [], []
@@ -230,48 +262,43 @@ def run(Y, X, groups, repeats, folds, seed, tested=None, Xr=None):
         from scipy.linalg import cho_factor
         Br = norm(Xr)
         Gr_c = cho_factor(Br.T @ Br + BILINEAR_ALPHA * np.eye(Br.shape[1]))
-    for r in range(repeats):
-        rng = np.random.default_rng(seed + r)
-        perm = rng.permutation(len(groups))  # GroupKFold is deterministic; shuffle order per repeat
-        for tr, te in GroupKFold(folds).split(perm, groups=groups[perm]):
-            tr, te = perm[tr], perm[te]
-            assert not set(groups[tr]) & set(groups[te]), "group leak between train and test"
-            marg = Y[tr].mean(0)
-            scores = {m: predict(m, X[tr], Y[tr], X[te], marg) for m in BASE_MODELS}
-            if Xr is not None:
-                from scipy.linalg import cho_factor, cho_solve
-                A = norm(X[tr])
-                Gp_c = cho_factor(A.T @ A + BILINEAR_ALPHA * np.eye(A.shape[1]))
-                M = A.T @ (Y[tr] - marg) @ Br
-                W = cho_solve(Gp_c, cho_solve(Gr_c, M.T).T)
-                S_bil = norm(X[te]) @ W @ Br.T + marg
-                S_bil[X[te].sum(1) == 0] = marg
-                scores["bilinear"] = S_bil
-            resp = Y[tr].sum(1) >= RESP_MIN          # training-side hurdle; test labels never used
-            marg_r = Y[tr][resp].mean(0)
-            scores["marginal_resp"] = np.tile(marg_r, (len(te), 1))
-            for m in BASE_MODELS:
-                scores[f"{m}_resp"] = predict(m, X[tr][resp], Y[tr][resp], X[te], marg_r)
-            for thr in GATE_THRESHOLDS:
-                g = gate_scores(X[tr], (Y[tr].sum(1) >= thr).astype(float), X[te])
-                gate += [{"repeat": r, "col": int(i), "wbid": groups[i], "thr": thr,
-                          "y": int(Y[i].sum() >= thr), "score": float(v)} for i, v in zip(te, g)]
-            for a, i in enumerate(te):
-                if Y[i].sum() < 5:
+    for r, fold, tr, te, _ in outer_tasks(groups, repeats, folds, seed):
+        marg = Y[tr].mean(0)
+        scores = {m: predict(m, X[tr], Y[tr], X[te], marg) for m in BASE_MODELS}
+        if Xr is not None:
+            from scipy.linalg import cho_factor, cho_solve
+            A = norm(X[tr])
+            Gp_c = cho_factor(A.T @ A + BILINEAR_ALPHA * np.eye(A.shape[1]))
+            M = A.T @ (Y[tr] - marg) @ Br
+            W = cho_solve(Gp_c, cho_solve(Gr_c, M.T).T)
+            S_bil = norm(X[te]) @ W @ Br.T + marg
+            S_bil[X[te].sum(1) == 0] = marg
+            scores["bilinear"] = S_bil
+        resp = Y[tr].sum(1) >= RESP_MIN          # training-side hurdle; test labels never used
+        marg_r = Y[tr][resp].mean(0)
+        scores["marginal_resp"] = np.tile(marg_r, (len(te), 1))
+        for m in BASE_MODELS:
+            scores[f"{m}_resp"] = predict(m, X[tr][resp], Y[tr][resp], X[te], marg_r)
+        for thr in GATE_THRESHOLDS:
+            g = gate_scores(X[tr], (Y[tr].sum(1) >= thr).astype(float), X[te])
+            gate += [{"repeat": r, "fold": fold, "col": int(i), "wbid": groups[i], "thr": thr,
+                      "y": int(Y[i].sum() >= thr), "score": float(v)} for i, v in zip(te, g)]
+        for a, i in enumerate(te):
+            if Y[i].sum() < 5:
+                continue
+            sel = tested[i] if tested is not None else slice(None)
+            y = Y[i][sel]
+            if y.sum() < 1:   # all positives untested-masked cannot happen (untested => 0), guard anyway
+                continue
+            row = {"repeat": r, "fold": fold, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
+                   "n_scored": int(len(y)), "ap_marginal": average_precision_score(y, marg[sel]),
+                   "rp_marginal": r_precision(y, marg[sel])}
+            for m in MODELS:
+                if m not in scores:   # e.g. bilinear when no readout features were passed
                     continue
-                sel = tested[i] if tested is not None else slice(None)
-                y = Y[i][sel]
-                if y.sum() < 1:   # all positives untested-masked cannot happen (untested => 0), guard anyway
-                    continue
-                row = {"repeat": r, "col": int(i), "wbid": groups[i], "npos": int(y.sum()),
-                       "n_scored": int(len(y)), "ap_marginal": average_precision_score(y, marg[sel]),
-                       "rp_marginal": r_precision(y, marg[sel])}
-                for m in MODELS:
-                    if m not in scores:   # e.g. bilinear when no readout features were passed
-                        continue
-                    row[f"ap_{m}"] = average_precision_score(y, scores[m][a][sel])
-                    row[f"rp_{m}"] = r_precision(y, scores[m][a][sel])
-                rows.append(row)
+                row[f"ap_{m}"] = average_precision_score(y, scores[m][a][sel])
+                row[f"rp_{m}"] = r_precision(y, scores[m][a][sel])
+            rows.append(row)
     return pd.DataFrame(rows), pd.DataFrame(gate)
 
 
@@ -335,14 +362,14 @@ def main():
     p.add_argument("--shuffle-control", action="store_true", help="permute annotations across constructs")
     p.add_argument("--tested-only", action="store_true", help="score only readouts with a non-NaN dualFDR")
     p.add_argument("--exclude-flagged", action="store_true", help="drop WBIDs with swap/error identity QC")
-    p.add_argument("--out", type=Path, default=None, help="default: results/eval_protocol_<labels>[...]")
+    p.add_argument("--out", type=Path, default=None, help="default: results/eval_v2/eval_protocol_<labels>[...]")
     p.add_argument("--overwrite", action="store_true")
     a = p.parse_args()
     if a.tested_only and a.labels == "cos":
         p.error("--tested-only needs dualFDR NaNs; the cos matrix has no tested mask")
     suffix = ("" if a.labels != "dualfdr" or a.fdr_threshold == 0.05 else f"_fdr{a.fdr_threshold:g}")
     suffix += ("_testedonly" if a.tested_only else "") + ("_noflagged" if a.exclude_flagged else "")
-    out = a.out or Path(f"results/eval_protocol_{a.labels}{suffix}")
+    out = a.out or (RESULTS / f"eval_protocol_{a.labels}{suffix}")
     tag = "shuffle_control" if a.shuffle_control else "main"
     if (out / f"summary_{tag}.csv").exists() and not a.overwrite:
         raise SystemExit(f"{out}/summary_{tag}.csv exists; pass --overwrite to replace it")
@@ -361,13 +388,15 @@ def main():
                    tested if a.tested_only else None, Xr=Xr)
 
     out.mkdir(parents=True, exist_ok=True)
+    fold_manifest(groups, outer_tasks(groups, a.repeats, a.folds, a.seed)).to_csv(
+        out / f"folds_{tag}.csv", index=False)
     df.to_csv(out / f"per_condition_{tag}.csv", index=False)
     ga = gate_auc(gate)
     (out / f"gate_auc_{tag}.json").write_text(json.dumps(ga, indent=2))
     summ = pd.concat([summarise(df, t) for t in (MIN_POS, 5, 20)])
     summ.to_csv(out / f"summary_{tag}.csv", index=False)
     (out / f"config_{tag}.json").write_text(json.dumps({
-        "label_kind": a.labels, "label_file": str(LABEL_SOURCES[a.labels]), "fdr_threshold": a.fdr_threshold,
+        "split": "shuffled WBID GroupKFold", "label_kind": a.labels, "label_file": str(LABEL_SOURCES[a.labels]), "fdr_threshold": a.fdr_threshold,
         "tested_only": a.tested_only, "exclude_flagged": a.exclude_flagged, "min_pos_primary": MIN_POS,
         "k": K_NEIGHBORS, "ridge_alpha": RIDGE_ALPHA, "term_size": [TERM_MIN, TERM_MAX],
         "repeats": a.repeats, "folds": a.folds, "seed": a.seed, "n_constructs": int(len(groups)),

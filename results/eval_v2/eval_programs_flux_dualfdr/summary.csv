@@ -1,0 +1,481 @@
+target,split,population,metric,method,n_wbids,value,ci95_low,ci95_high
+fold_programs,geneLib,all,r,mean,970,0.03927424026091358,,
+fold_programs,geneLib,all,r,netnb,970,0.22114666502186942,,
+fold_programs,geneLib,all,r,fluxnb,970,0.14840055848842526,,
+fold_programs,geneLib,all,r,ridge_icel,970,0.240359092012654,,
+fold_programs,geneLib,all,r,ridge_flux,970,0.24232932672850555,,
+fold_programs,geneLib,all,r,mlp_flux,970,0.22704118048168304,,
+fold_programs,geneLib,all,r,go_knn,970,0.23592606374723282,,
+fold_programs,geneLib,all,r,fluxnb - netnb,970,-0.07274610653344415,-0.09707357755675315,-0.04786871224794741
+fold_programs,geneLib,all,r,fluxnb - mean,970,0.1091263182275117,0.09037036990269409,0.128611275675151
+fold_programs,geneLib,all,r,ridge_flux - ridge_icel,970,0.001970234715851558,-0.0036546259437429274,0.007738808831646163
+fold_programs,geneLib,all,r,mlp_flux - ridge_flux,970,-0.015288146246822537,-0.024538408450521187,-0.006538389865977628
+fold_programs,geneLib,all,r,go_knn - mean,970,0.19665182348631927,0.1748778906459656,0.217855650383923
+fold_programs,geneLib,all,top3,mean,970,0.10601374570446735,,
+fold_programs,geneLib,all,top3,netnb,970,0.15939289805269188,,
+fold_programs,geneLib,all,top3,fluxnb,970,0.14186712485681557,,
+fold_programs,geneLib,all,top3,ridge_icel,970,0.15017182130584192,,
+fold_programs,geneLib,all,top3,ridge_flux,970,0.1512027491408935,,
+fold_programs,geneLib,all,top3,mlp_flux,970,0.1451890034364261,,
+fold_programs,geneLib,all,top3,go_knn,970,0.15893470790378006,,
+fold_programs,geneLib,all,top3,fluxnb - netnb,970,-0.017525773195876285,-0.03167239404352806,-0.003148625429553272
+fold_programs,geneLib,all,top3,fluxnb - mean,970,0.035853379152348215,0.02439719358533791,0.047996849942726225
+fold_programs,geneLib,all,top3,ridge_flux - ridge_icel,970,0.0010309278350515464,-0.003951890034364261,0.006185567010309277
+fold_programs,geneLib,all,top3,mlp_flux - ridge_flux,970,-0.006013745704467354,-0.014089347079037801,0.001718213058419243
+fold_programs,geneLib,all,top3,go_knn - mean,970,0.05292096219931271,0.03963201603665521,0.06598081328751432
+fold_programs,geneLib,responsive (>= 21),r,mean,271,0.439591915449311,,
+fold_programs,geneLib,responsive (>= 21),r,netnb,271,0.46738574914444253,,
+fold_programs,geneLib,responsive (>= 21),r,fluxnb,271,0.48002173985888663,,
+fold_programs,geneLib,responsive (>= 21),r,ridge_icel,271,0.4664459744055356,,
+fold_programs,geneLib,responsive (>= 21),r,ridge_flux,271,0.4664211298645448,,
+fold_programs,geneLib,responsive (>= 21),r,mlp_flux,271,0.4657310074240696,,
+fold_programs,geneLib,responsive (>= 21),r,go_knn,271,0.5340374769070693,,
+fold_programs,geneLib,responsive (>= 21),r,fluxnb - netnb,271,0.012635990714444155,-0.023076834142029063,0.04745963285397628
+fold_programs,geneLib,responsive (>= 21),r,fluxnb - mean,271,0.040429824409575696,0.00953399221713111,0.0700072289311354
+fold_programs,geneLib,responsive (>= 21),r,ridge_flux - ridge_icel,271,-2.4844540990657648e-05,-0.012798223473342814,0.01261745432639767
+fold_programs,geneLib,responsive (>= 21),r,mlp_flux - ridge_flux,271,-0.0006901224404753158,-0.014824818455946312,0.01435893794968061
+fold_programs,geneLib,responsive (>= 21),r,go_knn - mean,271,0.09444556145775837,0.06445157126566693,0.12435043049244172
+fold_programs,geneLib,responsive (>= 21),top3,mean,271,0.32287822878228783,,
+fold_programs,geneLib,responsive (>= 21),top3,netnb,271,0.3464534645346453,,
+fold_programs,geneLib,responsive (>= 21),top3,fluxnb,271,0.3493234932349324,,
+fold_programs,geneLib,responsive (>= 21),top3,ridge_icel,271,0.3476834768347683,,
+fold_programs,geneLib,responsive (>= 21),top3,ridge_flux,271,0.3507585075850759,,
+fold_programs,geneLib,responsive (>= 21),top3,mlp_flux,271,0.33722837228372277,,
+fold_programs,geneLib,responsive (>= 21),top3,go_knn,271,0.36859368593685937,,
+fold_programs,geneLib,responsive (>= 21),top3,fluxnb - netnb,271,0.0028700287002870026,-0.03136531365313653,0.03485034850348503
+fold_programs,geneLib,responsive (>= 21),top3,fluxnb - mean,271,0.026445264452644533,-0.004930299302993025,0.05740057400574006
+fold_programs,geneLib,responsive (>= 21),top3,ridge_flux - ridge_icel,271,0.0030750307503075026,-0.00922509225092251,0.015390528905288971
+fold_programs,geneLib,responsive (>= 21),top3,mlp_flux - ridge_flux,271,-0.013530135301353016,-0.03198031980319803,0.005535055350553504
+fold_programs,geneLib,responsive (>= 21),top3,go_knn - mean,271,0.045715457154571544,0.013530135301353016,0.07687576875768759
+fold_programs,geneLib,metabolic,r,mean,848,0.03415115453083382,,
+fold_programs,geneLib,metabolic,r,netnb,848,0.23366073876684315,,
+fold_programs,geneLib,metabolic,r,fluxnb,848,0.1501198162822694,,
+fold_programs,geneLib,metabolic,r,ridge_icel,848,0.24467031405560902,,
+fold_programs,geneLib,metabolic,r,ridge_flux,848,0.24576070264082933,,
+fold_programs,geneLib,metabolic,r,mlp_flux,848,0.23088512057647614,,
+fold_programs,geneLib,metabolic,r,go_knn,848,0.24920843527758785,,
+fold_programs,geneLib,metabolic,r,fluxnb - netnb,848,-0.08354092248457373,-0.10988896086195421,-0.05604152607988218
+fold_programs,geneLib,metabolic,r,fluxnb - mean,848,0.11596866175143558,0.09514365125233298,0.13718304885177468
+fold_programs,geneLib,metabolic,r,ridge_flux - ridge_icel,848,0.0010903885852203126,-0.005427674436262547,0.007396480778421191
+fold_programs,geneLib,metabolic,r,mlp_flux - ridge_flux,848,-0.014875582064353202,-0.02496965263298871,-0.005238264508710931
+fold_programs,geneLib,metabolic,r,go_knn - mean,848,0.21505728074675404,0.19184293878602504,0.23841613451766275
+fold_programs,geneLib,metabolic,top3,mean,848,0.10436320754716981,,
+fold_programs,geneLib,metabolic,top3,netnb,848,0.15991876310272535,,
+fold_programs,geneLib,metabolic,top3,fluxnb,848,0.1406577568134172,,
+fold_programs,geneLib,metabolic,top3,ridge_icel,848,0.14720911949685533,,
+fold_programs,geneLib,metabolic,top3,ridge_flux,848,0.14779874213836475,,
+fold_programs,geneLib,metabolic,top3,mlp_flux,848,0.14347484276729558,,
+fold_programs,geneLib,metabolic,top3,go_knn,848,0.16136006289308175,,
+fold_programs,geneLib,metabolic,top3,fluxnb - netnb,848,-0.019261006289308175,-0.03570492662473794,-0.003603249475890987
+fold_programs,geneLib,metabolic,top3,fluxnb - mean,848,0.03629454926624738,0.023388364779874212,0.049267885220125776
+fold_programs,geneLib,metabolic,top3,ridge_flux - ridge_icel,848,0.0005896226415094345,-0.0047169811320754715,0.00589622641509434
+fold_programs,geneLib,metabolic,top3,mlp_flux - ridge_flux,848,-0.004323899371069183,-0.013168238993710692,0.004323899371069181
+fold_programs,geneLib,metabolic,top3,go_knn - mean,848,0.056996855345911944,0.04356492400419287,0.07127882599580712
+fold_programs,geneLib,"metabolic, responsive",r,mean,233,0.44705431884433683,,
+fold_programs,geneLib,"metabolic, responsive",r,netnb,233,0.4705011269043659,,
+fold_programs,geneLib,"metabolic, responsive",r,fluxnb,233,0.4776085286006372,,
+fold_programs,geneLib,"metabolic, responsive",r,ridge_icel,233,0.46450395756042206,,
+fold_programs,geneLib,"metabolic, responsive",r,ridge_flux,233,0.46174296504445633,,
+fold_programs,geneLib,"metabolic, responsive",r,mlp_flux,233,0.4656924178980128,,
+fold_programs,geneLib,"metabolic, responsive",r,go_knn,233,0.5417298736719331,,
+fold_programs,geneLib,"metabolic, responsive",r,fluxnb - netnb,233,0.007107401696271301,-0.035626037025555383,0.04881015467454054
+fold_programs,geneLib,"metabolic, responsive",r,fluxnb - mean,233,0.030554209756300334,-0.0035678583858366657,0.06466544318184336
+fold_programs,geneLib,"metabolic, responsive",r,ridge_flux - ridge_icel,233,-0.0027609925159658155,-0.016826865632998983,0.010522697793853899
+fold_programs,geneLib,"metabolic, responsive",r,mlp_flux - ridge_flux,233,0.003949452853556496,-0.011881133403814921,0.021906035276452657
+fold_programs,geneLib,"metabolic, responsive",r,go_knn - mean,233,0.09467555482759624,0.05952179637358467,0.127587384275718
+fold_programs,geneLib,"metabolic, responsive",top3,mean,233,0.3254649499284693,,
+fold_programs,geneLib,"metabolic, responsive",top3,netnb,233,0.3385789222699094,,
+fold_programs,geneLib,"metabolic, responsive",top3,fluxnb,233,0.34477825464949935,,
+fold_programs,geneLib,"metabolic, responsive",top3,ridge_icel,233,0.33285646161182647,,
+fold_programs,geneLib,"metabolic, responsive",top3,ridge_flux,233,0.3350023843586075,,
+fold_programs,geneLib,"metabolic, responsive",top3,mlp_flux,233,0.3249880782069623,,
+fold_programs,geneLib,"metabolic, responsive",top3,go_knn,233,0.36576061039580354,,
+fold_programs,geneLib,"metabolic, responsive",top3,fluxnb - netnb,233,0.006199332379589889,-0.03266571292322365,0.04434907010014306
+fold_programs,geneLib,"metabolic, responsive",top3,fluxnb - mean,233,0.019313304721030048,-0.019563662374821166,0.05484620886981399
+fold_programs,geneLib,"metabolic, responsive",top3,ridge_flux - ridge_icel,233,0.0021459227467811163,-0.011444921316165951,0.014306151645207437
+fold_programs,geneLib,"metabolic, responsive",top3,mlp_flux - ridge_flux,233,-0.010014306151645207,-0.02932761087267525,0.008583690987124462
+fold_programs,geneLib,"metabolic, responsive",top3,go_knn - mean,233,0.040295660467334286,0.006431807343824508,0.07392107773009057
+fold_programs,geneLib,"responsive, coupled genes",r,mean,170,0.46424796664252654,,
+fold_programs,geneLib,"responsive, coupled genes",r,netnb,170,0.4968303837157184,,
+fold_programs,geneLib,"responsive, coupled genes",r,fluxnb,170,0.5286978632013208,,
+fold_programs,geneLib,"responsive, coupled genes",r,ridge_icel,170,0.4920304822578053,,
+fold_programs,geneLib,"responsive, coupled genes",r,ridge_flux,170,0.5123985707600509,,
+fold_programs,geneLib,"responsive, coupled genes",r,mlp_flux,170,0.5117640394854479,,
+fold_programs,geneLib,"responsive, coupled genes",r,go_knn,170,0.5640151532051935,,
+fold_programs,geneLib,"responsive, coupled genes",r,fluxnb - netnb,170,0.0318674794856024,-0.016073888402196614,0.08325301086640163
+fold_programs,geneLib,"responsive, coupled genes",r,fluxnb - mean,170,0.06444989655879421,0.01489631142399982,0.11244139264601281
+fold_programs,geneLib,"responsive, coupled genes",r,ridge_flux - ridge_icel,170,0.020368088502245644,0.006331761430816477,0.03381436078898446
+fold_programs,geneLib,"responsive, coupled genes",r,mlp_flux - ridge_flux,170,-0.0006345312746029723,-0.019767542322666514,0.021361593809364303
+fold_programs,geneLib,"responsive, coupled genes",r,go_knn - mean,170,0.09976718656266695,0.060349727964844765,0.13969655726135202
+fold_programs,geneLib,"responsive, coupled genes",top3,mean,170,0.3235294117647059,,
+fold_programs,geneLib,"responsive, coupled genes",top3,netnb,170,0.36209150326797385,,
+fold_programs,geneLib,"responsive, coupled genes",top3,fluxnb,170,0.36568627450980384,,
+fold_programs,geneLib,"responsive, coupled genes",top3,ridge_icel,170,0.37287581699346406,,
+fold_programs,geneLib,"responsive, coupled genes",top3,ridge_flux,170,0.38562091503267976,,
+fold_programs,geneLib,"responsive, coupled genes",top3,mlp_flux,170,0.3630718954248366,,
+fold_programs,geneLib,"responsive, coupled genes",top3,go_knn,170,0.3973856209150326,,
+fold_programs,geneLib,"responsive, coupled genes",top3,fluxnb - netnb,170,0.003594771241830068,-0.03823529411764706,0.04674019607843133
+fold_programs,geneLib,"responsive, coupled genes",top3,fluxnb - mean,170,0.04215686274509805,-0.007843137254901955,0.09215686274509804
+fold_programs,geneLib,"responsive, coupled genes",top3,ridge_flux - ridge_icel,170,0.012745098039215683,-0.0029656862745098037,0.029411764705882353
+fold_programs,geneLib,"responsive, coupled genes",top3,mlp_flux - ridge_flux,170,-0.022549019607843137,-0.047058823529411764,0.0009803921568627427
+fold_programs,geneLib,"responsive, coupled genes",top3,go_knn - mean,170,0.07385620915032678,0.030710784313725484,0.1133986928104575
+published,geneLib,all,r,mean,970,0.00910296941855347,,
+published,geneLib,all,r,netnb,970,0.20294456598305596,,
+published,geneLib,all,r,fluxnb,970,0.1294077125502162,,
+published,geneLib,all,r,ridge_icel,970,0.20821499763128437,,
+published,geneLib,all,r,ridge_flux,970,0.21118283304783417,,
+published,geneLib,all,r,mlp_flux,970,0.1950995482009933,,
+published,geneLib,all,r,go_knn,970,0.20657054893418395,,
+published,geneLib,all,r,fluxnb - netnb,970,-0.07353685343283979,-0.09484516289116592,-0.05191544662109953
+published,geneLib,all,r,fluxnb - mean,970,0.1203047431316627,0.10376229022666442,0.13795955526794101
+published,geneLib,all,r,ridge_flux - ridge_icel,970,0.0029678354165497954,-0.0020827552457398247,0.008225813775651312
+published,geneLib,all,r,mlp_flux - ridge_flux,970,-0.016083284846840858,-0.024735751467335323,-0.006983659504115098
+published,geneLib,all,r,go_knn - mean,970,0.19746757951563046,0.17810234118004487,0.21640441642491495
+published,geneLib,all,top3,mean,970,0.05698739977090492,,
+published,geneLib,all,top3,netnb,970,0.16374570446735393,,
+published,geneLib,all,top3,fluxnb,970,0.12027491408934707,,
+published,geneLib,all,top3,ridge_icel,970,0.15183276059564718,,
+published,geneLib,all,top3,ridge_flux,970,0.15211912943871705,,
+published,geneLib,all,top3,mlp_flux,970,0.1473081328751432,,
+published,geneLib,all,top3,go_knn,970,0.14398625429553266,,
+published,geneLib,all,top3,fluxnb - netnb,970,-0.04347079037800687,-0.05888172966781215,-0.028808705612829322
+published,geneLib,all,top3,fluxnb - mean,970,0.06328751431844215,0.05108820160366552,0.07537227949599085
+published,geneLib,all,top3,ridge_flux - ridge_icel,970,0.0002863688430698732,-0.005154639175257732,0.00584192439862543
+published,geneLib,all,top3,mlp_flux - ridge_flux,970,-0.0048109965635738825,-0.013459335624284077,0.003379152348224512
+published,geneLib,all,top3,go_knn - mean,970,0.08699885452462772,0.07353808705612831,0.10143184421534937
+published,geneLib,responsive (>= 21),r,mean,271,0.3451124054726627,,
+published,geneLib,responsive (>= 21),r,netnb,271,0.4262146332615388,,
+published,geneLib,responsive (>= 21),r,fluxnb,271,0.4341243599877488,,
+published,geneLib,responsive (>= 21),r,ridge_icel,271,0.43079195879071525,,
+published,geneLib,responsive (>= 21),r,ridge_flux,271,0.43035807543523874,,
+published,geneLib,responsive (>= 21),r,mlp_flux,271,0.42481054053102574,,
+published,geneLib,responsive (>= 21),r,go_knn,271,0.4819635357442385,,
+published,geneLib,responsive (>= 21),r,fluxnb - netnb,271,0.00790972672620986,-0.02765616989304643,0.04285342536106184
+published,geneLib,responsive (>= 21),r,fluxnb - mean,271,0.08901195451508599,0.05671691385363893,0.11945509610949863
+published,geneLib,responsive (>= 21),r,ridge_flux - ridge_icel,271,-0.00043388335547654347,-0.011721427799179816,0.010923757791201055
+published,geneLib,responsive (>= 21),r,mlp_flux - ridge_flux,271,-0.005547534904213032,-0.020148430752984756,0.009249867662834282
+published,geneLib,responsive (>= 21),r,go_knn - mean,271,0.13685113027157575,0.1055721094207025,0.16621974264313616
+published,geneLib,responsive (>= 21),top3,mean,271,0.17384173841738418,,
+published,geneLib,responsive (>= 21),top3,netnb,271,0.2947929479294793,,
+published,geneLib,responsive (>= 21),top3,fluxnb,271,0.27367773677736773,,
+published,geneLib,responsive (>= 21),top3,ridge_icel,271,0.2993029930299303,,
+published,geneLib,responsive (>= 21),top3,ridge_flux,271,0.2993029930299303,,
+published,geneLib,responsive (>= 21),top3,mlp_flux,271,0.2884378843788438,,
+published,geneLib,responsive (>= 21),top3,go_knn,271,0.28413284132841327,,
+published,geneLib,responsive (>= 21),top3,fluxnb - netnb,271,-0.021115211152111523,-0.05351578515785157,0.009430094300943008
+published,geneLib,responsive (>= 21),top3,fluxnb - mean,271,0.09983599835998361,0.06621566215662156,0.1330565805658056
+published,geneLib,responsive (>= 21),top3,ridge_flux - ridge_icel,271,6.145145892759169e-19,-0.01230012300123001,0.01230012300123001
+published,geneLib,responsive (>= 21),top3,mlp_flux - ridge_flux,271,-0.01086510865108651,-0.02911541615416154,0.007175071750717507
+published,geneLib,responsive (>= 21),top3,go_knn - mean,271,0.1102911029110291,0.07872078720787208,0.1418716687166871
+published,geneLib,metabolic,r,mean,848,0.004198952163498863,,
+published,geneLib,metabolic,r,netnb,848,0.21468122671940038,,
+published,geneLib,metabolic,r,fluxnb,848,0.13167457782835484,,
+published,geneLib,metabolic,r,ridge_icel,848,0.21405436364567237,,
+published,geneLib,metabolic,r,ridge_flux,848,0.21627460222623304,,
+published,geneLib,metabolic,r,mlp_flux,848,0.20074757490695175,,
+published,geneLib,metabolic,r,go_knn,848,0.21839116404890005,,
+published,geneLib,metabolic,r,fluxnb - netnb,848,-0.08300664889104552,-0.10713495464577258,-0.05915803334192975
+published,geneLib,metabolic,r,fluxnb - mean,848,0.12747562566485598,0.10849910239884633,0.14667139275236113
+published,geneLib,metabolic,r,ridge_flux - ridge_icel,848,0.0022202385805606554,-0.0035223122512886024,0.007959743013909351
+published,geneLib,metabolic,r,mlp_flux - ridge_flux,848,-0.0155270273192813,-0.025133060187752347,-0.005905299858859241
+published,geneLib,metabolic,r,go_knn - mean,848,0.2141922118854012,0.19318485307127858,0.2357802088987391
+published,geneLib,metabolic,top3,mean,848,0.05378668763102725,,
+published,geneLib,metabolic,top3,netnb,848,0.1733490566037736,,
+published,geneLib,metabolic,top3,fluxnb,848,0.1246069182389937,,
+published,geneLib,metabolic,top3,ridge_icel,848,0.15854297693920336,,
+published,geneLib,metabolic,top3,ridge_flux,848,0.15985324947589097,,
+published,geneLib,metabolic,top3,mlp_flux,848,0.15356394129979037,,
+published,geneLib,metabolic,top3,go_knn,848,0.15467767295597484,,
+published,geneLib,metabolic,top3,fluxnb - netnb,848,-0.04874213836477988,-0.06597386006289309,-0.032098401467505255
+published,geneLib,metabolic,top3,fluxnb - mean,848,0.07082023060796645,0.05732442348008386,0.08372641509433962
+published,geneLib,metabolic,top3,ridge_flux - ridge_icel,848,0.0013102725366876313,-0.004520440251572327,0.007468553459119495
+published,geneLib,metabolic,top3,mlp_flux - ridge_flux,848,-0.006289308176100628,-0.015526729559748428,0.002817085953878406
+published,geneLib,metabolic,top3,go_knn - mean,848,0.10089098532494759,0.0864108359538784,0.11530562106918238
+published,geneLib,"metabolic, responsive",r,mean,233,0.3501238875672908,,
+published,geneLib,"metabolic, responsive",r,netnb,233,0.43110656731199476,,
+published,geneLib,"metabolic, responsive",r,fluxnb,233,0.43498841231996044,,
+published,geneLib,"metabolic, responsive",r,ridge_icel,233,0.434177654871828,,
+published,geneLib,"metabolic, responsive",r,ridge_flux,233,0.4315339716920728,,
+published,geneLib,"metabolic, responsive",r,mlp_flux,233,0.42773131247340085,,
+published,geneLib,"metabolic, responsive",r,go_knn,233,0.49180184637641705,,
+published,geneLib,"metabolic, responsive",r,fluxnb - netnb,233,0.003881845007965684,-0.0377159747098701,0.04319934494991052
+published,geneLib,"metabolic, responsive",r,fluxnb - mean,233,0.08486452475266965,0.04884145982460745,0.11970407746292482
+published,geneLib,"metabolic, responsive",r,ridge_flux - ridge_icel,233,-0.0026436831797552966,-0.015451224356024019,0.009355653607042536
+published,geneLib,"metabolic, responsive",r,mlp_flux - ridge_flux,233,-0.003802659218671993,-0.019736225522164332,0.013482032209132027
+published,geneLib,"metabolic, responsive",r,go_knn - mean,233,0.14167795880912623,0.10631326708728182,0.17524156009884181
+published,geneLib,"metabolic, responsive",top3,mean,233,0.1692894611349547,,
+published,geneLib,"metabolic, responsive",top3,netnb,233,0.3028135431568908,,
+published,geneLib,"metabolic, responsive",top3,fluxnb,233,0.2854077253218884,,
+published,geneLib,"metabolic, responsive",top3,ridge_icel,233,0.3037672865999046,,
+published,geneLib,"metabolic, responsive",top3,ridge_flux,233,0.3094897472579876,,
+published,geneLib,"metabolic, responsive",top3,mlp_flux,233,0.29256080114449207,,
+published,geneLib,"metabolic, responsive",top3,go_knn,233,0.3032904148783977,,
+published,geneLib,"metabolic, responsive",top3,fluxnb - netnb,233,-0.017405817835002384,-0.05174654268001908,0.018603958035288474
+published,geneLib,"metabolic, responsive",top3,fluxnb - mean,233,0.11611826418693372,0.0813006676204101,0.1518955650929899
+published,geneLib,"metabolic, responsive",top3,ridge_flux - ridge_icel,233,0.0057224606580829765,-0.0057224606580829765,0.01859799713876967
+published,geneLib,"metabolic, responsive",top3,mlp_flux - ridge_flux,233,-0.01692894611349547,-0.03719599427753934,0.0019074868860276559
+published,geneLib,"metabolic, responsive",top3,go_knn - mean,233,0.134000953743443,0.0977587029089175,0.1692894611349547
+published,geneLib,"responsive, coupled genes",r,mean,170,0.3584427999936808,,
+published,geneLib,"responsive, coupled genes",r,netnb,170,0.4537630947387853,,
+published,geneLib,"responsive, coupled genes",r,fluxnb,170,0.5003383274853767,,
+published,geneLib,"responsive, coupled genes",r,ridge_icel,170,0.4625283300664628,,
+published,geneLib,"responsive, coupled genes",r,ridge_flux,170,0.47713805873700155,,
+published,geneLib,"responsive, coupled genes",r,mlp_flux,170,0.4635851274664724,,
+published,geneLib,"responsive, coupled genes",r,go_knn,170,0.5143336116581231,,
+published,geneLib,"responsive, coupled genes",r,fluxnb - netnb,170,0.0465752327465914,0.003054198740716174,0.0937538907872555
+published,geneLib,"responsive, coupled genes",r,fluxnb - mean,170,0.1418955274916959,0.09021860693061205,0.19233966979375497
+published,geneLib,"responsive, coupled genes",r,ridge_flux - ridge_icel,170,0.014609728670538695,0.0008669794423465583,0.02810034124300354
+published,geneLib,"responsive, coupled genes",r,mlp_flux - ridge_flux,170,-0.013552931270529037,-0.03069177135996272,0.006254263244482414
+published,geneLib,"responsive, coupled genes",r,go_knn - mean,170,0.15589081166444232,0.11511609575170398,0.196525248868128
+published,geneLib,"responsive, coupled genes",top3,mean,170,0.17385620915032676,,
+published,geneLib,"responsive, coupled genes",top3,netnb,170,0.3091503267973856,,
+published,geneLib,"responsive, coupled genes",top3,fluxnb,170,0.33300653594771246,,
+published,geneLib,"responsive, coupled genes",top3,ridge_icel,170,0.3084967320261438,,
+published,geneLib,"responsive, coupled genes",top3,ridge_flux,170,0.31241830065359477,,
+published,geneLib,"responsive, coupled genes",top3,mlp_flux,170,0.3055555555555555,,
+published,geneLib,"responsive, coupled genes",top3,go_knn,170,0.30196078431372547,,
+published,geneLib,"responsive, coupled genes",top3,fluxnb - netnb,170,0.023856209150326796,-0.013725490196078428,0.06470588235294118
+published,geneLib,"responsive, coupled genes",top3,fluxnb - mean,170,0.15915032679738564,0.10881535947712419,0.2137254901960784
+published,geneLib,"responsive, coupled genes",top3,ridge_flux - ridge_icel,170,0.0039215686274509795,-0.013725490196078433,0.021568627450980392
+published,geneLib,"responsive, coupled genes",top3,mlp_flux - ridge_flux,170,-0.006862745098039215,-0.0303921568627451,0.015686274509803925
+published,geneLib,"responsive, coupled genes",top3,go_knn - mean,170,0.1281045751633987,0.08431372549019608,0.17058823529411762
+published,pathway,all,r,mean,970,0.013085739069731175,,
+published,pathway,all,r,netnb,970,0.12136662238610818,,
+published,pathway,all,r,fluxnb,970,0.04140407286984971,,
+published,pathway,all,r,ridge_icel,970,0.08658054450955434,,
+published,pathway,all,r,ridge_flux,970,0.07888173400230337,,
+published,pathway,all,r,mlp_flux,970,0.07261796476019407,,
+published,pathway,all,r,go_knn,970,0.12164765321462151,,
+published,pathway,all,r,fluxnb - netnb,970,-0.07996254951625849,-0.10137115309391112,-0.058281005945104984
+published,pathway,all,r,fluxnb - mean,970,0.02831833380011853,0.015463959109890069,0.041330298165297964
+published,pathway,all,r,ridge_flux - ridge_icel,970,-0.007698810507250964,-0.01435831526762702,-0.0012359393953087642
+published,pathway,all,r,mlp_flux - ridge_flux,970,-0.006263769242109305,-0.017020922239284735,0.0035362159827665197
+published,pathway,all,r,go_knn - mean,970,0.10856191414489035,0.09010236547770525,0.12722691248585527
+published,pathway,all,top3,mean,970,0.03928980526918671,,
+published,pathway,all,top3,netnb,970,0.11231386025200459,,
+published,pathway,all,top3,fluxnb,970,0.060366552119129425,,
+published,pathway,all,top3,ridge_icel,970,0.08115693012600228,,
+published,pathway,all,top3,ridge_flux,970,0.06620847651775486,,
+published,pathway,all,top3,mlp_flux,970,0.06019473081328751,,
+published,pathway,all,top3,go_knn,970,0.08688430698739977,,
+published,pathway,all,top3,fluxnb - netnb,970,-0.05194730813287514,-0.06684135166093928,-0.038200171821305855
+published,pathway,all,top3,fluxnb - mean,970,0.021076746849942724,0.01231242840778923,0.029553264604810996
+published,pathway,all,top3,ridge_flux - ridge_icel,970,-0.014948453608247423,-0.021421821305841925,-0.008473654066437587
+published,pathway,all,top3,mlp_flux - ridge_flux,970,-0.006013745704467354,-0.014205326460481102,0.002464203894616258
+published,pathway,all,top3,go_knn - mean,970,0.047594501718213056,0.03659650630011455,0.058877434135166086
+published,pathway,responsive (>= 21),r,mean,271,0.31939163518534897,,
+published,pathway,responsive (>= 21),r,netnb,271,0.32219932512968125,,
+published,pathway,responsive (>= 21),r,fluxnb,271,0.2956264602040245,,
+published,pathway,responsive (>= 21),r,ridge_icel,271,0.2358386711270729,,
+published,pathway,responsive (>= 21),r,ridge_flux,271,0.20819942742752293,,
+published,pathway,responsive (>= 21),r,mlp_flux,271,0.22975845425646188,,
+published,pathway,responsive (>= 21),r,go_knn,271,0.3337902307170342,,
+published,pathway,responsive (>= 21),r,fluxnb - netnb,271,-0.02657286492565683,-0.07025467328901458,0.015319199691213444
+published,pathway,responsive (>= 21),r,fluxnb - mean,271,-0.023765174981324518,-0.053437795253285306,0.006694701232002378
+published,pathway,responsive (>= 21),r,ridge_flux - ridge_icel,271,-0.027639243699549974,-0.04188708579214551,-0.0138186368656818
+published,pathway,responsive (>= 21),r,mlp_flux - ridge_flux,271,0.021559026828938996,0.0015191609170559538,0.04190892747917633
+published,pathway,responsive (>= 21),r,go_knn - mean,271,0.014398595531685226,-0.018508652452464327,0.046585908693040884
+published,pathway,responsive (>= 21),top3,mean,271,0.11172611726117258,,
+published,pathway,responsive (>= 21),top3,netnb,271,0.19454694546945467,,
+published,pathway,responsive (>= 21),top3,fluxnb,271,0.1281262812628126,,
+published,pathway,responsive (>= 21),top3,ridge_icel,271,0.16953669536695365,,
+published,pathway,responsive (>= 21),top3,ridge_flux,271,0.12546125461254612,,
+published,pathway,responsive (>= 21),top3,mlp_flux,271,0.12525625256252562,,
+published,pathway,responsive (>= 21),top3,go_knn,271,0.15559655596555966,,
+published,pathway,responsive (>= 21),top3,fluxnb - netnb,271,-0.06642066420664207,-0.1012761377613776,-0.03279007790077906
+published,pathway,responsive (>= 21),top3,fluxnb - mean,271,0.016400164001640013,-0.005330053300533006,0.03896063960639601
+published,pathway,responsive (>= 21),top3,ridge_flux - ridge_icel,271,-0.044075440754407544,-0.06294075440754407,-0.025830258302583026
+published,pathway,responsive (>= 21),top3,mlp_flux - ridge_flux,271,-0.00020500205002050111,-0.021740467404674044,0.021320213202132017
+published,pathway,responsive (>= 21),top3,go_knn - mean,271,0.043870438704387046,0.0131150061500615,0.07298072980729806
+published,pathway,metabolic,r,mean,848,0.007234138437981978,,
+published,pathway,metabolic,r,netnb,848,0.12529174637699628,,
+published,pathway,metabolic,r,fluxnb,848,0.0359595082631759,,
+published,pathway,metabolic,r,ridge_icel,848,0.08134067032102275,,
+published,pathway,metabolic,r,ridge_flux,848,0.07680883004739977,,
+published,pathway,metabolic,r,mlp_flux,848,0.06726992092800159,,
+published,pathway,metabolic,r,go_knn,848,0.12371928800427534,,
+published,pathway,metabolic,r,fluxnb - netnb,848,-0.08933223811382038,-0.11345485760678488,-0.06476375076261623
+published,pathway,metabolic,r,fluxnb - mean,848,0.028725369825193928,0.013730097818706124,0.04343552392156377
+published,pathway,metabolic,r,ridge_flux - ridge_icel,848,-0.004531840273623007,-0.011566988917755061,0.002441125186535764
+published,pathway,metabolic,r,mlp_flux - ridge_flux,848,-0.009538909119398174,-0.021683946236903825,0.002436354274145703
+published,pathway,metabolic,r,go_knn - mean,848,0.11648514956629337,0.09439911321985872,0.137846663127111
+published,pathway,metabolic,top3,mean,848,0.03354297693920335,,
+published,pathway,metabolic,top3,netnb,848,0.11687631027253668,,
+published,pathway,metabolic,top3,fluxnb,848,0.06079664570230607,,
+published,pathway,metabolic,top3,ridge_icel,848,0.07828878406708595,,
+published,pathway,metabolic,top3,ridge_flux,848,0.06512054507337525,,
+published,pathway,metabolic,top3,mlp_flux,848,0.0578485324947589,,
+published,pathway,metabolic,top3,go_knn,848,0.09152253668763104,,
+published,pathway,metabolic,top3,fluxnb - netnb,848,-0.0560796645702306,-0.07252358490566038,-0.04068232442348009
+published,pathway,metabolic,top3,fluxnb - mean,848,0.02725366876310272,0.018409329140461214,0.03668926886792452
+published,pathway,metabolic,top3,ridge_flux - ridge_icel,848,-0.01316823899371069,-0.02031086215932914,-0.006420335429769392
+published,pathway,metabolic,top3,mlp_flux - ridge_flux,848,-0.0072720125786163515,-0.0161835036687631,0.0022274633123689725
+published,pathway,metabolic,top3,go_knn - mean,848,0.05797955974842766,0.04572687368972746,0.0697736504192872
+published,pathway,"metabolic, responsive",r,mean,233,0.32115188416893337,,
+published,pathway,"metabolic, responsive",r,netnb,233,0.3206895466439226,,
+published,pathway,"metabolic, responsive",r,fluxnb,233,0.2868982538932774,,
+published,pathway,"metabolic, responsive",r,ridge_icel,233,0.22675700069215238,,
+published,pathway,"metabolic, responsive",r,ridge_flux,233,0.20707466167923985,,
+published,pathway,"metabolic, responsive",r,mlp_flux,233,0.21566598570848702,,
+published,pathway,"metabolic, responsive",r,go_knn,233,0.325402668906607,,
+published,pathway,"metabolic, responsive",r,fluxnb - netnb,233,-0.03379129275064522,-0.08383504567665691,0.014328459703406246
+published,pathway,"metabolic, responsive",r,fluxnb - mean,233,-0.034253630275656075,-0.06796042136325965,-0.00042180775991174254
+published,pathway,"metabolic, responsive",r,ridge_flux - ridge_icel,233,-0.019682339012912498,-0.03501189796720592,-0.005501903922778928
+published,pathway,"metabolic, responsive",r,mlp_flux - ridge_flux,233,0.008591324029247198,-0.012920778891712082,0.03040053504330118
+published,pathway,"metabolic, responsive",r,go_knn - mean,233,0.004250784737673544,-0.03177200198392508,0.04039394726208426
+published,pathway,"metabolic, responsive",top3,mean,233,0.09561278016213638,,
+published,pathway,"metabolic, responsive",top3,netnb,233,0.1976633285646161,,
+published,pathway,"metabolic, responsive",top3,fluxnb,233,0.12613257033857891,,
+published,pathway,"metabolic, responsive",top3,ridge_icel,233,0.1556986170720076,,
+published,pathway,"metabolic, responsive",top3,ridge_flux,233,0.11731044349070098,,
+published,pathway,"metabolic, responsive",top3,mlp_flux,233,0.11421077730090604,,
+published,pathway,"metabolic, responsive",top3,go_knn,233,0.1609442060085837,,
+published,pathway,"metabolic, responsive",top3,fluxnb - netnb,233,-0.0715307582260372,-0.10825584167858844,-0.03385789222699094
+published,pathway,"metabolic, responsive",top3,fluxnb - mean,233,0.030519790176442536,0.008583690987124465,0.05436337625178827
+published,pathway,"metabolic, responsive",top3,ridge_flux - ridge_icel,233,-0.03838817358130662,-0.0586552217453505,-0.018121125417262757
+published,pathway,"metabolic, responsive",top3,mlp_flux - ridge_flux,233,-0.003099666189794945,-0.026710777300906055,0.020267048164043868
+published,pathway,"metabolic, responsive",top3,go_knn - mean,233,0.06533142584644731,0.03361945636623748,0.09633404864091555
+published,pathway,"responsive, coupled genes",r,mean,170,0.32803520330925084,,
+published,pathway,"responsive, coupled genes",r,netnb,170,0.334283114286055,,
+published,pathway,"responsive, coupled genes",r,fluxnb,170,0.2901507184860806,,
+published,pathway,"responsive, coupled genes",r,ridge_icel,170,0.24362028736360247,,
+published,pathway,"responsive, coupled genes",r,ridge_flux,170,0.22963508598059862,,
+published,pathway,"responsive, coupled genes",r,mlp_flux,170,0.24623014068229787,,
+published,pathway,"responsive, coupled genes",r,go_knn,170,0.3434501533383693,,
+published,pathway,"responsive, coupled genes",r,fluxnb - netnb,170,-0.044132395799974425,-0.10191969787458952,0.01671615242302523
+published,pathway,"responsive, coupled genes",r,fluxnb - mean,170,-0.037884484823170264,-0.08267169216713285,0.009420885021500782
+published,pathway,"responsive, coupled genes",r,ridge_flux - ridge_icel,170,-0.013985201383003867,-0.03305825521492126,0.004090363070209318
+published,pathway,"responsive, coupled genes",r,mlp_flux - ridge_flux,170,0.016595054701699252,-0.008937894089969442,0.04388877750631086
+published,pathway,"responsive, coupled genes",r,go_knn - mean,170,0.015414950029118508,-0.029794751337921966,0.05973513500151805
+published,pathway,"responsive, coupled genes",top3,mean,170,0.10816993464052288,,
+published,pathway,"responsive, coupled genes",top3,netnb,170,0.19346405228758168,,
+published,pathway,"responsive, coupled genes",top3,fluxnb,170,0.13431372549019607,,
+published,pathway,"responsive, coupled genes",top3,ridge_icel,170,0.19575163398692808,,
+published,pathway,"responsive, coupled genes",top3,ridge_flux,170,0.12745098039215688,,
+published,pathway,"responsive, coupled genes",top3,mlp_flux,170,0.1349673202614379,,
+published,pathway,"responsive, coupled genes",top3,go_knn,170,0.17843137254901958,,
+published,pathway,"responsive, coupled genes",top3,fluxnb - netnb,170,-0.05915032679738563,-0.10163398692810457,-0.014705882352941176
+published,pathway,"responsive, coupled genes",top3,fluxnb - mean,170,0.026143790849673203,-0.008513071895424839,0.06145424836601299
+published,pathway,"responsive, coupled genes",top3,ridge_flux - ridge_icel,170,-0.06830065359477124,-0.09281045751633986,-0.04280228758169939
+published,pathway,"responsive, coupled genes",top3,mlp_flux - ridge_flux,170,0.007516339869281047,-0.02287581699346405,0.035947712418300644
+published,pathway,"responsive, coupled genes",top3,go_knn - mean,170,0.07026143790849672,0.03006535947712418,0.1133986928104575
+published,plate,all,r,mean,970,-0.04532990545541844,,
+published,plate,all,r,netnb,970,0.041808206420264296,,
+published,plate,all,r,fluxnb,970,0.03433061249453383,,
+published,plate,all,r,ridge_icel,970,0.07725404419934488,,
+published,plate,all,r,ridge_flux,970,0.08085072992578551,,
+published,plate,all,r,mlp_flux,970,0.06313160771227945,,
+published,plate,all,r,go_knn,970,0.07294228205055558,,
+published,plate,all,r,fluxnb - netnb,970,-0.007477593925730465,-0.02696076826244412,0.012642060231409225
+published,plate,all,r,fluxnb - mean,970,0.07966051794995228,0.0648850753155442,0.09489790496859009
+published,plate,all,r,ridge_flux - ridge_icel,970,0.003596685726440636,-0.001016871397857805,0.008534780866420994
+published,plate,all,r,mlp_flux - ridge_flux,970,-0.017719122213506067,-0.025551586098595806,-0.010918330702050713
+published,plate,all,r,go_knn - mean,970,0.11827218750597403,0.10039942727019999,0.13463445321425008
+published,plate,all,top3,mean,970,0.04301260022909507,,
+published,plate,all,top3,netnb,970,0.10040091638029781,,
+published,plate,all,top3,fluxnb,970,0.08814432989690722,,
+published,plate,all,top3,ridge_icel,970,0.1095074455899198,,
+published,plate,all,top3,ridge_flux,970,0.10927835051546392,,
+published,plate,all,top3,mlp_flux,970,0.10813287514318441,,
+published,plate,all,top3,go_knn,970,0.09467353951890034,,
+published,plate,all,top3,fluxnb - netnb,970,-0.012256586483390607,-0.024400057273768615,-5.727376861397594e-05
+published,plate,all,top3,fluxnb - mean,970,0.045131729667812134,0.0353364833906071,0.05527061855670102
+published,plate,all,top3,ridge_flux - ridge_icel,970,-0.0002290950744558993,-0.005214776632302406,0.005154639175257732
+published,plate,all,top3,mlp_flux - ridge_flux,970,-0.0011454753722794963,-0.007560137457044674,0.005154639175257731
+published,plate,all,top3,go_knn - mean,970,0.051660939289805266,0.03928694158075602,0.06431987399770904
+published,plate,responsive (>= 21),r,mean,271,0.29967768014872237,,
+published,plate,responsive (>= 21),r,netnb,271,0.31247791798826974,,
+published,plate,responsive (>= 21),r,fluxnb,271,0.37473381852875276,,
+published,plate,responsive (>= 21),r,ridge_icel,271,0.36713785354084966,,
+published,plate,responsive (>= 21),r,ridge_flux,271,0.364635048184774,,
+published,plate,responsive (>= 21),r,mlp_flux,271,0.3539830407731345,,
+published,plate,responsive (>= 21),r,go_knn,271,0.41296271510128374,,
+published,plate,responsive (>= 21),r,fluxnb - netnb,271,0.062255900540483,0.024385175707261536,0.09850658851864308
+published,plate,responsive (>= 21),r,fluxnb - mean,271,0.07505613838003036,0.04567779692518589,0.10199641965263721
+published,plate,responsive (>= 21),r,ridge_flux - ridge_icel,271,-0.0025028053560756545,-0.011764583847573444,0.006976760953457301
+published,plate,responsive (>= 21),r,mlp_flux - ridge_flux,271,-0.010652007411639443,-0.02286669049432376,0.001669320501535314
+published,plate,responsive (>= 21),r,go_knn - mean,271,0.11328503495256138,0.08289889803319281,0.14215741509475882
+published,plate,responsive (>= 21),top3,mean,271,0.12382123821238213,,
+published,plate,responsive (>= 21),top3,netnb,271,0.24067240672406726,,
+published,plate,responsive (>= 21),top3,fluxnb,271,0.22017220172201718,,
+published,plate,responsive (>= 21),top3,ridge_icel,271,0.27531775317753177,,
+published,plate,responsive (>= 21),top3,ridge_flux,271,0.27162771627716276,,
+published,plate,responsive (>= 21),top3,mlp_flux,271,0.27121771217712176,,
+published,plate,responsive (>= 21),top3,go_knn,271,0.24272242722427223,,
+published,plate,responsive (>= 21),top3,fluxnb - netnb,271,-0.02050020500205002,-0.05822058220582206,0.014760147601476013
+published,plate,responsive (>= 21),top3,fluxnb - mean,271,0.0963509635096351,0.06559040590405903,0.12628126281262814
+published,plate,responsive (>= 21),top3,ridge_flux - ridge_icel,271,-0.0036900369003690036,-0.01722017220172202,0.009840098400984008
+published,plate,responsive (>= 21),top3,mlp_flux - ridge_flux,271,-0.0004100041000410006,-0.015170151701517014,0.014555145551455512
+published,plate,responsive (>= 21),top3,go_knn - mean,271,0.11890118901189015,0.08404571545715456,0.15436654366543665
+published,plate,metabolic,r,mean,848,-0.05005682863662381,,
+published,plate,metabolic,r,netnb,848,0.041101738478557165,,
+published,plate,metabolic,r,fluxnb,848,0.0343739932652965,,
+published,plate,metabolic,r,ridge_icel,848,0.0772280976608633,,
+published,plate,metabolic,r,ridge_flux,848,0.08017204612373005,,
+published,plate,metabolic,r,mlp_flux,848,0.0642008304498206,,
+published,plate,metabolic,r,go_knn,848,0.07389350480046492,,
+published,plate,metabolic,r,fluxnb - netnb,848,-0.006727745213260667,-0.028058219589533168,0.01622002784396794
+published,plate,metabolic,r,fluxnb - mean,848,0.08443082190192032,0.06812345000745372,0.10174595638212575
+published,plate,metabolic,r,ridge_flux - ridge_icel,848,0.0029439484628667515,-0.002510715069428602,0.008229995585393602
+published,plate,metabolic,r,mlp_flux - ridge_flux,848,-0.015971215673909463,-0.0244939127926793,-0.007473038493868546
+published,plate,metabolic,r,go_knn - mean,848,0.12395033343708872,0.10454891724047156,0.14219973061347724
+published,plate,metabolic,top3,mean,848,0.03898060796645702,,
+published,plate,metabolic,top3,netnb,848,0.10207023060796644,,
+published,plate,metabolic,top3,fluxnb,848,0.09099842767295598,,
+published,plate,metabolic,top3,ridge_icel,848,0.1111111111111111,,
+published,plate,metabolic,top3,ridge_flux,848,0.11222484276729558,,
+published,plate,metabolic,top3,mlp_flux,848,0.11170073375262055,,
+published,plate,metabolic,top3,go_knn,848,0.09925314465408804,,
+published,plate,metabolic,top3,fluxnb - netnb,848,-0.011071802935010481,-0.025682979559748426,0.002622182914046113
+published,plate,metabolic,top3,fluxnb - mean,848,0.052017819706498956,0.041009892557651986,0.06354985587002095
+published,plate,metabolic,top3,ridge_flux - ridge_icel,848,0.0011137316561844871,-0.00465310534591195,0.00681341719077568
+published,plate,metabolic,top3,mlp_flux - ridge_flux,848,-0.0005241090146750532,-0.007337526205450732,0.006225432389937099
+published,plate,metabolic,top3,go_knn - mean,848,0.06027253668763103,0.046447523584905656,0.07416142557651992
+published,plate,"metabolic, responsive",r,mean,233,0.30311761617514466,,
+published,plate,"metabolic, responsive",r,netnb,233,0.30490432282815294,,
+published,plate,"metabolic, responsive",r,fluxnb,233,0.37654734328839917,,
+published,plate,"metabolic, responsive",r,ridge_icel,233,0.36958607623546375,,
+published,plate,"metabolic, responsive",r,ridge_flux,233,0.3656034260542663,,
+published,plate,"metabolic, responsive",r,mlp_flux,233,0.35559043114832267,,
+published,plate,"metabolic, responsive",r,go_knn,233,0.4150737950171267,,
+published,plate,"metabolic, responsive",r,fluxnb - netnb,233,0.07164302046024623,0.02728420769790269,0.11325109775935961
+published,plate,"metabolic, responsive",r,fluxnb - mean,233,0.0734297271132545,0.04165915757858146,0.10464255548565829
+published,plate,"metabolic, responsive",r,ridge_flux - ridge_icel,233,-0.003982650181197535,-0.014637236950073077,0.006347629026415078
+published,plate,"metabolic, responsive",r,mlp_flux - ridge_flux,233,-0.010012994905943618,-0.023817147050086314,0.0035314095166682803
+published,plate,"metabolic, responsive",r,go_knn - mean,233,0.11195617884198207,0.07844583593376594,0.14578623851347278
+published,plate,"metabolic, responsive",top3,mean,233,0.11397234144015257,,
+published,plate,"metabolic, responsive",top3,netnb,233,0.2412970910824988,,
+published,plate,"metabolic, responsive",top3,fluxnb,233,0.22603719599427752,,
+published,plate,"metabolic, responsive",top3,ridge_icel,233,0.28016213638531234,,
+published,plate,"metabolic, responsive",top3,ridge_flux,233,0.2815927515498331,,
+published,plate,"metabolic, responsive",top3,mlp_flux,233,0.27968526466380544,,
+published,plate,"metabolic, responsive",top3,go_knn,233,0.25512637100619934,,
+published,plate,"metabolic, responsive",top3,fluxnb - netnb,233,-0.015259895088221271,-0.05484024797329519,0.023128278493085363
+published,plate,"metabolic, responsive",top3,fluxnb - mean,233,0.11206485455412492,0.08011444921316165,0.14449213161659513
+published,plate,"metabolic, responsive",top3,ridge_flux - ridge_icel,233,0.0014306151645207446,-0.012875536480686695,0.017167381974248924
+published,plate,"metabolic, responsive",top3,mlp_flux - ridge_flux,233,-0.0019074868860276585,-0.01859799713876967,0.014783023366714353
+published,plate,"metabolic, responsive",top3,go_knn - mean,233,0.14115402956604672,0.10323676680972817,0.18074034334763947
+published,plate,"responsive, coupled genes",r,mean,170,0.3101427153984867,,
+published,plate,"responsive, coupled genes",r,netnb,170,0.30791617269317967,,
+published,plate,"responsive, coupled genes",r,fluxnb,170,0.42979103011018216,,
+published,plate,"responsive, coupled genes",r,ridge_icel,170,0.40619170534082055,,
+published,plate,"responsive, coupled genes",r,ridge_flux,170,0.4169256706573221,,
+published,plate,"responsive, coupled genes",r,mlp_flux,170,0.3987666342532084,,
+published,plate,"responsive, coupled genes",r,go_knn,170,0.436322974837709,,
+published,plate,"responsive, coupled genes",r,fluxnb - netnb,170,0.12187485741700246,0.07644245413386654,0.16830172864733467
+published,plate,"responsive, coupled genes",r,fluxnb - mean,170,0.11964831471169543,0.07400096950420029,0.16451019553688284
+published,plate,"responsive, coupled genes",r,ridge_flux - ridge_icel,170,0.010733965316501547,-0.001112119747798794,0.023051245093222605
+published,plate,"responsive, coupled genes",r,mlp_flux - ridge_flux,170,-0.01815903640411363,-0.03378141917678668,-0.0026163133192535896
+published,plate,"responsive, coupled genes",r,go_knn - mean,170,0.1261802594392223,0.08685574467399945,0.16343466311625335
+published,plate,"responsive, coupled genes",top3,mean,170,0.11666666666666665,,
+published,plate,"responsive, coupled genes",top3,netnb,170,0.24346405228758167,,
+published,plate,"responsive, coupled genes",top3,fluxnb,170,0.2702614379084967,,
+published,plate,"responsive, coupled genes",top3,ridge_icel,170,0.2852941176470588,,
+published,plate,"responsive, coupled genes",top3,ridge_flux,170,0.29313725490196074,,
+published,plate,"responsive, coupled genes",top3,mlp_flux,170,0.28398692810457515,,
+published,plate,"responsive, coupled genes",top3,go_knn,170,0.2571895424836601,,
+published,plate,"responsive, coupled genes",top3,fluxnb - netnb,170,0.02679738562091503,-0.013406862745098037,0.06862745098039215
+published,plate,"responsive, coupled genes",top3,fluxnb - mean,170,0.15359477124183007,0.10653594771241832,0.20196078431372547
+published,plate,"responsive, coupled genes",top3,ridge_flux - ridge_icel,170,0.007843137254901959,-0.011764705882352941,0.02745098039215686
+published,plate,"responsive, coupled genes",top3,mlp_flux - ridge_flux,170,-0.00915032679738562,-0.030392156862745094,0.011437908496732025
+published,plate,"responsive, coupled genes",top3,go_knn - mean,170,0.14052287581699344,0.09411764705882353,0.18267973856209152

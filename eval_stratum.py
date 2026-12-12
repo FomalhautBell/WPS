@@ -61,12 +61,13 @@ def load(tau):
     keys = _header(PRE)
     lib = np.array([re.search(r"(met\d+_lib\d+)$", keys[j]).group(1) for j in cols])
     X, _ = ep.go_shared_features(list(groups), readouts)
-    t = np.load(TEXT, allow_pickle=True)
-    tid = {g: i for i, g in enumerate(t["ids"])}
-    T = np.zeros((len(groups), t["emb"].shape[1]), np.float32)
+    with np.load(TEXT, allow_pickle=False) as t:
+        tid = {g: i for i, g in enumerate(t["ids"])}
+        emb = t["emb"]
+    T = np.zeros((len(groups), emb.shape[1]), np.float32)
     for i, g in enumerate(groups):
         if g in tid:
-            T[i] = t["emb"][tid[g]]
+            T[i] = emb[tid[g]]
     return groups, readouts, Y.astype(np.float32), lib, X, _norm(T)
 
 
